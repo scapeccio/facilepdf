@@ -277,7 +277,25 @@
     ? window.claude.use("downloads").catch(() => null)
     : Promise.resolve(null);
 
+  /* Firefox (and possibly Safari) ignores downloads started inside a frame served from another site, so in the
+     isolated work area those browsers save through a new tab of the tools site: the frame hands the file straight
+     to that tab (same origin, no ads), and the tab downloads it. Chromium browsers download from the frame. */
+  const saveInTab = () => Frame.inside && !navigator.userAgentData;
+  function saveViaTab(blob, name) {
+    const w = window.open("/strumento/scarica/" + (V.lang() === "en" ? "?lang=en" : ""), "_blank");
+    if (!w) throw new Error("Il browser ha bloccato la scheda per il download: consenti le finestre pop-up per strumenti.facilepdf.it e riprova.");
+    const onMessage = (e) => {
+      if (e.source !== w || e.origin !== location.origin || !e.data || e.data.pdfacileSave !== "ready") return;
+      window.removeEventListener("message", onMessage);
+      w.postMessage({ pdfacileSave: "file", blob, name }, location.origin);
+    };
+    window.addEventListener("message", onMessage);
+    setTimeout(() => window.removeEventListener("message", onMessage), 120000);
+    return true;
+  }
+
   async function saveFile(blob, name) {
+    if (saveInTab()) return saveViaTab(blob, name);
     const cap = await downloadsCap;
     if (cap) {
       try {

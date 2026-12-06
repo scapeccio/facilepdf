@@ -328,10 +328,37 @@ ${share ? `  if (e.request.method === "POST" && url.pathname === "/share-target"
 });
 `;
 }
+// Download tab of the tools site (used by browsers that ignore downloads started in the frame, e.g. Firefox).
+write("strumento/scarica/index.html", `<!doctype html>
+<html lang="it" class="framed save-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Download – ${M.site.name}</title>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${asset("assets/css/style.css")}">
+</head>
+<body>
+<main class="save-box">
+  <span class="done-ico">${V.ICONS.download}</span>
+  <h1 id="title">Download in corso…</h1>
+  <p id="file" class="muted"></p>
+  <p id="hint" class="small muted"></p>
+  <div class="row" style="justify-content:center">
+    <button class="btn primary big" type="button" id="again" hidden></button>
+    <button class="btn ghost" type="button" id="close"></button>
+  </div>
+</main>
+<script src="${asset("assets/js/save.js")}" defer></script>
+</body>
+</html>
+`);
+
 // Main site: pages and the scripts they use.
 write("sw.js", serviceWorker(["/", ...M.tools.map((t) => `/${t.slug}/`), ...EN_PAGES, ...OWN.map(asset)], { share: true, home: true }));
 // Tools origin: the work areas, the PDF libraries and tools.js.
-write("strumento/sw.js", serviceWorker([...IT_FRAMES, ...EN_FRAMES, ...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset("assets/js/tools.js"), ...libFiles], { share: false, home: false }));
+write("strumento/sw.js", serviceWorker([...IT_FRAMES, ...EN_FRAMES, ...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset("assets/js/tools.js"), ...libFiles], { share: false, home: false }).replace('const PRECACHE = [', `const PRECACHE = ["/strumento/scarica/", "${asset("assets/js/save.js")}", `));
 
 // ads.txt and security headers depend on whether AdSense is configured.
 const ADS = sandbox.window.PDFACILE_ADS || {};

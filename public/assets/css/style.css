@@ -261,8 +261,8 @@ input[type="color"] { width: 48px; height: 36px; border: 1px solid var(--line); 
 @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 .result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px; text-align: center; justify-items: center; }
 .result > * { max-width: 100%; }
-.result .done-ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
-.result .done-ico svg { width: 30px; height: 30px; }
+.result .done-ico, .save-box .done-ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.result .done-ico svg, .save-box .done-ico svg { width: 30px; height: 30px; }
 .result .files { width: 100%; max-width: 520px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: left; }
 .result .file { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .result .file > span:first-child { flex: 1 1 auto; }
@@ -337,3 +337,8 @@ html.framed .side { top: calc(var(--vp-top, 0px) + 16px); }
 html.framed .actionbar { margin-inline: 0; border: 1px solid var(--line); border-radius: var(--radius); bottom: var(--vp-bottom, 0px); }
 @media (min-width: 861px) { html.framed .actionbar { bottom: calc(var(--vp-bottom, 0px) + 12px); } }
 .prose .lead { font-size: 1.15rem; color: var(--muted); }
+/* Download tab of the tools site (save.js) */
+html.save-page body { padding: 16px; }
+.save-box { max-width: 520px; margin: 12vh auto 0; display: grid; gap: 14px; justify-items: center; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; }
+.save-box h1 { font-size: 1.6rem; }
+.save-box #file { overflow-wrap: anywhere; }

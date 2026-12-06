@@ -32,6 +32,7 @@
     "Questo tipo di file non si può scaricare da qui.": "This type of file can't be downloaded here.",
     "Questa app non può salvare file: apri la pagina in un browser.": "This app can't save files: open the page in a browser.",
     "Attendi un attimo e riprova.": "Wait a moment and try again.",
+    "Il browser ha bloccato la scheda per il download: consenti le finestre pop-up per strumenti.facilepdf.it e riprova.": "Your browser blocked the download tab: allow pop-ups for strumenti.facilepdf.it and try again.",
     "Questo PDF è protetto da password o da limitazioni. Sbloccalo prima di continuare.": "This PDF is protected by a password or restrictions. Unlock it before continuing.",
     "Il file non sembra un PDF valido o è danneggiato.": "The file doesn't look like a valid PDF, or it is damaged.",
     "Nell'anteprima su claude.ai questo strumento non è attivo, perché usa un motore che sarà incluso nel sito pubblicato. Gli altri strumenti funzionano.": "This tool is not active in the claude.ai preview because it uses an engine included in the published site. The other tools work.",

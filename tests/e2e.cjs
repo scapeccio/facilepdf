@@ -266,6 +266,22 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
     const left = await page.evaluate(() => window.PDFACILE_CORE.Handoff.peek().then((l) => (l ? l.length : 0)));
     results.push([dlOk && handed && got && left === 0 && !fromFrame.length ? "OK " : "ERR", "riquadro: scarica, continua, condividi",
       `download ${dlOk ? "ok" : "no"}, «Continua con» ${handed ? "ok" : "no"}, file condiviso ${got ? "passato al riquadro" : "perso"}, rimasto nel sito ${left}, richieste esterne dal riquadro ${fromFrame.length}`]);
+    // Browsers that ignore downloads from the frame (Firefox: no navigator.userAgentData) save through a tab of the tools site.
+    const ff = await ctx.newPage();
+    await ff.addInitScript((o) => { window.PDFACILE_FRAME_ORIGIN = o; Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined }); }, frameBase);
+    await ff.goto(base + "/ruota-pdf/");
+    const ffFrame = await (await ff.waitForSelector("#tool-frame")).contentFrame();
+    await ffFrame.setInputFiles("#file-input", files.a);
+    await ffFrame.click('[data-r="90"]');
+    await ffFrame.click('[data-act="run"]');
+    await ffFrame.waitForSelector(".result:not([hidden])", { timeout: 30000 });
+    const tabDl = new Promise((r) => ctx.once("page", (p) => p.once("download", (d) => r([p, d]))));
+    const [popup] = await Promise.all([ff.waitForEvent("popup"), ffFrame.click(".result .main-actions .btn.primary")]);
+    const [tab, tdl] = await Promise.race([tabDl, new Promise((r) => setTimeout(() => r([null, null]), 15000))]);
+    const tabOk = tab && tdl && (await pages(fs.readFileSync(await tdl.path()))) === 3 && popup.url().startsWith(frameBase + "/strumento/scarica/");
+    const tabText = tab ? await tab.$eval("#title", (e) => e.textContent) : "";
+    results.push([tabOk && tabText === "Download avviato" ? "OK " : "ERR", "download in una scheda (Firefox)", `scheda ${popup.url().replace(frameBase, "")}, file ${tdl ? tdl.suggestedFilename() : "nessuno"}, «${tabText}»`]);
+    await ff.close();
     // The work area's security policy forbids any connection to another site.
     await page.goto(frameBase + "/strumento/comprimi-pdf/");
     const blocked = await page.evaluate((u) => fetch(u + "/robots.txt").then(() => "inviata", () => "bloccata"), base);
