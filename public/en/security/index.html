@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security and privacy: files never leave your device | FacilePDF</title>
+<meta name="description" content="How FacilePDF keeps your PDFs private: every tool runs in your browser, nothing is uploaded, and you can check it in airplane mode.">
+<link rel="canonical" href="https://facilepdf.it/en/security/">
+<link rel="alternate" hreflang="en" href="https://facilepdf.it/en/security/">
+<link rel="alternate" hreflang="it" href="https://facilepdf.it/sicurezza/">
+<link rel="alternate" hreflang="x-default" href="https://facilepdf.it/sicurezza/">
+<meta name="theme-color" content="#1f45d1">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FacilePDF">
+<meta property="og:title" content="Security and privacy: files never leave your device | FacilePDF">
+<meta property="og:description" content="How FacilePDF keeps your PDFs private: every tool runs in your browser, nothing is uploaded, and you can check it in airplane mode.">
+<meta property="og:url" content="https://facilepdf.it/en/security/">
+<meta property="og:image" content="https://facilepdf.it/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-adsense-account" content="ca-pub-8025788534797499">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=36d74998">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Every tool runs in your browser, on your device. Your files are never sent to FacilePDF or to third parties."}},{"@type":"Question","name":"How can I be sure?","acceptedAnswer":{"@type":"Answer","text":"Open the tool, then turn on airplane mode and use it: it keeps working because it doesn't send anything. Advanced users can also watch the browser's network panel while using a tool, check the security policy of the work area, or read the site's code, which is public on GitHub."}},{"@type":"Question","name":"Can the ads read my files?","acceptedAnswer":{"@type":"Answer","text":"No. The tools run in a separate area, served from strumenti.facilepdf.it, where no ads or third-party code are loaded. The browser doesn't let the scripts on the rest of the page, ads included, read what happens in that area."}},{"@type":"Question","name":"Is FacilePDF GDPR-friendly?","acceptedAnswer":{"@type":"Answer","text":"Since your documents are never transferred to us, we don't process their content at all. The privacy policy explains the few technical data that any website records, and the advertising cookies, which are only used with your consent."}},{"@type":"Question","name":"Can I use it for work documents?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many people use browser-based tools precisely so that confidential documents don't leave their device. Always follow your organization's rules on document handling."}}]}</script>
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="logo" href="/en/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="var(--accent)"/><path d="M19 3v5a2 2 0 0 0 2 2h5z" fill="var(--mark)"/><path d="M11 17h10M11 21.5h7" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/></svg><span>FacilePDF</span><span class="dedica" aria-hidden="true">for Cristiana ♥</span></a>
+  <nav class="row" style="gap:20px"><a class="header-link" href="/en/">Tools</a><a class="header-link" href="/en/guides/">Guides</a><a class="header-link lang-switch" href="/sicurezza/" hreflang="it" lang="it" title="Italiano">IT</a></nav>
+</header>
+<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li aria-current="page">Security and privacy</li></ol></nav><article class="prose">
+  <h1>Security and privacy: your files never leave your device</h1>
+  <p>Most online PDF services ask you to <strong>upload</strong> your document: the file travels to their servers, gets processed there and comes back. FacilePDF works differently. Every tool runs <strong>inside your browser</strong>, using your phone's or computer's processor. Your PDF is never sent to us or to anyone else.</p>
+  <h2>How it works</h2>
+  <ol>
+    <li>When you open a tool, your browser downloads the page and the PDF engine (open-source libraries such as pdf.js, pdf-lib, qpdf and Tesseract), just like any web page. The tool itself loads in a separate, isolated area (see below).</li>
+    <li>When you choose a file, it is read <strong>locally</strong> by your browser. It is not sent over the internet.</li>
+    <li>The result is created on your device and saved with “Download”. When you close the page, nothing is left on our side — because nothing ever reached us.</li>
+  </ol>
+  <h2>The work area is isolated</h2>
+  <p>On a tool page, the part where you choose the file, process it and download the result is a frame served from a separate address, <strong>strumenti.facilepdf.it</strong>. The rest of the page (text, guides, ads) comes from facilepdf.it. This separation gives two guarantees:</p>
+  <ul>
+    <li><strong>The page can't see into the tool.</strong> Browsers don't let a script on one site read the content of a frame from another site (the <em>same-origin policy</em>). So no script on the page, ad scripts included, can read the file you open.</li>
+    <li><strong>The tool can't send anything out.</strong> The work area has a strict security policy (<em>Content Security Policy</em>): it can only run FacilePDF's own code, loads nothing from other sites and is forbidden any connection to addresses outside strumenti.facilepdf.it. No advertising or third-party code runs there.</li>
+  </ul>
+  <p>Advanced users can check it: in the browser's developer tools, the <em>Network</em> panel shows the policy in the <code>Content-Security-Policy</code> header of the strumenti.facilepdf.it page.</p>
+  <h2>Check it yourself, in airplane mode</h2>
+  <p>You don't have to take our word for it:</p>
+  <ol>
+    <li>Open FacilePDF and the tool you need (the first visit needs the internet, to download the page).</li>
+    <li>Turn on <strong>airplane mode</strong>, or disconnect Wi-Fi.</li>
+    <li>Choose your file and use the tool: it works the same, because it doesn't need to send anything.</li>
+  </ol>
+  <p class="muted">Text recognition (OCR), Protect/Unlock PDF and the HEIC tools download their engine the first time you use them; after that they work offline too.</p>
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We don't receive, store or read your documents.</li>
+    <li>We don't ask you to create an account or give your email.</li>
+    <li>We don't add watermarks or change your files beyond what you ask.</li>
+  </ul>
+  <h2>Ideal for confidential documents</h2>
+  <p>Because files stay on your device, FacilePDF is a good fit for documents you'd rather not upload anywhere: contracts, payslips, tax returns, bank statements, ID cards, medical records. For an extra layer, you can also <a href="/en/protect-pdf/">password-protect a PDF</a> with 256-bit AES encryption before sending it.</p>
+  <h2>Open source</h2>
+  <p>The site's code is <a href="https://github.com/scapeccio/facilepdf" rel="noopener">public on GitHub</a>. Anyone can read it and check that it does what this page says.</p>
+  <h2>Advertising</h2>
+  <p>The site is funded by Google AdSense advertising, a contribution towards its running costs. Ads appear on the site's pages (home, guides, the text around the tools), never inside the work area, where no third-party code is loaded. Details are in the <a href="/en/privacy/">privacy policy</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Are my files uploaded to a server?</summary><p>No. Every tool runs in your browser, on your device. Your files are never sent to FacilePDF or to third parties.</p></details><details><summary>How can I be sure?</summary><p>Open the tool, then turn on airplane mode and use it: it keeps working because it doesn&#39;t send anything. Advanced users can also watch the browser&#39;s network panel while using a tool, check the security policy of the work area, or read the site&#39;s code, which is public on GitHub.</p></details><details><summary>Can the ads read my files?</summary><p>No. The tools run in a separate area, served from strumenti.facilepdf.it, where no ads or third-party code are loaded. The browser doesn&#39;t let the scripts on the rest of the page, ads included, read what happens in that area.</p></details><details><summary>Is FacilePDF GDPR-friendly?</summary><p>Since your documents are never transferred to us, we don&#39;t process their content at all. The privacy policy explains the few technical data that any website records, and the advertising cookies, which are only used with your consent.</p></details><details><summary>Can I use it for work documents?</summary><p>Yes. Many people use browser-based tools precisely so that confidential documents don&#39;t leave their device. Always follow your organization&#39;s rules on document handling.</p></details>
+</article></main>
+<footer class="site-footer wrap">
+  <span>© FacilePDF · PDF tools that work in your browser · <span class="dedication">Dedicated to Cristiana <span class="heart" aria-hidden="true">♥</span></span></span>
+  <span class="row footer-links" style="gap:8px 16px"><a href="/en/guides/">Guides</a><a href="/en/security/">Security</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="/en/terms/">Terms of use</a><a href="/en/privacy/">Privacy</a><a href="#" id="cookie-settings" hidden>Cookie preferences</a></span>
+</footer>
+<script src="/assets/js/meta.js?v=f3d8b33c" defer></script>
+<script src="/assets/js/meta.en.js?v=120a2810" defer></script>
+<script src="/assets/js/i18n.js?v=e34a80d7" defer></script>
+<script src="/assets/js/ads-config.js?v=08d2c6ff" defer></script>
+<script src="/assets/js/views.js?v=aefb10f9" defer></script>
+<script src="/assets/js/core.js?v=5169c9c0" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+FacilePDF usa queste librerie open source, incluse senza modifiche:
+
+pdf-lib 1.17.1               MIT          https://github.com/Hopding/pdf-lib
+pdf.js (pdfjs-dist) 3.11.174 Apache-2.0   https://github.com/mozilla/pdf.js
+JSZip 3.10.1                 MIT          https://github.com/Stuk/jszip
+SortableJS 1.15.6            MIT          https://github.com/SortableJS/Sortable
+qpdf-wasm 0.3.1 (qpdf)       ISC / Apache-2.0  https://github.com/neslinesli93/qpdf-wasm , https://github.com/qpdf/qpdf
+
+Caratteri (SIL Open Font License 1.1), tramite Fontsource:
+Inter, Bricolage Grotesque, Caveat
+tesseract.js 5.1.1           Apache-2.0   https://github.com/naptha/tesseract.js
+tesseract.js-core 5.1.1      Apache-2.0   https://github.com/naptha/tesseract.js-core
+Dati linguistici ita/eng (tessdata_best int) Apache-2.0  https://github.com/tesseract-ocr/tessdata
+heic2any 0.0.4 (libheif)     MIT / LGPL-3.0 (libheif)  https://github.com/alexcorvi/heic2any

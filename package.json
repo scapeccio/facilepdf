@@ -1,0 +1,14 @@
+{
+  "name": "pdfacile",
+  "private": true,
+  "description": "Strumenti PDF che funzionano nel browser",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/icons.cjs",
+    "serve": "python3 -m http.server 8080 --directory public",
+    "test": "node tests/e2e.cjs"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}
