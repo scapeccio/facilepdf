@@ -1,6 +1,6 @@
 # FacilePDF
 
-> Nota: la cartella del progetto e il nome del Worker su Cloudflare restano `pdfacile` (nomi interni); il sito si chiama FacilePDF ed è su https://facilepdf.it.
+> Codice sorgente di https://facilepdf.it, pubblicato perché chiunque possa verificare cosa fa il sito (copia pubblica: https://github.com/scapeccio/facilepdf). Licenza MIT (vedi `LICENSE`); le librerie in `public/assets/vendor/` hanno le loro licenze. La cartella del progetto e il nome del Worker su Cloudflare restano `pdfacile` (nomi interni).
 
 Sito di strumenti PDF in italiano, tipo iLovePDF, dove **tutto avviene nel browser**: i file non vengono caricati su nessun server.
 
