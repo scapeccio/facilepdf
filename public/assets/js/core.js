@@ -75,7 +75,7 @@
     },
     pdfjs() {
       const L = window.pdfjsLib;
-      if (!L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = window.PDFACILE_WORKER || BASE + "vendor/pdf.worker.min.js";
+      if (!L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = window.PDFACILE_WORKER || BASE + "vendor/pdf.worker.min.mjs";
       return L;
     },
     /** Opens a PDF with pdf.js for rendering. Throws Error with code "encrypted" if a password is needed. */
@@ -83,14 +83,18 @@
       const L = U.pdfjs();
       const task = L.getDocument({
         data: bytes.slice(0),
-        ...(window.PDFACILE_PREVIEW ? {} : { cMapUrl: BASE + "vendor/cmaps/", cMapPacked: true, standardFontDataUrl: BASE + "vendor/standard_fonts/" }),
-        isEvalSupported: false,
+        // wasm: decoders for JPEG 2000 and JBIG2 images (common in scans) and colour profiles, all served by this site.
+        ...(window.PDFACILE_PREVIEW ? {} : { cMapUrl: BASE + "vendor/cmaps/", cMapPacked: true, standardFontDataUrl: BASE + "vendor/standard_fonts/", wasmUrl: BASE + "vendor/pdfjs-wasm/", iccUrl: BASE + "vendor/pdfjs-iccs/" }),
+        // pdf.js 6 never compiles code from a PDF (the old isEvalSupported switch is gone) and scripting stays off.
       });
       task.onPassword = () => {
         task.destroy();
       };
       try {
-        return await task.promise;
+        const doc = await task.promise;
+        // pdf.js 6 moved destroy() from the document to its loading task; the tools still call view.destroy().
+        if (typeof doc.destroy !== "function") doc.destroy = () => task.destroy();
+        return doc;
       } catch (e) {
         if (e && (e.name === "PasswordException" || /password/i.test(e.message))) throw U.encryptedError();
         throw U.brokenError(e);
@@ -403,8 +407,20 @@
   const Frame = {
     inside: FRAMED && window.parent !== window,
     post(msg) {
-      // Layout data only (sizes, positions, a tool name): never file contents.
-      if (Frame.inside) window.parent.postMessage(Object.assign({ pdfacile: 1 }, msg), "*");
+      // Layout data only (sizes, positions, a tool name): never file contents. Sent only to the page's own
+      // origin, never "*": the browser drops a message whose target origin does not match the parent.
+      if (!Frame.inside) return;
+      const data = Object.assign({ pdfacile: 1 }, msg);
+      for (const o of Frame.parents()) window.parent.postMessage(data, o);
+    },
+    /** Origins the parent page may have: the one the browser reports (ancestorOrigins, or the referrer) if trusted,
+        otherwise every allowed origin, since a mismatched target is simply discarded. */
+    parents() {
+      if (Frame._parents) return Frame._parents;
+      let seen = "";
+      try { seen = (location.ancestorOrigins && location.ancestorOrigins[0]) || (document.referrer && new URL(document.referrer).origin) || ""; } catch (e) { /* unknown */ }
+      const all = [location.origin, ...(document.documentElement.dataset.parents || "").split(" ").filter(Boolean)];
+      return (Frame._parents = seen && Frame.trusted(seen) ? [seen] : [...new Set(all)]);
     },
     /** Origins allowed to embed the frame and talk to it (listed by the build on <html data-parents>). */
     trusted(origin) {

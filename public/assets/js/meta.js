@@ -373,7 +373,7 @@ window.PDFACILE = {
     },
     {
       slug: "heic-in-pdf", cat: "converti-in", icon: "img2pdf",
-      libs: ["sortable"], js: "jpg-in-pdf", eval: true, kw: "heic heif iphone foto immagini convertire",
+      libs: ["sortable"], js: "jpg-in-pdf", kw: "heic heif iphone foto immagini convertire",
       name: "Da HEIC a PDF",
       short: "Trasforma le foto dell'iPhone (HEIC) in un PDF.",
       title: "Convertire HEIC in PDF gratis, senza upload | FacilePDF",
@@ -386,7 +386,7 @@ window.PDFACILE = {
     },
     {
       slug: "heic-in-jpg", cat: "converti-in", icon: "heic2jpg",
-      libs: ["zip"], eval: true, kw: "heic heif iphone foto jpg jpeg convertire",
+      libs: ["zip"], kw: "heic heif iphone foto jpg jpeg convertire",
       name: "Da HEIC a JPG",
       short: "Converti le foto dell'iPhone (HEIC) in JPG, compatibili ovunque.",
       title: "Convertire HEIC in JPG gratis, senza caricare le foto | FacilePDF",

@@ -167,7 +167,8 @@
   /* ---------- HEIC (iPhone photos) ---------- */
   const isHeic = (f) => /image\/hei[cf]/i.test(f.type || "") || /\.hei[cf]$/i.test(f.name || "");
   let heicLoading = null;
-  /** HEIC → JPEG blob. Safari decodes HEIC natively; elsewhere heic2any (libheif) does it. */
+  /** HEIC → JPEG blob. Safari decodes HEIC natively; elsewhere heic-to (libheif, WebAssembly) does it.
+      Its "csp" build runs without 'unsafe-eval', under the work area's strict security policy. */
   async function heicToJpeg(file, quality = 0.92) {
     try {
       const bmp = await createImageBitmap(file);
@@ -177,13 +178,10 @@
       const b = await new Promise((r) => c.toBlob(r, "image/jpeg", quality));
       if (b) return b;
     } catch (e) { /* not supported natively */ }
-    if (!window.heic2any) {
-      heicLoading = heicLoading || core().loadScript(window.PDFACILE_HEIC || core().BASE + "vendor/heic2any.min.js");
-      await heicLoading;
-    }
+    heicLoading = heicLoading || import(window.PDFACILE_HEIC || core().BASE + "vendor/heic-to.csp.min.mjs");
+    const { heicTo } = await heicLoading;
     try {
-      const out = await window.heic2any({ blob: file, toType: "image/jpeg", quality });
-      return Array.isArray(out) ? out[0] : out;
+      return await heicTo({ blob: file, type: "image/jpeg", quality });
     } catch (e) {
       throw new Error(`Non riesco a leggere «${file.name}»: non sembra una foto HEIC valida.`);
     }

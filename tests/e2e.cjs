@@ -6,7 +6,7 @@ const http = require("http"), fs = require("fs"), path = require("path");
 const PUB = path.join(__dirname, "../public");
 const OUT = path.join(__dirname, "out");
 fs.mkdirSync(OUT, { recursive: true });
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".webmanifest": "application/manifest+json", ".bcmap": "application/octet-stream", ".pfb": "application/octet-stream" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".webmanifest": "application/manifest+json", ".bcmap": "application/octet-stream", ".pfb": "application/octet-stream" };
 // The isolated work areas get the security policy written in _headers, as on Cloudflare.
 // Rules are "path\n  Header: value" blocks; for /strumento/ pages the most specific matching rule gives the policy.
 const RULES = fs.readFileSync(path.join(PUB, "_headers"), "utf8").split(/\n(?=\/)/).map((b) => [b.split("\n")[0].trim(), (b.match(/^\s+Content-Security-Policy: (.+)$/m) || [])[1]]).filter((r) => r[1] && r[0].startsWith("/strumento/"));
