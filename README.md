@@ -4,15 +4,16 @@
 
 Sito di strumenti PDF in italiano, tipo iLovePDF, dove **tutto avviene nel browser**: i file non vengono caricati su nessun server.
 
-## Strumenti (14)
+## Strumenti (73)
 
-| Organizza | Riduci e converti | Modifica e firma | Sicurezza |
-|---|---|---|---|
-| Unisci PDF | Comprimi PDF (leggera senza perdita, media, forte) | Firma PDF (disegnata, scritta, immagine) | Proteggi PDF (AES-256, limiti stampa/copia/modifica) |
-| Dividi PDF | Da JPG/PNG/WebP a PDF | Numeri di pagina | Sblocca PDF |
-| Estrai pagine | Da PDF a JPG/PNG | Filigrana | |
-| Organizza pagine (riordina, ruota, elimina) | | Compila moduli | |
-| Ruota PDF | | | |
+Sei categorie; in home ci sono la ricerca, i «Più usati» e le categorie (sul telefono a fisarmonica). Le varianti (Elimina pagine, Aggiungi pagine vuote, Inverti ordine, Crea indice, Etichette di pagina, Rimuovi metadati, Rimuovi pagine vuote, Inverti colori, Colore di sfondo, Effetto scansione, Appiattisci, Ripara, Rimuovi annotazioni, Ripulisci, Permessi, Estrai allegati, Poster, Tutto in una pagina, PDF in CSV/PNG/WebP, Markdown/CSV/PNG/WebP/SVG in PDF, Timbri, Sovrapponi, Cambia colore del testo, Livelli, Linearizza) non sono in home ma si trovano con la ricerca.
+
+- **Organizza**: Unisci, Dividi, Estrai pagine, Organizza pagine (riordina, ruota, duplica, elimina, pagine vuote, inverti), Ruota (anche ad angolo libero), Fronte/retro e alterna, Dividi pagine a metà, Più pagine per foglio, Opuscolo, Elimina pagine, Aggiungi pagine vuote, Inverti ordine pagine, Rimuovi pagine vuote (rilevate in automatico), Ridimensiona pagine (A4, A3, Lettera…), Allegati (vedi, aggiungi, togli), Estrai allegati, Poster su più fogli, Tutto in una pagina
+- **Modifica e annota**: Firma, Numeri di pagina, Numerazione Bates (anche su più file di seguito), Intestazione e piè di pagina, Segnalibri (con indice cliccabile facoltativo), Crea indice, Etichette di pagina, Ritaglia (a mano o togliendo i margini vuoti), Filigrana, Compila moduli, Carta intestata (sotto o sopra il testo, prima pagina diversa), Rimuovi annotazioni, **Annota** (testo, evidenziatore, sottolineato, barrato, frecce, forme, immagini), **Confronta** (parole aggiunte e tolte, zone cambiate, resoconto PDF), **Crea modulo** (testo, caselle, menu, date), Timbri (Approvato, Pagato, Copia conforme, Ricevuto con data, Bozza, testo o immagine), Sovrapponi PDF, Cambia colore del testo, Livelli (OCG: vedi, spegni, elimina)
+- **Converti in PDF**: da JPG/PNG/WebP/SVG, da HEIC, da testo, da Markdown, da CSV; HEIC in JPG
+- **Converti da PDF**: in JPG/PNG/WebP, in Word, in Excel, CSV, JSON e Markdown (tabelle), in testo, OCR, Estrai immagini (qualità originale)
+- **Ottimizza e ripara**: Comprimi (leggera senza perdita, media, forte), Metadati (vedi, modifica, rimuovi), Rimuovi metadati, Bianco e nero (mantenendo il testo o in immagini), Inverti colori, Colore di sfondo, Migliora scansione, Effetto scansione, **PDF/A-2b** (diretto se i caratteri sono incorporati, altrimenti pagine in immagini con testo invisibile/OCR; profilo sRGB, XMP, ID), Raddrizza scansioni, Ripara PDF, Linearizza (visualizzazione web veloce)
+- **Proteggi**: Proteggi (AES-256, limiti stampa/copia/modifica), Sblocca, Appiattisci (pagine in immagini), Permessi (limiti senza password di apertura), Ripulisci (JavaScript, allegati, metadati, dati nascosti), **Oscura** (cancellazione vera: pagine in immagini con testo invisibile fuori dai riquadri; ricerca di parole, codici fiscali, IBAN, email, telefoni)
 
 Altre funzioni:
 - **Continua con…**: passa il risultato a un altro strumento senza riscaricarlo.
@@ -32,7 +33,8 @@ public/                 ← il sito da pubblicare (già generato)
   assets/js/guides.js   le guide (/guide/…)
   assets/js/views.js    template HTML condivisi
   assets/js/core.js     motore comune (file, miniature, risultati, salvataggio)
-  assets/js/tools.js    logica dei singoli strumenti
+  assets/js/tools/common.js  funzioni comuni agli strumenti (miniature, geometria pagine, campi)
+  assets/js/tools/<slug>.js  logica di un singolo strumento (la pagina carica solo il suo)
   assets/vendor/        pdf-lib, pdf.js, JSZip, SortableJS, qpdf (WebAssembly)
   sw.js, manifest.webmanifest, _headers (sicurezza e cache per Cloudflare)
 scripts/build.mjs       rigenera le pagine da meta.js, content.js, guides.js e views.js

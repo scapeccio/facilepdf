@@ -21,7 +21,7 @@ h1.long{font-size:60px}
 .foot{display:flex;gap:16px;align-items:center;font-size:30px;color:#566273}
 .mark{background:linear-gradient(transparent 12%,#ffe14d 12%,#ffe14d 88%,transparent 88%);color:#142030;padding:0 .15em}
 .band{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:#1f45d1;opacity:.08}`;
-const colors = { organizza: "#1f45d1", ottimizza: "#12825a", modifica: "#7b3fc9", sicurezza: "#c0532b" };
+const colors = Object.fromEntries(M.categories.map((c) => [c.id, c.color]));
 const logo = V.LOGO.replace(/var\(--accent\)/g, "#1f45d1").replace(/var\(--mark\)/g, "#ffe14d").replace(/var\(--accent-ink\)/g, "#ffffff");
 function card({ title, icon, color, long, en }) {
   return `<style>${css}</style><div class="c"><div class="band"></div>

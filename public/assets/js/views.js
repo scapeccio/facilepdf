@@ -5,6 +5,31 @@
   const p = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const page = '<path d="M6 2.8h8l4 4V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z"/><path d="M14 2.8V7h4"/>';
   const ICONS = {
+    redact: p(page + '<rect x="7.5" y="10" width="9" height="2.6" rx=".4" fill="currentColor"/><rect x="7.5" y="15" width="6" height="2.6" rx=".4" fill="currentColor"/>'),
+    annotate: p(page + '<path d="M7.5 18.5l1-3.4 6.3-6.3 2.4 2.4-6.3 6.3z"/><path d="M13.6 10l2.4 2.4"/>'),
+    compare: p('<rect x="2.8" y="4" width="8" height="14" rx="1.2"/><rect x="13.2" y="6" width="8" height="14" rx="1.2"/><path d="M5 8.5h3.6M5 11.5h3.6M15.4 10.5h3.6M15.4 13.5h3.6"/><path d="M15.4 16.5h2" stroke-width="2.4" opacity=".55"/>'),
+    formcreate: p(page + '<rect x="7.5" y="9.5" width="9" height="3" rx=".6"/><rect x="7.5" y="15" width="3" height="3" rx=".6"/><path d="M12.5 16.5h4"/>'),
+    stamp: p('<path d="M9.5 12.5V9.8a2.5 2.5 0 1 1 5 0v2.7"/><path d="M5 13.5h14v3.5H5z"/><path d="M6 20.5h12"/>'),
+    overlay: p('<rect x="3" y="3" width="12" height="14" rx="1.2"/><rect x="9" y="7" width="12" height="14" rx="1.2" fill="currentColor" fill-opacity=".14"/>'),
+    textcolor: p('<path d="M6.5 16l5.5-12 5.5 12M8.6 11.5h6.8"/><rect x="4" y="18.5" width="16" height="2.6" rx=".6" fill="currentColor"/>'),
+    layers: p('<path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.3l9 4.8 9-4.8"/><path d="M3 16.2l9 4.8 9-4.8"/>'),
+    linearize: p(page + '<path d="M8 12h8M13.5 9.5L16 12l-2.5 2.5"/><path d="M8 16.5h5"/>'),
+    pdfa: p(page + '<path d="M7.8 18l1.9-5.2 1.9 5.2M8.4 16.4h2.6"/><path d="M13.5 15.5l1.5 1.5 3-3.2"/>'),
+    deskew: p('<rect x="5" y="4" width="11" height="14" rx="1.2" transform="rotate(-8 10.5 11)"/><path d="M9 21h11M17.5 8.5a6 6 0 0 1 2 4.5"/><path d="M19.5 13l-1.8-.6M19.5 13l.6-1.8"/>'),
+    letterhead: p(page + '<rect x="7.5" y="6" width="4" height="3" rx=".5" fill="currentColor" fill-opacity=".25"/><path d="M13 7.5h2.5M8 12.5h8M8 15.5h8M8 18.5h5" opacity=".55"/>'),
+    resize: p('<rect x="3" y="7" width="11" height="14" rx="1.2"/><path d="M13.5 3H21v7.5M21 3l-6.5 6.5"/>'),
+    attach: p('<path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>'),
+    imgextract: p('<rect x="3" y="3" width="12" height="11" rx="1.2"/><path d="M3 11.5l3.5-3.5 3 3 2-2 3.5 3.5"/><path d="M18 12v8.5M14.5 17l3.5 3.5 3.5-3.5"/>'),
+    pdf2xls: p(page + '<rect x="7.5" y="10.5" width="9" height="8" rx=".6"/><path d="M7.5 13.2h9M7.5 15.9h9M10.5 10.5v8"/>'),
+    pdf2csv: p(page + '<path d="M8 12h8M8 15h8M8 18h8"/><path d="M11 11v8M14 11v8" stroke-dasharray="1 1.6"/>'),
+    repair: p('<path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5l2.5-2.5 3 3-2.5 2.5"/>'),
+    annotclean: p('<path d="M4 4h16v11H9l-5 4z"/><path d="M9.5 7.5l5 4.5M14.5 7.5l-5 4.5"/>'),
+    sanitize: p('<path d="M12 2.8 4.5 5.6v6c0 4.7 3.2 8.3 7.5 9.6 4.3-1.3 7.5-4.9 7.5-9.6v-6z"/><path d="M12 8.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>'),
+    permissions: p(page + '<rect x="8" y="13" width="8" height="6" rx="1"/><path d="M10 13v-1.5a2 2 0 0 1 4 0V13"/>'),
+    poster: p('<rect x="3" y="3" width="18" height="18" rx="1.2"/><path d="M12 3v18M3 12h18" stroke-dasharray="2 2"/><path d="M6.5 16.5l3-3.5 2.5 2.5 2-2 3.5 3"/>'),
+    onepage: p('<rect x="7" y="2" width="10" height="20" rx="1.2"/><path d="M7 8.7h10M7 15.3h10" stroke-dasharray="1.8 1.8"/>'),
+    md2pdf: p('<rect x="2.5" y="6" width="13" height="10" rx="1.2"/><path d="M5 13.5v-5l2 2.5 2-2.5v5M12.5 8.5v5M11 12l1.5 1.5L14 12"/><path d="M17.5 11h3M19 9.5l1.5 1.5-1.5 1.5"/><path d="M17.5 19h4"/>'),
+    csv2pdf: p('<rect x="2.5" y="4" width="13" height="12" rx="1"/><path d="M2.5 8h13M2.5 12h13M7 4v12M11 4v12"/><path d="M17.5 11h3M19 9.5l1.5 1.5-1.5 1.5"/><path d="M17.5 19h4"/>'),
     merge: p('<rect x="3" y="3" width="8" height="11" rx="1.2"/><rect x="13" y="3" width="8" height="11" rx="1.2"/><path d="M7 17v2.5h10V17M12 19.5V22"/>'),
     split: p('<rect x="7" y="2" width="10" height="9" rx="1.2"/><path d="M12 11v3M7 17l-3 3M17 17l3 3"/><rect x="2.5" y="16" width="6" height="6" rx="1" transform="rotate(0)"/><rect x="15.5" y="16" width="6" height="6" rx="1"/>'),
     extract: p(page + '<path d="M9 13h6M12 10v6"/>'),
@@ -15,6 +40,21 @@
     pdf2img: p(page + '<path d="M8 17l2.5-3 2 2 1.5-1.5 2 2.5"/><circle cx="9.5" cy="11" r="1"/>'),
     sign: p('<path d="M3 17c2.5 0 3.5-9 6-9s1 9 3.5 9 2-4 4-4 1.5 2 4.5 2"/><path d="M3 21h18"/>'),
     numbers: p(page + '<path d="M10 18h4M12 18v-5l-1.5 1"/>'),
+    header: p(page + '<path d="M8 6.5h4M8 18h8"/><path d="M8 10.5h8M8 13.5h8" opacity=".45"/>'),
+    bookmark: p('<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/>'),
+    toc: p(page + '<path d="M8 10h5M8 13h5M8 16h5M15.5 10h.5M15.5 13h.5M15.5 16h.5"/>'),
+    labels: p('<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9-8-8z"/><circle cx="8" cy="8" r="1.4"/>'),
+    meta: p(page + '<circle cx="12" cy="14" r="3.2"/><path d="M12 13.2v2.4M12 11.9v.1"/>'),
+    metaclean: p(page + '<path d="M9.5 11.5l5 5M14.5 11.5l-5 5"/>'),
+    grayscale: p('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" opacity=".35" stroke="none"/>'),
+    invert: p(page + '<circle cx="11.5" cy="14" r="3.6"/><path d="M11.5 10.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor" stroke="none"/>'),
+    paper: p('<path d="M6 2.8h8l4 4V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z" fill="currentColor" fill-opacity=".18"/><path d="M14 2.8V7h4"/>'),
+    enhance: p(page + '<path d="M11.5 10.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M15.5 16.5l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/>'),
+    scanlook: p('<rect x="3" y="12" width="18" height="6" rx="1.2"/><path d="M6 12V5.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V12M6.5 15h5"/>'),
+    crop: p('<path d="M6.5 2.5v13a2 2 0 0 0 2 2h13"/><path d="M2.5 6.5h13a2 2 0 0 1 2 2v13"/>'),
+    blankremove: p(page + '<path d="M9 14.5h6"/>'),
+    flatten: p('<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" opacity=".55"/>'),
+    bates: p(page + '<rect x="7.5" y="13.5" width="9" height="5" rx=".8"/><path d="M9.5 16h5"/>'),
     watermark: p(page + '<path d="M8 17l8-8M9 10.5h3"/>'),
     form: p('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4M7 12h10M7 16h10"/><rect x="14" y="6.5" width="3" height="3" rx=".5"/>'),
     lock: p('<rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>'),
@@ -36,6 +76,15 @@
     txt2pdf: p('<path d="M4 5h9M4 9h9M4 13h6"/><path d="M15 12h3.5M17.5 9l3 3-3 3"/><path d="M14 18h7"/>'),
     offline: p('<path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/><path d="M3 3l18 18"/>'),
     user: p('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+    copy: p('<rect x="8" y="8" width="12.5" height="12.5" rx="1.5"/><path d="M16 8V5a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 4 5v9.5A1.5 1.5 0 0 0 5.5 16H8"/>'),
+    blankpage: p(page + '<path d="M11.5 11v6M8.5 14h6"/>'),
+    deletepages: p(page + '<path d="M9 12.5l5 5M14 12.5l-5 5"/>'),
+    reverse: p('<path d="M7 3.5v17M3.5 7 7 3.5 10.5 7"/><path d="M17 20.5v-17M13.5 17l3.5 3.5 3.5-3.5"/>'),
+    interleave: p('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><path d="M10 7.5h4.5a2 2 0 0 1 2 2V12M14 16.5H9.5a2 2 0 0 1-2-2V12"/>'),
+    halves: p('<rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M12 2.5v19" stroke-dasharray="2.2 2.2"/>'),
+    nup: p('<rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="6" y="6" width="5" height="5" rx=".6"/><rect x="13" y="6" width="5" height="5" rx=".6"/><rect x="6" y="13" width="5" height="5" rx=".6"/><rect x="13" y="13" width="5" height="5" rx=".6"/>'),
+    booklet: p('<path d="M12 6.5C9.5 4.8 6.5 4.5 3 5v13.5c3.5-.5 6.5-.2 9 1.5 2.5-1.7 5.5-2 9-1.5V5c-3.5-.5-6.5-.2-9 1.5z"/><path d="M12 6.5V20"/>'),
+    search: p('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     guide: p('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>'),
   };
   const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="var(--accent)"/><path d="M19 3v5a2 2 0 0 0 2 2h5z" fill="var(--mark)"/><path d="M11 17h10M11 21.5h7" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
@@ -115,7 +164,7 @@
   const SOURCE = "https://github.com/scapeccio/facilepdf";
   const TOOLS_HOST = "strumenti.facilepdf.it";
   // Italian guide ↔ English guide (only where both exist).
-  const GUIDE_PAIRS = { "ridurre-pdf-sotto-1-mb": "reduce-pdf-size-under-1-mb", "unire-pdf-dal-telefono": "merge-pdf-on-phone", "scansionare-documento-telefono-pdf": "scan-document-with-phone-to-pdf", "convertire-pdf-in-word": "convert-pdf-to-word-free", "firma-grafica-o-digitale": "electronic-vs-digital-signature", "siti-pdf-online-sono-sicuri": "are-online-pdf-tools-safe", "pdf-senza-caricarlo-online": "edit-pdf-without-uploading" };
+  const GUIDE_PAIRS = { "ridurre-pdf-sotto-1-mb": "reduce-pdf-size-under-1-mb", "unire-pdf-dal-telefono": "merge-pdf-on-phone", "scansionare-documento-telefono-pdf": "scan-document-with-phone-to-pdf", "convertire-pdf-in-word": "convert-pdf-to-word-free", "firma-grafica-o-digitale": "electronic-vs-digital-signature", "siti-pdf-online-sono-sicuri": "are-online-pdf-tools-safe", "pdf-senza-caricarlo-online": "edit-pdf-without-uploading", "numerazione-bates-pdf": "bates-numbering-pdf", "tesi-in-pdfa": "convert-thesis-to-pdfa", "oscurare-dati-personali-pdf": "redact-personal-data-pdf" };
   /** URL of the same page in the other language: kind = home | tool | guides | guide | privacy. */
   function altHref(kind, id) {
     const other = isEn() ? "it" : "en";
@@ -150,18 +199,41 @@
   <span class="row footer-links" style="gap:8px 16px"><a href="${ghref("")}">${T("Guide")}</a><a href="${ihref("security")}">${isEn() ? "Security" : "Sicurezza"}</a><a href="${ihref("about")}">${isEn() ? "About" : "Chi siamo"}</a><a href="${ihref("contact")}">${isEn() ? "Contact" : "Contatti"}</a><a href="${ihref("terms")}">${isEn() ? "Terms of use" : "Termini d'uso"}</a><a href="${phref()}">Privacy</a><a href="#" id="cookie-settings" hidden>${T("Preferenze cookie")}</a></span>
 </footer>`;
   }
-  function card(t) {
-    return `<a class="card" data-cat="${t.cat}" href="${href(t.slug)}">${icon(t)}<h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></a>`;
+  function card(t, cls = "") {
+    return `<a class="card${cls ? " " + cls : ""}" data-cat="${t.cat}" href="${href(t.slug)}">${icon(t)}<h3>${esc(t.name)}</h3><p>${esc(t.short)}</p></a>`;
   }
+  // Home: how many tools each category shows before «Mostra tutti» (wide screens / phones).
+  const SHOW = { wide: 8, phone: 6 };
+  /** Tools listed on the home page and in suggestions: variants (home: false) only come up in the search. */
+  const listed = () => allTools().filter((t) => t.home !== false);
+  /** Popular tools first, then the rest in catalogue order. */
+  function byPopularity(list) {
+    const pop = M.popular || [];
+    const rank = (t) => { const i = pop.indexOf(t.slug); return i < 0 ? pop.length : i; };
+    return list.map((t, i) => [t, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+  }
+  const countLabel = (n) => (isEn() ? `${n} ${n === 1 ? "tool" : "tools"}` : `${n} ${n === 1 ? "strumento" : "strumenti"}`);
+  const moreLabel = (n) => (isEn() ? `Show all (${n})` : `Mostra tutti (${n})`);
   function home() {
-    const cats = M.categories.map((c, i) => {
-      const items = allTools().filter((t) => t.cat === c.id).map(card).join("");
-      return `<section class="cat" id="${c.id}"><h2>${esc(catName(c.id))}</h2><div class="grid">${items}</div></section>${i === 0 ? adSlot("home") : ""}`;
-    }).join("");
+    const popular = (M.popular || []).map(tool).filter(Boolean);
+    const cats = M.categories.map((c) => {
+      const items = listed().filter((t) => t.cat === c.id);
+      if (!items.length) return "";
+      const cards = items.map((t, i) => card(t, [i >= SHOW.phone ? "extra-m" : "", i >= SHOW.wide ? "extra" : ""].filter(Boolean).join(" "))).join("");
+      const more = items.length > SHOW.phone ? `<button type="button" class="more${items.length > SHOW.wide ? "" : " more-m"}">${moreLabel(items.length)}</button>` : "";
+      return `<section class="cat acc" id="${c.id}" data-cat="${c.id}"><h2><button type="button" class="acc-btn" aria-expanded="true" aria-controls="${c.id}-list"><span class="dot" aria-hidden="true"></span><span class="acc-name">${esc(catName(c.id))}</span><span class="count">${countLabel(items.length)}</span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="acc-body" id="${c.id}-list"><div class="grid">${cards}</div>${more}</div></section>`;
+    }).join("\n  ");
+    const hints = isEn() ? ["merge", "compress", "PDF/A", "password"] : ["unire", "comprimere", "PDF/A", "password"];
     return `<main class="wrap">
   <section class="hero">
     <h1>${T("Lavora sui PDF")} <span class="mark">${T("senza caricarli")}</span> ${T("da nessuna parte.")}</h1>
     <p>${T("Unisci, dividi, comprimi, firma e converti i tuoi PDF gratis. Tutto avviene nel tuo browser: i documenti restano sul tuo telefono o computer.")}</p>
+    <form class="search" role="search" action="#">
+      ${ICONS.search}
+      <input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" aria-label="${T("Cerca uno strumento")}" placeholder="${T("Cerca uno strumento: unire, comprimere, password…")}" data-short="${T("Cerca uno strumento…")}">
+    </form>
+    <p class="search-hint"><span>${T("Prova:")}</span> ${hints.map((h) => `<button type="button" data-q="${h}">${h}</button>`).join("")}</p>
     <ul class="trust">
       <li>${ICONS.shield}<span><strong>${isEn() ? "No uploads" : "Nessun caricamento"}</strong> ${isEn() ? "Your files never leave your device." : "I file non lasciano il tuo dispositivo."}</span></li>
       <li>${ICONS.offline}<span><strong>${isEn() ? "Works offline" : "Funziona offline"}</strong> ${isEn() ? "Even in airplane mode, after the first visit." : "Anche in modalità aereo, dopo la prima visita."}</span></li>
@@ -170,7 +242,13 @@
     <a class="trust-link" href="${ihref("security")}">${isEn() ? "How we protect your files →" : "Come proteggiamo i tuoi file →"}</a>
   </section>
   <div id="shared" hidden></div>
+  <section class="cat search-results" id="search-results" aria-live="polite" hidden></section>
+  <div id="catalog">
+  <section class="cat popular"><h2>${T("Più usati")}</h2><div class="grid">${popular.map((t) => card(t)).join("")}</div></section>
+  ${adSlot("home")}
+  <nav class="catnav" aria-label="${T("Categorie")}">${M.categories.filter((c) => listed().some((t) => t.cat === c.id)).map((c) => `<a href="#${c.id}" data-cat="${c.id}">${esc(catName(c.id))}</a>`).join("")}</nav>
   ${cats}
+  </div>
   ${GUIDES().length ? `<section class="cat"><h2>${T("Guide")}</h2><div class="grid">${GUIDES().slice(0, 4).map(guideCard).join("")}</div></section>` : ""}
 </main>`;
   }
@@ -218,6 +296,7 @@
     </div>
   ${privacyBadge(t)}
   ${isStatic() ? toolFrame(t) : toolApp(slug)}
+  ${c.see && tool(c.see[0]) ? `<p class="see-also">${esc(c.see[1])} <a href="${href(c.see[0])}">${esc(tool(c.see[0]).name)} →</a></p>` : ""}
   ${adSlot("tool")}
   <aside class="ad-side-wrap">${adSlot("side")}</aside>
   ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -527,5 +606,5 @@
 </main>`;
   }
 
-  window.PDFACILE_VIEWS = { security, securityFaq, toolFaq, about, contact, terms, notFound, ihref, INFO, lang, isEn, withLang, site, allTools, toolByPath, catName, phref, altHref, GUIDE_PAIRS, guide, ghref, guidesIndex, guidePage, toolCrumbs, guideCrumbs, adsOn, adSlot, toolApp, framePath, ICONS, LOGO, esc, href, tool, icon, header, footer, home, toolPage, privacy };
+  window.PDFACILE_VIEWS = { security, securityFaq, toolFaq, about, contact, terms, notFound, ihref, INFO, lang, isEn, withLang, site, allTools, toolByPath, catName, phref, altHref, GUIDE_PAIRS, guide, ghref, guidesIndex, guidePage, toolCrumbs, guideCrumbs, adsOn, adSlot, toolApp, framePath, ICONS, LOGO, esc, href, tool, icon, header, footer, home, toolPage, privacy, card, listed, byPopularity, countLabel };
 })();

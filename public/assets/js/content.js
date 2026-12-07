@@ -97,6 +97,38 @@ window.PDFACILE_CONTENT = {
       ["La compressione rovina il documento?", "«Leggera» no. Con «Media» e «Forte» le pagine diventano immagini: restano leggibili ma il testo non è più selezionabile, quindi conserva sempre anche l'originale."],
     ],
   },
+  "metadati-pdf": {
+    h: "Vedere e modificare i metadati di un PDF",
+    see: ["rimuovi-metadati", "Vuoi solo cancellarli prima di inviare il file?"],
+    intro: [
+      "Ogni PDF può contenere informazioni che non si vedono sulle pagine: titolo, autore, oggetto, parole chiave, il programma che l'ha creato e le date di creazione e modifica. Spesso c'è anche un blocco XMP con gli stessi dati. Chi riceve il file li legge nelle proprietà del documento, e i motori di ricerca usano il titolo come nome del risultato.",
+      "Qui li vedi tutti appena scegli il file, li correggi oppure li cancelli con un solo pulsante. Le pagine restano identiche.",
+    ],
+    uses: [
+      "Dare un titolo corretto a un PDF da pubblicare su un sito.",
+      "Correggere l'autore di un documento creato sul computer di un collega.",
+      "Controllare che informazioni contiene un PDF ricevuto.",
+    ],
+    faq: [
+      ["Perché il titolo che vedo nel browser è diverso dal nome del file?", "Molti lettori mostrano il titolo salvato nei metadati invece del nome del file. Correggilo qui e il problema sparisce."],
+    ],
+  },
+  "rimuovi-metadati": {
+    h: "Rimuovere i metadati da un PDF",
+    see: ["metadati-pdf", "Vuoi modificarli invece di cancellarli?"],
+    intro: [
+      "Un PDF creato con Word o con un altro programma porta spesso con sé il nome di chi l'ha scritto, il nome del computer o dell'azienda, il programma usato e le date. Prima di inviare un curriculum anonimo, un documento a una controparte o un file da pubblicare, è meglio toglierle.",
+      "Lo strumento cancella titolo, autore, oggetto, parole chiave, programma, date e il blocco XMP, dove queste informazioni spesso restano anche quando le proprietà sembrano vuote. Il contenuto delle pagine non cambia.",
+    ],
+    uses: [
+      "Inviare un documento senza il nome dell'autore nelle proprietà.",
+      "Pubblicare un PDF senza rivelare il programma o la data di creazione.",
+      "Pulire un file prima di caricarlo su un portale.",
+    ],
+    faq: [
+      ["Il file viene inviato da qualche parte per pulirlo?", "No: tutto avviene nel browser, anche la lettura dei metadati. Il file non lascia il tuo dispositivo."],
+    ],
+  },
   "jpg-in-pdf": {
     h: "Convertire foto e JPG in PDF",
     intro: [
@@ -147,6 +179,7 @@ window.PDFACILE_CONTENT = {
   },
   "numeri-di-pagina": {
     h: "Numerare le pagine di un PDF",
+    see: ["numerazione-bates", "Ti serve una numerazione per atti legali (DOC-000001…)?"],
     intro: [
       "Aggiungi la numerazione a un PDF che ne è privo: tesi, relazioni, fascicoli, documenti uniti da più file. Scegli dove mettere il numero (in alto o in basso, a sinistra, al centro o a destra), il formato e da che numero partire.",
       "Puoi saltare la copertina e vedere un'anteprima sulla pagina prima di salvare. La numerazione rispetta anche le pagine ruotate.",
@@ -160,6 +193,96 @@ window.PDFACILE_CONTENT = {
       ["Posso iniziare da un numero diverso da 1?", "Sì: imposta «Primo numero», ad esempio 5 se il documento continua un fascicolo precedente."],
     ],
   },
+  "numerazione-bates": {
+    h: "Numerazione Bates dei PDF",
+    see: ["numeri-di-pagina", "Ti serve solo «Pagina 1 di 10»?"],
+    intro: [
+      "La numerazione Bates mette su ogni pagina un codice univoco e progressivo, di solito un prefisso e un numero a cifre fisse: DOC-000001, DOC-000002 e così via. È lo standard per gli atti legali e le cause, per i documenti prodotti in giudizio, per le pratiche assicurative e gli archivi: chiunque può citare una pagina precisa senza ambiguità.",
+      "Puoi numerare più PDF in una volta sola: la numerazione continua da un file all'altro, nell'ordine che scegli, e ogni file mantiene il suo nome. Il codice è testo vero, quindi si può cercare, e le pagine non vengono ridisegnate.",
+    ],
+    uses: [
+      "Numerare i documenti da depositare o da scambiare con la controparte.",
+      "Preparare un fascicolo di allegati in cui ogni pagina ha un riferimento univoco.",
+      "Numerare le pagine di una pratica prima di archiviarla o inviarla.",
+    ],
+    faq: [
+      ["Posso continuare una numerazione già iniziata?", "Sì: imposta il «Primo numero», ad esempio 151 se l'ultimo documento numerato finiva con DOC-000150."],
+      ["Che differenza c'è con i numeri di pagina?", "I numeri di pagina ripartono da 1 in ogni documento. Il codice Bates è unico su tutto l'insieme dei documenti e di solito ha un prefisso che identifica la pratica o la parte."],
+    ],
+  },
+  "intestazione-pie-di-pagina": {
+    h: "Intestazione e piè di pagina in un PDF",
+    see: ["numeri-di-pagina", "Ti basta il numero di pagina?"],
+    intro: [
+      "Aggiungi un testo in alto o in basso a ogni pagina: il nome dello studio o dell'azienda, il titolo del documento, «Riservato», la data, il numero di pagina. Ci sono sei posizioni, a sinistra, al centro e a destra, sia in alto sia in basso: scrivi solo in quelle che ti servono.",
+      "I campi {pagina}, {totale}, {data} e {file} vengono sostituiti pagina per pagina, così «Pagina {pagina} di {totale}» diventa «Pagina 3 di 12». Puoi escludere la copertina, scegliere solo alcune pagine e, per la stampa fronte-retro, tenere i testi laterali sempre sul bordo esterno.",
+    ],
+    uses: [
+      "Mettere il nome dello studio e la data su una relazione o un preventivo.",
+      "Segnare ogni pagina come «Bozza» o «Riservato» insieme al numero di pagina.",
+      "Aggiungere il nome del file in basso, per riconoscere le pagine stampate.",
+    ],
+    faq: [
+      ["Il testo copre il contenuto delle pagine?", "Viene scritto nel margine, a circa il 4% dal bordo. Se una pagina ha contenuto fino al bordo, riduci la dimensione del testo o scegli una posizione libera."],
+      ["Che data viene usata?", "La data di oggi, nel formato giorno/mese/anno."],
+    ],
+  },
+  "segnalibri-pdf": {
+    h: "Modificare i segnalibri di un PDF",
+    see: ["crea-indice-pdf", "Vuoi anche una pagina di indice stampabile?"],
+    intro: [
+      "I segnalibri sono il menu dei capitoli che i lettori PDF mostrano di lato: un clic e sei alla pagina giusta. Molti PDF non li hanno, altri li hanno sbagliati o con titoli incomprensibili. Qui vedi quelli esistenti, li rinomini, li sposti, ne aggiungi di nuovi toccando la pagina a cui devono portare.",
+      "Puoi organizzarli in capitoli e sottocapitoli, fino a tre livelli, e fare in modo che il pannello dei segnalibri si apra da solo quando si apre il file. Se vuoi, aggiungi anche una pagina di indice all'inizio, con le voci cliccabili.",
+    ],
+    uses: [
+      "Rendere navigabile un manuale, una tesi o un regolamento lungo.",
+      "Dare un segnalibro a ogni documento di un fascicolo unito.",
+      "Correggere i segnalibri creati male da un programma di scansione.",
+    ],
+    faq: [
+      ["Le pagine vengono modificate?", "No: i segnalibri sono informazioni di navigazione del file. Le pagine restano identiche, a meno che tu non aggiunga la pagina di indice."],
+    ],
+  },
+  "crea-indice-pdf": {
+    h: "Creare un indice cliccabile per un PDF",
+    see: ["segnalibri-pdf", "Ti servono solo i segnalibri, senza pagina di indice?"],
+    intro: [
+      "Un indice all'inizio rende un documento lungo molto più facile da consultare, anche stampato. Scegli le voci, cioè i titoli e le pagine a cui portano, e FacilePDF crea una o più pagine di indice con i titoli, i puntini e i numeri di pagina allineati a destra.",
+      "Ogni voce è cliccabile e porta alla sua pagina; vengono creati anche i segnalibri corrispondenti nel pannello laterale. Se il PDF ha già dei segnalibri, li trovi pronti come voci dell'indice.",
+    ],
+    uses: [
+      "Aggiungere l'indice a una tesi, una dispensa o un manuale esportato senza.",
+      "Creare l'indice di un fascicolo di documenti uniti.",
+      "Preparare un indice degli allegati da depositare o inviare.",
+    ],
+    faq: [
+      ["Posso fare voci di secondo livello?", "Sì: usa la freccia → per spostare una voce sotto la precedente; nell'indice appare rientrata."],
+    ],
+  },
+  "etichette-pagina": {
+    h: "Etichette di pagina: i, ii, iii e poi 1, 2, 3",
+    see: ["numeri-di-pagina", "Vuoi i numeri stampati sulle pagine?"],
+    intro: [
+      "Nei libri la premessa è numerata i, ii, iii e il primo capitolo riparte da 1. Le etichette di pagina portano questa numerazione nel PDF: il lettore mostra «iii» o «1» nella casella della pagina, e cercando «pagina 1» arrivi davvero al primo capitolo, non alla copertina.",
+      "Imposti degli intervalli, ognuno con il suo stile (numeri, romani, lettere), un prefisso facoltativo come «A-» per gli allegati e il numero di partenza. Le etichette non vengono stampate e le pagine restano identiche.",
+    ],
+    uses: [
+      "Far coincidere i numeri del lettore PDF con quelli stampati di un libro o di una tesi.",
+      "Numerare gli allegati come A-1, A-2… dentro un fascicolo unico.",
+      "Togliere etichette sbagliate che confondono la navigazione.",
+    ],
+    faq: [
+      ["Tutti i lettori PDF mostrano le etichette?", "Quasi tutti: Adobe Acrobat, il lettore di Chrome e di Firefox, Anteprima su Mac. Alcune app molto semplici mostrano solo la posizione della pagina."],
+    ],
+  },
+  "pdf-bianco-nero": {"h": "Convertire un PDF in bianco e nero", "see": ["migliora-scansione", "È una scansione grigia o sbiadita?"], "intro": ["Stampare un PDF a colori consuma inchiostro colorato anche quando non serve, e alcuni portali e tipografie chiedono documenti in scala di grigi. Questo strumento toglie i colori da tutte le pagine.", "Di base aggiunge sopra ogni pagina uno strato che toglie il colore: niente viene ridisegnato, il testo resta selezionabile e il file pesa quasi uguale. Se ti serve la certezza che il file sia grigio per qualsiasi programma, scegli «Converti in immagini»: le pagine diventano immagini in scala di grigi a 200 dpi."], "uses": ["Stampare un documento a colori su una stampante in bianco e nero, o risparmiare inchiostro colorato.", "Consegnare un PDF in scala di grigi a una tipografia o a un portale.", "Rendere più sobrio un documento pieno di evidenziazioni colorate."], "faq": [["Posso tornare ai colori dopo?", "Conserva l'originale: con «Mantieni il testo» i colori sono ancora nel file, sotto lo strato, ma non c'è un modo semplice per toglierlo."]]},
+  "inverti-colori-pdf": {"h": "Invertire i colori di un PDF", "see": ["colore-sfondo-pdf", "Preferisci uno sfondo colorato più tenue?"], "intro": ["Leggere a lungo un PDF bianco sullo schermo, di sera, stanca gli occhi. Invertendo i colori il fondo diventa nero e il testo chiaro, come nella modalità scura delle app.", "Il risultato è un nuovo PDF che puoi leggere con qualsiasi lettore, anche quelli senza modalità scura. Niente viene ridisegnato: il testo resta selezionabile e ricercabile."], "uses": ["Leggere dispense e articoli di sera sul tablet.", "Ridurre l'abbagliamento per chi è sensibile alla luce.", "Preparare un documento da proiettare in una sala buia."], "faq": [["Si può stampare la versione invertita?", "Sì, ma consumerebbe moltissimo inchiostro: è pensata per lo schermo."]]},
+  "colore-sfondo-pdf": {"h": "Cambiare il colore di sfondo di un PDF", "see": ["inverti-colori-pdf", "Vuoi il testo chiaro su fondo scuro?"], "intro": ["Il bianco puro può essere abbagliante, e molte persone con dislessia leggono meglio su uno sfondo colorato tenue. Questo strumento dà alle pagine il colore di una carta giallina, azzurra, verde chiaro, rosa o crema, oppure un colore a scelta.", "Funziona come stampare su carta colorata: il bianco prende il colore, il nero resta nero e anche le immagini si tingono leggermente. Il testo resta selezionabile."], "uses": ["Rendere più riposante la lettura di dispense lunghe.", "Preparare materiali per studenti con dislessia.", "Distinguere a colpo d'occhio versioni diverse di un documento."], "faq": [["Quale colore è più riposante?", "Dipende dalla persona: giallino e crema sono i più usati. Prova l'anteprima con colori diversi."]]},
+  "migliora-scansione": {"h": "Migliorare una scansione PDF", "see": ["ocr-pdf", "Vuoi rendere il testo selezionabile e ricercabile?"], "intro": ["Le scansioni fatte con il telefono o con scanner economici escono spesso grigie, sbiadite o con lo sfondo giallastro. Qui regoli luminosità, contrasto e saturazione e, soprattutto, «sbianchi lo sfondo»: le zone chiare diventano bianco carta e il testo risalta.", "L'anteprima mostra il risultato mentre muovi i cursori. Le pagine vengono ridisegnate come immagini: dopo puoi passare il file a «Testo da scansione (OCR)» per renderlo di nuovo ricercabile."], "uses": ["Rendere leggibile la foto di un documento fatta con poca luce.", "Pulire lo sfondo di una scansione prima di inviarla o stamparla.", "Trasformare una scansione a colori in un bianco e nero netto."], "faq": [["Il file diventa più pesante?", "Dipende: con lo sfondo bianco le immagini si comprimono meglio, quindi spesso pesa meno. A 300 dpi può pesare di più."]]},
+  "effetto-scansione": {"h": "Dare a un PDF l'aspetto di una scansione", "see": ["migliora-scansione", "Vuoi l'opposto, migliorare una scansione?"], "intro": ["A volte serve che un documento digitale abbia lo stesso aspetto degli altri documenti scansionati di un fascicolo. Questo strumento converte le pagine in grigio, aggiunge una grana leggera, scurisce un po' i neri e inclina le pagine di pochi decimi di grado, come una vera scansione.", "Puoi regolare l'intensità, togliere l'inclinazione e mantenere i colori. Le pagine diventano immagini."], "uses": ["Uniformare l'aspetto di un fascicolo di documenti misti.", "Preparare esempi o prove di stampa realistiche.", "Simulare una fotocopia per una presentazione."], "faq": [["L'effetto è sempre uguale?", "Sì: la grana e l'inclinazione sono calcolate in modo fisso per ogni pagina, quindi l'anteprima corrisponde al risultato."]]},
+  "ritaglia-pdf": {"h": "Ritagliare le pagine di un PDF", "intro": ["Margini enormi, bordi neri di una scansione, intestazioni da togliere: ritagliando le pagine tieni solo la parte che ti serve. Trascini un rettangolo sull'anteprima e scegli se applicarlo a tutte le pagine, solo alle pari o dispari, o solo a quella mostrata.", "Con «Togli i margini bianchi» ogni pagina viene ritagliata da sola sul suo contenuto, lasciando il margine che scegli. Niente viene ridisegnato: cambia solo l'area visibile, quindi testo e immagini restano identici."], "uses": ["Togliere i margini bianchi per leggere meglio un PDF sul telefono o sull'e-reader.", "Eliminare i bordi scuri di una scansione.", "Tenere solo una parte della pagina, ad esempio una tabella o un grafico."], "faq": [["Il contenuto tagliato viene cancellato?", "Non viene mostrato né stampato, ma resta nel file. Se devi eliminare davvero informazioni riservate, appiattisci le pagine dopo il ritaglio."]]},
+  "rimuovi-pagine-vuote": {"h": "Rimuovere le pagine vuote da un PDF", "see": ["elimina-pagine", "Vuoi scegliere tu le pagine da eliminare?"], "intro": ["Quando scansioni in fronte-retro fogli scritti da una parte sola, metà delle pagine del PDF sono bianche. Questo strumento le trova da solo: controlla quanta parte di ogni pagina è scura, ignorando il bordo dove gli scanner lasciano ombre.", "Le pagine vuote compaiono già segnate tra le miniature: controlli, togli o aggiungi un segno con un tocco, e salvi. Se una scansione ha un po' di sporco, alza la tolleranza."], "uses": ["Pulire una scansione fronte-retro con molti retri vuoti.", "Togliere le pagine bianche lasciate da Word o da un'esportazione.", "Ridurre il numero di pagine prima di inviare un documento."], "faq": [["Una pagina con solo un numero di pagina viene considerata vuota?", "Con la tolleranza standard di solito sì, perché il numero occupa pochissimo spazio. Abbassa la tolleranza se vuoi conservarla."]]},
+  "appiattisci-pdf": {"h": "Appiattire un PDF in immagini", "see": ["proteggi-pdf", "Vuoi impedire che il PDF venga aperto senza password?"], "intro": ["Appiattire significa trasformare ogni pagina in un'immagine di sé stessa. Il testo non si può più selezionare, copiare o modificare con un editor PDF, e spariscono campi dei moduli, commenti, livelli, link e qualsiasi contenuto nascosto sotto la parte visibile.", "È utile prima di inviare un documento che non deve essere modificato facilmente, o dopo aver coperto informazioni riservate, per essere sicuri che sotto non resti nulla. Il file di solito pesa di più e il testo non è più ricercabile."], "uses": ["Inviare un documento compilato in modo che i campi non si possano più cambiare.", "Eliminare davvero il testo coperto da rettangoli neri.", "Evitare il copia e incolla di un testo da un PDF condiviso."], "faq": [["Posso tornare indietro?", "No: conserva sempre l'originale. Puoi però ricavare di nuovo il testo con «Testo da scansione (OCR)»."]]},
   "filigrana-pdf": {
     h: "Aggiungere una filigrana a un PDF",
     intro: [
@@ -294,6 +417,591 @@ window.PDFACILE_CONTENT = {
       "Trasformare appunti o un testo copiato in un PDF da inviare.",
       "Convertire file .txt esportati da altri programmi.",
       "Preparare velocemente una lettera semplice in PDF.",
+    ],
+  },
+  "fronte-retro-pdf": {
+    h: "Rimettere in ordine una scansione fronte-retro",
+    intro: [
+      "Molti scanner da ufficio e quasi tutte le stampanti multifunzione di casa leggono un solo lato del foglio. Per scansionare un documento fronte-retro si passano prima tutti i fronti, poi si gira il blocco di fogli e si passano i retri: il risultato è un PDF con le pagine nell'ordine sbagliato. «Fronte/retro e alterna» le rimette a posto: fronte 1, retro 1, fronte 2, retro 2.",
+      "Se i retri sono in un secondo PDF, scegli entrambi i file: le pagine vengono alternate. Lo stesso funziona con più file, ad esempio per intercalare le pagine di due versioni di un documento. Tutto avviene nel browser, senza caricare le scansioni da nessuna parte.",
+    ],
+    uses: [
+      "Sistemare la scansione di un contratto o di un modulo stampato su entrambi i lati.",
+      "Unire in ordine i fronti e i retri di carte d'identità, tessere e certificati scansionati in due passaggi.",
+      "Intercalare le pagine di due documenti, ad esempio originale e traduzione.",
+    ],
+    faq: [
+      ["E se il numero di pagine è dispari?", "Succede quando l'ultimo foglio non ha retro: le pagine vengono comunque alternate e l'ultimo fronte resta da solo in fondo."],
+    ],
+  },
+  "dividi-pagine-a-meta": {
+    h: "Dividere a metà le pagine di un PDF",
+    intro: [
+      "Quando si scansiona un libro, un quaderno o una rivista aperti, ogni pagina del PDF contiene due pagine affiancate. Per leggerlo comodamente sul telefono, stamparlo o inviarlo serve separarle. «Dividi pagine a metà» taglia ogni pagina in verticale (sinistra e destra) o in orizzontale (sopra e sotto).",
+      "Il taglio non ridisegna nulla: ogni metà è la stessa pagina con un'area visibile più piccola, quindi testo e immagini restano nitidi come nell'originale. Puoi lasciare intere la copertina e l'ultima pagina e scegliere l'ordine da destra a sinistra per i testi che si leggono così.",
+    ],
+    uses: [
+      "Separare le pagine di un libro o di una dispensa scansionati due alla volta.",
+      "Dividere un foglio A3 con due pagine A4 affiancate.",
+      "Separare le slide stampate a coppie su un foglio.",
+    ],
+    faq: [
+      ["Posso tagliare in un punto diverso dalla metà?", "Per ora il taglio è sempre esattamente a metà. Se il margine non è centrato, dopo la divisione puoi ritagliare le pagine."],
+    ],
+  },
+  "piu-pagine-per-foglio": {
+    h: "Stampare più pagine per foglio (N-up)",
+    intro: [
+      "Slide, dispense e documenti lunghi consumano molta carta. Mettendo 2, 4 o più pagine su ogni foglio si stampa con un quarto o un ottavo dei fogli, e spesso il risultato si legge ancora bene. «Più pagine per foglio» crea un nuovo PDF già impaginato, da stampare con qualsiasi stampante, anche quando il programma di stampa non offre questa opzione.",
+      "Le pagine non vengono trasformate in immagini: restano vettoriali, con il testo nitido e selezionabile. Scegli il formato del foglio (A4, A3, Letter), l'orientamento, l'ordine per righe o per colonne, il margine e un bordo sottile intorno a ogni pagina.",
+    ],
+    uses: [
+      "Stampare le slide di una lezione, 4 o 6 per foglio, per prendere appunti.",
+      "Ridurre i fogli necessari per stampare un documento da rileggere.",
+      "Creare un foglio riassuntivo con le miniature di tutte le pagine.",
+    ],
+    faq: [
+      ["Che differenza c'è con l'opuscolo?", "Con «Più pagine per foglio» le pagine seguono l'ordine normale. L'opuscolo invece le riordina per essere stampate fronte-retro e piegate a metà."],
+    ],
+  },
+  "opuscolo-pdf": {
+    h: "Stampare un PDF come opuscolo",
+    intro: [
+      "Un opuscolo è un libretto fatto di fogli piegati a metà e infilati uno dentro l'altro: programmi di eventi, libretti di messa e di matrimonio, piccoli manuali, fanzine. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
+      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF fronte-retro capovolgendo sul lato corto. Se il numero di pagine non è multiplo di 4, in fondo vengono aggiunte pagine bianche.",
+    ],
+    uses: [
+      "Stampare il libretto di un matrimonio, di una cerimonia o di uno spettacolo.",
+      "Preparare un piccolo manuale o una guida da distribuire.",
+      "Stampare una fanzine o un racconto in formato tascabile.",
+    ],
+    faq: [
+      ["Quante pagine può avere un opuscolo?", "Non c'è un limite, ma oltre le 40-60 pagine i fogli piegati diventano spessi: conviene dividere il PDF e creare più fascicoli."],
+    ],
+  },
+  "elimina-pagine": { "see": ["rimuovi-pagine-vuote", "Vuoi togliere in automatico le pagine bianche?"],
+    h: "Eliminare pagine da un PDF",
+    intro: [
+      "Una pagina bianca nella scansione, una copertina inutile, gli allegati che non servono: «Elimina pagine» le toglie dal PDF in pochi secondi. Tocca le pagine da eliminare oppure scrivi i loro numeri, anche a intervalli come 2, 5-7, e scarica il nuovo file.",
+      "Il documento originale non viene toccato e l'operazione avviene nel browser: puoi usarla anche con documenti riservati. Le pagine che restano mantengono testo, immagini e qualità originali.",
+    ],
+    uses: [
+      "Togliere le pagine bianche da una scansione fronte-retro.",
+      "Eliminare informative, condizioni generali o pubblicità prima di inoltrare un documento.",
+      "Ridurre un PDF alle sole pagine richieste da un portale.",
+    ],
+    faq: [
+      ["Meglio «Elimina pagine» o «Estrai pagine»?", "Fanno la stessa cosa da due lati: se devi togliere poche pagine usa «Elimina pagine», se devi tenerne poche usa «Estrai pagine»."],
+    ],
+  },
+  "aggiungi-pagine-vuote": {
+    h: "Aggiungere pagine vuote a un PDF",
+    intro: [
+      "A volte un PDF ha bisogno di pagine bianche: per far cominciare ogni capitolo sul fronte del foglio quando si stampa fronte-retro, per lasciare spazio agli appunti accanto alle slide, o per arrivare al numero di pagine richiesto da una tipografia. «Aggiungi pagine vuote» le inserisce dove vuoi.",
+      "Puoi aggiungerle all'inizio, alla fine, dopo pagine precise oppure dopo ogni pagina, una o più alla volta. Le pagine vuote prendono il formato della pagina accanto, oppure A4 o Letter.",
+    ],
+    uses: [
+      "Stampare slide con una pagina bianca per gli appunti dopo ognuna.",
+      "Inserire una pagina bianca dopo la copertina prima di stampare fronte-retro.",
+      "Portare il numero di pagine a un multiplo di 4 per la stampa.",
+    ],
+    faq: [
+      ["Posso aggiungere pagine vuote anche da «Organizza pagine»?", "Sì: in «Organizza pagine» ogni miniatura ha un pulsante per aggiungere una pagina vuota subito dopo. Questo strumento è più rapido quando le pagine da aggiungere sono tante."],
+    ],
+  },
+  "inverti-pagine": {
+    h: "Invertire l'ordine delle pagine",
+    intro: [
+      "Molti scanner con alimentatore automatico producono il PDF partendo dall'ultima pagina, e lo stesso capita fotografando i fogli dal fondo della pila. «Inverti ordine pagine» rovescia l'ordine in un attimo: l'ultima pagina diventa la prima.",
+      "Puoi invertire tutto il documento oppure solo un intervallo, lasciando le altre pagine dove sono. Prima di scaricare vedi l'anteprima del nuovo ordine.",
+    ],
+    uses: [
+      "Correggere una scansione uscita dall'ultima pagina alla prima.",
+      "Rimettere in ordine una parte di documento inserita al contrario.",
+      "Preparare un PDF da stampare partendo dall'ultima pagina.",
+    ],
+    faq: [
+      ["Le pagine vengono ruotate?", "No, cambia solo l'ordine. Per girare le pagine usa «Ruota PDF»."],
+    ],
+  },
+  "pdf-in-pdfa": {
+    h: "Convertire un PDF in PDF/A: tesi, concorsi e PA",
+    see: ["ocr-pdf", "Hai una scansione? Rendila prima ricercabile con l'OCR"],
+    intro: [
+      "Il PDF/A è il formato PDF pensato per la conservazione nel tempo: un file PDF/A contiene tutto quello che serve per essere mostrato uguale tra dieci o cinquant'anni, cioè caratteri incorporati, un profilo colore dichiarato e metadati descrittivi, e non può contenere elementi che dipendono dall'esterno, come JavaScript, contenuti multimediali, file allegati o cifratura. Per questo è richiesto da molte università per il deposito della tesi di laurea, dai portali dei concorsi pubblici, dagli uffici della pubblica amministrazione e per il deposito telematico degli atti.",
+      "FacilePDF analizza il file e ti mostra subito cosa va sistemato: caratteri non incorporati, JavaScript, allegati, annotazioni senza aspetto. Se i caratteri sono tutti incorporati, il PDF viene convertito mantenendo testo e grafica vettoriali; se ne mancano, le pagine vengono ricreate come immagini nitide con il testo originale nascosto sotto, così il documento resta ricercabile e copiabile. Nelle scansioni il testo viene riconosciuto con l'OCR. Il risultato è un PDF/A-2b, il livello accettato dalla maggior parte degli enti.",
+    ],
+    uses: [
+      "Consegnare la tesi di laurea in PDF/A, come chiedono molti atenei per il deposito nell'archivio istituzionale.",
+      "Allegare i documenti alla domanda di un concorso pubblico o a un'istanza alla PA che accetta solo PDF/A.",
+      "Preparare atti e allegati per il deposito telematico, dove è richiesto un formato per la conservazione.",
+      "Archiviare contratti, bilanci e documenti aziendali in un formato che resterà leggibile.",
+    ],
+    faq: [
+      ["Come faccio a sapere se un PDF è già PDF/A?", "Caricalo: l'analisi indica se il file si dichiara PDF/A e cosa manca. Molti lettori PDF mostrano anche una barra «Questo file è conforme allo standard PDF/A»."],
+      ["Posso modificare un PDF/A dopo la conversione?", "Sì, ma molti programmi tolgono la conformità quando salvano. Fai le modifiche (unire, numerare, firmare) prima e converti in PDF/A come ultimo passo."],
+      ["E la firma digitale?", "Se il documento va firmato digitalmente (CAdES .p7m o PAdES), convertilo in PDF/A prima di firmarlo: una modifica dopo la firma la renderebbe non valida."],
+    ],
+  },
+  "raddrizza-pdf": {
+    h: "Raddrizzare le pagine scansionate storte",
+    see: ["migliora-scansione", "Vuoi anche pulire lo sfondo e rendere il testo più nero?"],
+    intro: [
+      "Quando un foglio entra un po' storto nello scanner, o lo fotografi senza allinearlo, il testo risulta inclinato: è più faticoso da leggere, stampato fa una pessima impressione e l'OCR riconosce peggio le parole. «Raddrizza scansioni» misura l'inclinazione di ogni pagina analizzando le righe di testo e la corregge con una rotazione precisa al decimo di grado.",
+      "Vedi l'angolo trovato sotto ogni miniatura e puoi escludere le pagine da lasciare come sono. Le immagini non vengono ricompresse: la pagina viene ruotata così com'è, senza perdere qualità.",
+    ],
+    uses: [
+      "Sistemare documenti scansionati in fretta prima di inviarli o archiviarli.",
+      "Preparare una scansione per l'OCR, che funziona meglio su righe dritte.",
+      "Raddrizzare le pagine di un libro o di una dispensa scansionata.",
+    ],
+    faq: [
+      ["Le pagine già dritte vengono toccate?", "No: sotto la soglia minima (0,2° di default) la pagina resta com'è. Puoi alzare la soglia per correggere solo le pagine molto storte."],
+    ],
+  },
+  "carta-intestata-pdf": {
+    h: "Mettere un documento sulla carta intestata",
+    see: ["filigrana-pdf", "Ti serve solo un testo o un logo sopra le pagine?"],
+    intro: [
+      "Hai scritto una lettera, un preventivo o una relazione e devi consegnarla su carta intestata? Con questo strumento scegli il documento e il file della carta intestata, un PDF oppure un'immagine PNG o JPG, e lo applichi a tutte le pagine o solo alla prima. Il risultato è identico a stampare sulla carta prestampata, ma è un PDF pronto da inviare.",
+      "La carta intestata può stare sotto il testo, come uno sfondo, oppure sopra, fusa in modo che il testo resti leggibile: utile quando il documento ha uno sfondo bianco pieno che la coprirebbe. Se la carta intestata è un PDF di due pagine, puoi usare la prima per la prima pagina e la seconda per le successive, come fanno molti studi e aziende.",
+    ],
+    uses: [
+      "Inviare preventivi, offerte e lettere su carta intestata senza stamparli.",
+      "Applicare il logo e i dati dello studio a documenti esportati da altri programmi.",
+      "Usare una prima pagina completa e pagine successive con un'intestazione ridotta.",
+    ],
+    faq: [
+      ["Che file serve per la carta intestata?", "Il modo migliore è un PDF in formato A4 (lo esporti da Word salvando il modello vuoto come PDF). Va bene anche un'immagine PNG o JPG ad alta risoluzione, che viene adattata alla larghezza della pagina."],
+    ],
+  },
+  "ridimensiona-pagine-pdf": {
+    h: "Cambiare il formato delle pagine di un PDF",
+    see: ["ritaglia-pdf", "Vuoi togliere i bordi bianchi invece di cambiare formato?"],
+    intro: [
+      "Capita di avere un PDF con pagine di formato diverso, ad esempio documenti uniti presi da fonti diverse, oppure in formato Lettera americano quando serve A4. «Ridimensiona pagine» porta tutte le pagine al formato scelto (A4, A3, A5, Lettera, Legal o lo stesso della prima pagina), scalando il contenuto in proporzione e centrandolo.",
+      "Puoi lasciare che l'orientamento segua ogni pagina o imporlo, aggiungere un margine e scegliere se ingrandire le pagine più piccole o lasciarle alla loro misura. Testo e grafica restano vettoriali: cambia solo la scala, non la qualità.",
+    ],
+    uses: [
+      "Uniformare in A4 un fascicolo composto da documenti di misure diverse.",
+      "Convertire in A4 un PDF in formato Lettera ricevuto dall'estero, per stamparlo senza tagli.",
+      "Rimpicciolire le pagine per lasciare un margine di rilegatura.",
+    ],
+    faq: [
+      ["Link e annotazioni restano al loro posto?", "Sì: vengono spostati e scalati insieme al contenuto della pagina."],
+    ],
+  },
+  "allegati-pdf": {
+    h: "Allegare file a un PDF",
+    see: ["estrai-allegati-pdf", "Ti serve solo salvare gli allegati?"],
+    intro: [
+      "Un PDF può contenere altri file, proprio come un'email: un foglio di calcolo con i dati, le immagini originali, un altro PDF. Gli allegati viaggiano insieme al documento e si aprono dal pannello degli allegati del lettore PDF. Con questo strumento vedi quelli già presenti, ne aggiungi di nuovi e togli quelli che non servono.",
+      "Gli allegati inseriti nelle pagine (le puntine con la graffetta) vengono mostrati con il numero di pagina. Puoi anche far aprire il pannello degli allegati automaticamente quando si apre il file, così chi lo riceve li vede subito.",
+    ],
+    uses: [
+      "Allegare a una relazione il foglio Excel con i dati originali.",
+      "Consegnare un documento con i suoi allegati in un unico file.",
+      "Togliere allegati pesanti o riservati prima di inoltrare un PDF.",
+    ],
+    faq: [
+      ["Gli allegati sono accettati nel PDF/A?", "Nel PDF/A-2b no: la conversione in PDF/A li toglie. Se servono, consegnali come file separati."],
+    ],
+  },
+  "estrai-immagini-pdf": {
+    h: "Estrarre le immagini da un PDF",
+    see: ["pdf-in-jpg", "Vuoi invece le pagine intere come immagini?"],
+    intro: [
+      "Le foto e le illustrazioni dentro un PDF sono file veri e propri, salvati nel documento. Questo strumento le trova e le salva così come sono: le foto JPEG vengono estratte senza ricompressione, quindi con la qualità originale, e le altre immagini diventano PNG senza perdita, con la trasparenza se c'è.",
+      "Vedi tutte le immagini trovate e scegli quali salvare; le icone e i piccoli elementi grafici si possono nascondere. Se le immagini sono più di una le ricevi in un archivio ZIP, con il numero della pagina nel nome.",
+    ],
+    uses: [
+      "Recuperare le foto di un catalogo, di una presentazione o di un portfolio in PDF.",
+      "Salvare le immagini di un articolo o di una relazione per riusarle.",
+      "Riavere le foto originali inserite in un documento quando hai perso i file.",
+    ],
+    faq: [
+      ["Alcune immagini non vengono estratte: perché?", "Alcuni formati usati nelle scansioni (JPEG 2000, JBIG2, CCITT) non si possono convertire nel browser: lo strumento ti dice quante sono. Per quelle pagine usa «Da PDF a JPG»."],
+    ],
+  },
+  "pdf-in-excel": {
+    h: "Convertire le tabelle di un PDF in Excel",
+    see: ["pdf-in-csv", "Ti serve un file CSV?"],
+    intro: [
+      "Estratti conto, listini, report e bilanci arrivano spesso in PDF, ma per lavorarci servono in un foglio di calcolo. «Da PDF a Excel» legge il testo di ogni pagina, ricostruisce righe e colonne in base alla posizione delle parole e crea un file .xlsx, con un foglio per pagina oppure tutto in un foglio unico.",
+      "I numeri vengono riconosciuti come numeri, anche nel formato italiano con il punto delle migliaia e la virgola dei decimali, così in Excel puoi subito sommarli o farci un grafico. Prima di convertire vedi l'anteprima della tabella pagina per pagina.",
+    ],
+    uses: [
+      "Portare in Excel i movimenti di un estratto conto in PDF.",
+      "Riutilizzare listini prezzi e cataloghi ricevuti in PDF.",
+      "Analizzare i dati di report e bilanci pubblicati solo in PDF.",
+    ],
+    faq: [
+      ["E se le colonne non sono perfette?", "Le tabelle senza linee o con celle su più righe possono uscire con qualche colonna spostata: è normale, si sistema in pochi secondi in Excel. Con «Solo le righe con più colonne» si escludono titoli e paragrafi."],
+    ],
+  },
+  "ripara-pdf": {
+    h: "Riparare un PDF danneggiato",
+    intro: [
+      "Un PDF può danneggiarsi per un download interrotto, un allegato email troncato, una chiavetta rimossa durante la copia o un programma che lo salva male. A volte non si apre affatto, a volte si apre ma alcuni programmi danno errori o non riescono a stamparlo. «Ripara PDF» ricostruisce la struttura interna del file e recupera le pagine leggibili.",
+      "Vengono provati più metodi, dal meno al più invasivo: prima la ricostruzione dell'indice interno del file, poi la copia delle pagine in un file nuovo e, come ultima risorsa, la ricostruzione delle pagine come immagini da quello che si riesce ancora a mostrare.",
+    ],
+    uses: [
+      "Recuperare un PDF che dà «file danneggiato» all'apertura.",
+      "Sistemare un file che un portale rifiuta o che la stampante non stampa.",
+      "Rendere leggibile un allegato arrivato incompleto.",
+    ],
+    faq: [
+      ["Il file originale viene modificato?", "No: ottieni una copia riparata, il file originale resta com'è."],
+    ],
+  },
+  "rimuovi-annotazioni-pdf": {
+    h: "Togliere commenti e annotazioni da un PDF",
+    see: ["sanitizza-pdf", "Vuoi togliere anche JavaScript, metadati e dati nascosti?"],
+    intro: [
+      "Un documento passato per una revisione si porta dietro note, commenti, evidenziazioni e disegni. Prima di inviare la versione finale conviene toglierli: con questo strumento vedi quante annotazioni di ogni tipo contiene il PDF e scegli quali eliminare.",
+      "Puoi togliere separatamente commenti, evidenziazioni e disegni, link, campi dei moduli, file allegati alle pagine e altri elementi come video. I campi dei moduli vengono appiattiti: quello che c'è scritto resta sulla pagina.",
+    ],
+    uses: [
+      "Inviare la versione finale di un contratto senza i commenti della revisione.",
+      "Togliere evidenziazioni e appunti da una dispensa prima di condividerla.",
+      "Eliminare link che non funzionano più da un documento.",
+    ],
+    faq: [
+      ["Si può annullare?", "Il file originale non viene toccato: se cambi idea riparti da quello."],
+    ],
+  },
+  "sanitizza-pdf": {
+    h: "Ripulire un PDF prima di inviarlo",
+    see: ["rimuovi-metadati", "Ti servono solo i metadati?"],
+    intro: [
+      "Oltre a quello che si vede, un PDF può contenere molte informazioni nascoste: JavaScript e azioni che partono all'apertura, file allegati, metadati con autore e programma usato, miniature delle pagine e dati privati dei programmi che l'hanno creato. Prima di pubblicare un documento o inviarlo all'esterno conviene toglierli.",
+      "«Ripulisci PDF» rimuove queste parti lasciando il contenuto visibile delle pagine. Puoi scegliere di togliere anche link esterni, commenti, evidenziazioni e campi dei moduli.",
+    ],
+    uses: [
+      "Pubblicare sul sito un documento senza dati interni dell'azienda.",
+      "Rendere sicuro un PDF ricevuto prima di inoltrarlo.",
+      "Togliere JavaScript da un file che un portale rifiuta.",
+    ],
+    faq: [
+      ["Il testo nascosto sotto rettangoli neri viene tolto?", "No: per quello serve un vero oscuramento, che cancella il contenuto. Se il testo è solo coperto, resta selezionabile."],
+    ],
+  },
+  "permessi-pdf": {
+    h: "Limitare stampa e copia di un PDF, senza password",
+    see: ["proteggi-pdf", "Vuoi impedire l'apertura con una password?"],
+    intro: [
+      "A volte non serve impedire l'apertura di un documento, ma solo scoraggiare la copia del testo, la modifica o la stampa: un listino da far consultare, una dispensa, una bozza. Con «Permessi PDF» il file si apre senza password, ma i lettori PDF più diffusi applicano i limiti che scegli.",
+      "Puoi decidere separatamente stampa (anche solo in bassa qualità), copia, modifica, commenti, compilazione dei moduli e riorganizzazione delle pagine. Una password facoltativa ti permette di cambiare i permessi in seguito.",
+    ],
+    uses: [
+      "Distribuire una dispensa o un listino impedendo la copia del testo.",
+      "Inviare una bozza che non deve essere stampata.",
+      "Bloccare la modifica di un modulo già compilato.",
+    ],
+    faq: [
+      ["Posso togliere i permessi in seguito?", "Sì, con «Sblocca PDF»: non serve la password per i file che hanno solo limiti, perché il file si apre comunque."],
+    ],
+  },
+  "estrai-allegati-pdf": {
+    h: "Salvare gli allegati di un PDF",
+    see: ["allegati-pdf", "Vuoi aggiungerne o toglierne?"],
+    intro: [
+      "Alcuni PDF contengono file allegati: fatture elettroniche con l'XML, report con i dati in Excel, documenti con le immagini originali. Non tutti i lettori li mostrano in modo evidente, e dal telefono spesso non si vedono affatto. Questo strumento li elenca e li salva con il loro nome originale.",
+    ],
+    uses: [
+      "Recuperare il file XML allegato a una fattura PDF.",
+      "Salvare i dati originali allegati a un report.",
+      "Controllare cosa contiene un PDF ricevuto prima di inoltrarlo.",
+    ],
+    faq: [
+      ["Sono sicuri i file allegati?", "Vengono salvati così come sono, senza aprirli. Se non ti fidi del mittente, non aprire file eseguibili o macro."],
+    ],
+  },
+  "poster-pdf": {
+    h: "Stampare un poster con una stampante normale",
+    see: ["piu-pagine-per-foglio", "Vuoi l'opposto, più pagine su un foglio?"],
+    intro: [
+      "Una locandina, una mappa, uno schema o un disegno in grande formato si possono stampare anche con una stampante da casa: la pagina viene ingrandita e divisa su più fogli A4 o A3, da rifilare e incollare. Scegli quanti fogli in larghezza: l'altezza viene calcolata per mantenere le proporzioni e vedi subito la griglia sopra l'anteprima.",
+      "La sovrapposizione ripete un bordo di ogni foglio sul successivo, così puoi incollarli senza spazi bianchi anche se la stampante non arriva al bordo. Ogni foglio ha un'etichetta (A1, A2, B1…) che indica dove va.",
+    ],
+    uses: [
+      "Stampare una locandina o un cartellone per un evento.",
+      "Ingrandire una mappa, una planimetria o uno schema per appenderlo.",
+      "Creare un poster didattico per la classe.",
+    ],
+    faq: [
+      ["Quanto viene grande?", "Lo vedi nella barra in basso: ad esempio 3 fogli A4 in larghezza fanno un poster di circa 60 cm."],
+    ],
+  },
+  "unisci-in-una-pagina": {
+    h: "Tutte le pagine in un'unica pagina lunga",
+    intro: [
+      "A volte un documento si legge meglio come una pagina continua: per leggerlo scorrendo sul telefono, inserirlo in una pagina web, stamparlo su un rotolo o confrontare le pagine affiancate. Questo strumento mette tutte le pagine una sotto l'altra, o una accanto all'altra, in un'unica pagina.",
+      "Le pagine restano vettoriali, con testo selezionabile. Puoi aggiungere uno spazio e una linea tra le pagine per tenerle distinte.",
+    ],
+    uses: [
+      "Leggere un documento scorrendo senza salti di pagina.",
+      "Affiancare le pagine di una presentazione in un'unica immagine.",
+      "Preparare un menu o un volantino lungo da pubblicare online.",
+    ],
+    faq: [
+      ["Posso tornare alle pagine separate?", "Usa «Dividi pagine a metà» o «Ritaglia PDF» sulla pagina unica, oppure riparti dal file originale."],
+    ],
+  },
+  "pdf-in-csv": {
+    h: "Convertire le tabelle di un PDF in CSV",
+    see: ["pdf-in-excel", "Preferisci un file Excel?"],
+    intro: [
+      "Il CSV è il formato più semplice per i dati in tabella: lo aprono Excel, LibreOffice, Google Fogli e qualsiasi programma o database. «Da PDF a CSV» ricostruisce le tabelle di un PDF e le salva in un file CSV, con il separatore e il formato dei numeri che preferisci.",
+    ],
+    uses: [
+      "Importare in un gestionale i dati di un PDF.",
+      "Caricare una tabella in Google Fogli o in un database.",
+      "Elaborare i dati con uno script.",
+    ],
+    faq: [
+      ["Excel apre il CSV con tutto in una colonna: perché?", "Excel in italiano si aspetta il punto e virgola come separatore: sceglilo prima di convertire."],
+    ],
+  },
+  "pdf-in-png": {
+    h: "Convertire un PDF in immagini PNG",
+    see: ["pdf-in-jpg", "Ti servono JPG più leggeri?"],
+    intro: [
+      "Il PNG non perde qualità: è il formato ideale per pagine con testo, schemi, tabelle e grafica, che in JPG si rovinerebbero con macchie intorno ai caratteri. Ogni pagina diventa un'immagine PNG alla risoluzione che scegli.",
+    ],
+    uses: [
+      "Inserire una pagina in una presentazione o in un documento.",
+      "Pubblicare uno schema o una tabella come immagine.",
+      "Condividere una pagina sui social mantenendo il testo nitido.",
+    ],
+    faq: [
+      ["Che risoluzione scelgo?", "150 DPI va bene per lo schermo, 300 DPI per la stampa."],
+    ],
+  },
+  "pdf-in-webp": {
+    h: "Convertire un PDF in immagini WebP",
+    see: ["pdf-in-jpg", "Ti servono JPG o PNG?"],
+    intro: [
+      "Il WebP è il formato di immagini pensato per il web: a parità di qualità i file sono più leggeri dei JPG e dei PNG, e le pagine si caricano più in fretta. Ogni pagina del PDF diventa un'immagine WebP pronta da pubblicare sul sito.",
+    ],
+    uses: [
+      "Pubblicare le pagine di un catalogo o di un menu sul sito.",
+      "Creare anteprime leggere di un documento.",
+      "Inserire pagine in un blog o in un e-commerce.",
+    ],
+    faq: [
+      ["Funziona su tutti i browser?", "Quasi tutti i browser recenti creano WebP. Se il tuo non può, ricevi delle immagini PNG."],
+    ],
+  },
+  "markdown-in-pdf": {
+    h: "Da Markdown a PDF impaginato",
+    see: ["testo-in-pdf", "Hai solo testo semplice?"],
+    intro: [
+      "Il Markdown è il modo più rapido per scrivere testi formattati con una tastiera: # per i titoli, ** per il grassetto, - per gli elenchi. Lo usano programmatori, studenti e chi prende appunti con app come Obsidian o Notion. Questo strumento trasforma il testo Markdown in un PDF impaginato, con titoli, elenchi, tabelle, citazioni e link cliccabili.",
+      "Scrivi o incolla il testo, oppure carica un file .md, e vedi l'anteprima mentre scrivi. Scegli carattere, dimensione, formato della pagina e margini.",
+    ],
+    uses: [
+      "Trasformare appunti e note in un PDF da stampare o condividere.",
+      "Esportare un README o una documentazione in PDF.",
+      "Scrivere velocemente una lettera o un verbale formattato.",
+    ],
+    faq: [
+      ["Le lettere accentate funzionano?", "Sì, tutte le lettere italiane ed europee. Caratteri di altre scritture o emoji non sono supportati dai caratteri standard del PDF."],
+    ],
+  },
+  "csv-in-pdf": {
+    h: "Trasformare un CSV in una tabella PDF",
+    intro: [
+      "Un file CSV aperto così com'è è difficile da leggere e da stampare. «Da CSV a PDF» lo impagina come una tabella ordinata, con l'intestazione ripetuta su ogni pagina, i numeri allineati a destra, il titolo e i numeri di pagina. Separatore e codifica vengono riconosciuti da soli.",
+    ],
+    uses: [
+      "Stampare un elenco esportato da un gestionale.",
+      "Inviare un report in un formato che non si può modificare per sbaglio.",
+      "Allegare una tabella di dati a una relazione.",
+    ],
+    faq: [
+      ["Le colonne sono tante: entrano nella pagina?", "Scegli l'orientamento orizzontale e un carattere più piccolo: le colonne vengono ridotte in proporzione al loro contenuto."],
+    ],
+  },
+  "png-in-pdf": {
+    h: "Convertire immagini PNG in PDF",
+    see: ["jpg-in-pdf", "Hai anche foto JPG?"],
+    intro: [
+      "Screenshot, schemi e grafiche sono spesso in PNG. Con questo strumento li metti in un unico PDF, nell'ordine che vuoi, con il formato di pagina e i margini che preferisci. Le immagini PNG vengono inserite senza perdita di qualità, rispettando le trasparenze.",
+    ],
+    uses: [
+      "Raccogliere una serie di screenshot in un documento.",
+      "Inviare schemi e grafici come un unico file.",
+      "Creare un PDF da immagini esportate da un programma di grafica.",
+    ],
+    faq: [
+      ["Posso mischiare PNG e JPG?", "Sì: puoi aggiungere anche JPG e WebP nello stesso PDF."],
+    ],
+  },
+  "webp-in-pdf": {
+    h: "Convertire immagini WebP in PDF",
+    intro: [
+      "Molte immagini scaricate dal web sono in WebP, un formato leggero che però tanti programmi non aprono. Mettendole in un PDF le rendi leggibili ovunque e le puoi inviare tutte insieme, nell'ordine che vuoi.",
+    ],
+    uses: [
+      "Salvare in PDF immagini scaricate da un sito.",
+      "Raccogliere foto di prodotti in un unico documento.",
+      "Inviare immagini WebP a chi non riesce ad aprirle.",
+    ],
+    faq: [
+      ["Le immagini animate funzionano?", "Viene inserito solo il primo fotogramma."],
+    ],
+  },
+  "svg-in-pdf": {
+    h: "Convertire un SVG in PDF",
+    intro: [
+      "L'SVG è il formato dei disegni vettoriali: loghi, icone, schemi e illustrazioni. Lo aprono i browser ma non molti altri programmi. Questo strumento trasforma uno o più file SVG in un PDF con pagine della misura del disegno, inserito ad alta risoluzione così resta nitido anche in stampa.",
+    ],
+    uses: [
+      "Inviare un logo o un'illustrazione a chi non sa aprire gli SVG.",
+      "Stampare schemi e disegni tecnici esportati in SVG.",
+      "Raccogliere più grafiche in un unico documento.",
+    ],
+    faq: [
+      ["Le scritte nel disegno vengono mostrate bene?", "Se il disegno usa caratteri non installati sul tuo dispositivo, vengono sostituiti con caratteri simili. Per un risultato identico converti le scritte in tracciati nel programma di grafica."],
+    ],
+  },
+  "oscura-pdf": {
+    h: "Oscurare i dati personali in un PDF",
+    see: ["sanitizza-pdf", "Vuoi togliere anche metadati, commenti e dati nascosti?"],
+    intro: [
+      "Prima di pubblicare un atto all'albo online, inviare una busta paga o allegare un documento a una domanda spesso bisogna nascondere nomi, codici fiscali, IBAN, indirizzi o numeri di telefono. Un rettangolo nero disegnato con Word o con un lettore PDF non basta: copre il testo ma lo lascia nel file, e chiunque può selezionarlo e copiarlo.",
+      "«Oscura PDF» cancella davvero quello che copri. Puoi cercare parole e frasi, trovare in automatico codici fiscali, IBAN, email e numeri di telefono, controllare uno per uno i risultati e coprire altre zone a mano. Le pagine con zone oscurate diventano immagini con i riquadri neri impressi, e il resto del loro testo resta ricercabile.",
+    ],
+    uses: [
+      "Pubblicare delibere e determine all'albo online senza i dati personali dei privati.",
+      "Inviare una busta paga, un contratto o un ISEE mostrando solo i dati necessari.",
+      "Diffondere una sentenza o un atto con i nomi delle parti oscurati.",
+    ],
+    faq: [
+      ["Come verifico che l'oscuramento abbia funzionato?", "Apri il file e cerca con Ctrl+F uno dei dati oscurati, poi prova a selezionare e copiare la zona nera: non deve trovarsi né copiarsi niente."],
+    ],
+  },
+  "annota-pdf": {
+    h: "Annotare un PDF",
+    intro: [
+      "Correggere una bozza, segnare i punti importanti di un documento, aggiungere una nota a margine o indicare con una freccia dove firmare: con «Annota PDF» scrivi e disegni sulle pagine direttamente nel browser, dal computer o dal telefono.",
+      "Hai a disposizione testo libero, evidenziatore, sottolineato, barrato, frecce, rettangoli, cerchi e immagini, in cinque colori. Le annotazioni diventano parte della pagina: si vedono uguali in ogni programma e in stampa.",
+    ],
+    uses: [
+      "Correggere una bozza o una tesi e rimandarla con le note.",
+      "Evidenziare le clausole importanti di un contratto.",
+      "Indicare con una freccia dove firmare o cosa compilare.",
+    ],
+    faq: [
+      ["Si può usare dal telefono?", "Sì: tocchi la pagina per scrivere e trascini con il dito per evidenziare o disegnare."],
+    ],
+  },
+  "confronta-pdf": {
+    h: "Confrontare due PDF",
+    intro: [
+      "Quando ricevi una nuova versione di un contratto, di un capitolato o di un regolamento, la domanda è sempre la stessa: cosa è cambiato? «Confronta PDF» mette le due versioni fianco a fianco e ti mostra le parole tolte in rosso e quelle aggiunte in verde.",
+      "Oltre al testo vengono confrontate le pagine come immagini: le zone che cambiano, come una tabella, un logo o una firma, vengono contornate. Puoi scaricare un resoconto in PDF con l'elenco delle modifiche e le pagine con le differenze.",
+    ],
+    uses: [
+      "Controllare cosa ha cambiato l'altra parte in un contratto.",
+      "Verificare le differenze tra due versioni di un bando o di un capitolato.",
+      "Ritrovare le correzioni fatte in una nuova versione di un documento.",
+    ],
+    faq: [
+      ["I due PDF devono avere lo stesso numero di pagine?", "No: il testo viene confrontato su tutto il documento. Il confronto visivo mette a fianco le pagine con lo stesso numero."],
+    ],
+  },
+  "crea-modulo-pdf": {
+    h: "Creare un modulo PDF compilabile",
+    see: ["compila-moduli-pdf", "Devi solo compilare un modulo?"],
+    intro: [
+      "Un modulo stampato si compila a penna; un modulo PDF compilabile si compila al computer o sul telefono, e chi lo riceve legge testi chiari. Con «Crea modulo PDF» trasformi qualsiasi PDF, per esempio un modulo esportato da Word, in un modulo con campi veri.",
+      "Disegni sulla pagina campi di testo, anche su più righe, caselle di controllo, menu a tendina con le voci che vuoi e campi per le date. Ogni campo ha un nome e può essere obbligatorio.",
+    ],
+    uses: [
+      "Rendere compilabile il modulo di iscrizione di un'associazione.",
+      "Preparare una richiesta interna da compilare al computer.",
+      "Trasformare una scheda cartacea in un PDF da mandare via email.",
+    ],
+    faq: [
+      ["I campi funzionano in tutti i lettori PDF?", "Sì: sono campi standard (AcroForm), compilabili con Adobe Reader, i browser, le app dei telefoni e i lettori più diffusi."],
+    ],
+  },
+  "timbri-pdf": {
+    h: "Mettere un timbro su un PDF",
+    intro: [
+      "Segnare una fattura come pagata, un documento come approvato o una pratica come ricevuta, con la data: «Timbri PDF» aggiunge alla pagina un timbro simile a quelli di gomma, senza stampare e riscansionare.",
+      "Puoi scegliere tra Approvato, Pagato, Copia conforme, Ricevuto e Bozza, scrivere un testo libero o usare l'immagine del tuo timbro. Il timbro si mette dove vuoi e, se serve, su tutte le pagine.",
+    ],
+    uses: [
+      "Segnare come pagate le fatture prima di archiviarle.",
+      "Timbrare come «Ricevuto» con la data i documenti arrivati.",
+      "Marcare come «Bozza» un documento ancora da approvare.",
+    ],
+    faq: [
+      ["Posso usare il timbro della mia azienda?", "Sì: scegli «Immagine» e carica una foto o una scansione del timbro. Lo sfondo bianco diventa trasparente."],
+    ],
+  },
+  "sovrapponi-pdf": {
+    h: "Sovrapporre due PDF",
+    intro: [
+      "A volte due PDF vanno messi uno sull'altro: un modulo compilato sul suo modello, un disegno sopra una planimetria, una revisione sopra l'originale. «Sovrapponi PDF» disegna le pagine del secondo file sopra o sotto quelle del primo.",
+      "Puoi mettere la prima pagina su tutte le pagine o procedere pagina per pagina, adattando la dimensione alla pagina o lasciandola com'è. Le pagine restano vettoriali: il testo si può ancora selezionare.",
+    ],
+    uses: [
+      "Mettere un modulo compilato sopra il suo modello grafico.",
+      "Sovrapporre un disegno a una planimetria.",
+      "Aggiungere uno sfondo grafico preso da un altro PDF.",
+    ],
+    faq: [
+      ["Che differenza c'è con «Carta intestata»?", "La carta intestata mette la stessa pagina su tutto il documento. Qui puoi sovrapporre anche pagina per pagina."],
+    ],
+  },
+  "colore-testo-pdf": {
+    h: "Cambiare il colore del testo di un PDF",
+    intro: [
+      "Documenti con il testo grigio chiaro, azzurro o colorato si leggono male e in stampa vengono sbiaditi. «Cambia colore del testo» rende tutto il testo nero, o del colore che scegli, lasciando com'erano linee, riquadri e immagini.",
+      "Prima di salvare vedi l'anteprima di ogni pagina, prima e dopo. Funziona sui PDF con testo vero; nelle scansioni il testo fa parte dell'immagine e non cambia.",
+    ],
+    uses: [
+      "Stampare in nero un documento scritto in grigio chiaro.",
+      "Risparmiare inchiostro colorato stampando slide e dispense.",
+      "Rendere più leggibile un PDF per chi vede poco.",
+    ],
+    faq: [
+      ["Cambiano anche i colori dei titoli?", "Sì: tutto il testo prende il colore scelto, titoli compresi."],
+    ],
+  },
+  "livelli-pdf": {
+    h: "Gestire i livelli di un PDF",
+    intro: [
+      "I disegni tecnici esportati da programmi CAD, le mappe e alcuni file per la stampa sono divisi in livelli (layer): quote, arredi, impianti, testi, sfondi. Molti lettori PDF non li mostrano o li nascondono in un menu.",
+      "«Livelli PDF» li elenca tutti con un'anteprima: puoi accenderli e spegnerli, salvare il file con i livelli spenti, oppure eliminarli insieme al loro contenuto, così il file si vede uguale ovunque.",
+    ],
+    uses: [
+      "Stampare una planimetria senza quote o senza arredi.",
+      "Mandare un disegno tecnico senza i livelli interni.",
+      "Togliere da una mappa i livelli che non servono.",
+    ],
+    faq: [
+      ["Perché il mio PDF non ha livelli?", "I livelli ci sono solo se il programma che ha creato il PDF li ha esportati, come fanno AutoCAD, QGIS o InDesign."],
+    ],
+  },
+  "linearizza-pdf": {
+    h: "Linearizzare un PDF per il web",
+    see: ["comprimi-pdf", "Vuoi ridurre anche il peso del file?"],
+    intro: [
+      "Quando apri un PDF da un sito, il browser di solito deve scaricarlo tutto prima di mostrare la prima pagina. Con un PDF linearizzato invece la prima pagina compare subito e il resto arriva mentre leggi: con file grandi la differenza si nota.",
+      "«Linearizza PDF» riordina le parti del file senza cambiare contenuto e qualità. Nei programmi PDF questa opzione si chiama anche «visualizzazione web veloce».",
+    ],
+    uses: [
+      "Pubblicare cataloghi e manuali grandi sul sito.",
+      "Far aprire più in fretta i PDF allegati alle pagine web.",
+      "Soddisfare la richiesta di «PDF ottimizzati per il web».",
+    ],
+    faq: [
+      ["Il file linearizzato si apre ovunque?", "Sì: è un PDF normale, i programmi che non sfruttano la linearizzazione lo aprono come sempre."],
     ],
   },
 };

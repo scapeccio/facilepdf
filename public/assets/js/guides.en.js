@@ -1,6 +1,103 @@
 /* FacilePDF — English guides. Body is trusted HTML; {{tool:id}} becomes a link to that tool. */
 window.PDFACILE_GUIDES_EN = [
   {
+    slug: "redact-personal-data-pdf",
+    title: "How to redact personal data in a PDF before publishing or sending it",
+    short: "Why a black rectangle drawn in Word isn't enough, and how to truly delete names, ID numbers and bank details from a PDF.",
+    desc: "How to really redact personal data in a PDF before publishing or sending it: why black boxes drawn in Word leave the text copyable, how to find IBANs, emails and phone numbers, and how to check the result.",
+    date: "2026-12-06",
+    tools: ["oscura-pdf", "ocr-pdf", "sanitizza-pdf", "rimuovi-metadati"],
+    body: `
+<p>Before publishing a council decision online, filing a court document, sending a payslip to your accountant or attaching a document to an application, you often need to <strong>hide some data</strong>: names, ID numbers, addresses, bank details, phone numbers, health information. It sounds simple, but it's one of the places where mistakes are most common: many documents published online have black boxes that hide nothing.</p>
+<h2>Why a black rectangle in Word isn't enough</h2>
+<p>When you draw a black rectangle in Word, in a graphics program or with the “shapes” tool of a PDF reader, the rectangle is <strong>placed on top of the text</strong>. The text stays in the file, untouched. Anyone can:</p>
+<ul>
+<li>select the covered area and <strong>copy it</strong> into another program;</li>
+<li>search for the name with <strong>Ctrl+F</strong> and find it;</li>
+<li>open the PDF in an editor and <strong>move the rectangle</strong>;</li>
+<li>read the text with a <strong>screen reader</strong> or a search engine that indexes the file.</li>
+</ul>
+<p>The same goes for a highlighter set to black and for text coloured white. Printing the document and scanning it again works, but it's slow, lowers the quality and makes the document no longer searchable.</p>
+<h2>What real redaction means</h2>
+<p>Redacting means <strong>deleting the content</strong> under the area, not just covering it. {{tool:oscura-pdf}} does it like this: every page with at least one redacted area is recreated as an image with the black boxes burned in, so what was underneath no longer exists in the file. The rest of the page's text is put back as an invisible layer, so the document stays searchable and copyable, except for the redacted parts.</p>
+<h2>Redacting a PDF, step by step</h2>
+<ol>
+<li><strong>Open {{tool:oscura-pdf}}</strong> and choose the PDF. The file isn't uploaded to any server: everything happens in your browser.</li>
+<li><strong>Search for the data to hide.</strong> In the panel you can type words or phrases (for example a surname and an address, separated by commas) and turn on the automatic search for <strong>IBANs</strong> (verified with their check digits), <strong>email addresses</strong> and <strong>phone numbers</strong>.</li>
+<li><strong>Check the results.</strong> Each result has its own checkbox: untick the ones that must stay visible, for example the address of the office publishing the document.</li>
+<li><strong>Cover the rest by hand.</strong> Drag on the page to cover signatures, stamps, photos, tables or any area. Boxes can be moved and resized.</li>
+<li><strong>Press “Redact PDF”</strong> and download the file ending in <code>_redacted.pdf</code>.</li>
+</ol>
+<h2>Scans</h2>
+<p>In a scan the text is an image: the automatic search finds nothing because there's no text to search. You have two options: cover the areas by hand, or run the document through {{tool:ocr-pdf}} first, save the searchable PDF and then search for the data in that. Check by eye anyway: text recognition can get a few characters wrong.</p>
+<h2>Public records, legal documents and privacy</h2>
+<p>Under data protection rules such as the GDPR, documents published online should follow the principle of <strong>data minimisation</strong>: publish only the personal data needed for the purpose. Health information and details that reveal someone's financial or social hardship deserve particular care.</p>
+<p>Some typical situations:</p>
+<ul>
+<li><strong>council and board decisions</strong> naming grant recipients, tenants or employees;</li>
+<li><strong>judgments and court documents</strong> to be shared with the parties' names removed;</li>
+<li><strong>documents attached to an application</strong>, such as payslips, tenancy agreements or bank statements, where only some information is needed;</li>
+<li><strong>quotes and offers</strong> to share without prices or other customers' details.</li>
+</ul>
+<p>For a document to publish, prepare a separate version and keep the original intact.</p>
+<h2>Check the result</h2>
+<p>After redacting, open the file and run three tests:</p>
+<ol>
+<li><strong>Search</strong> with Ctrl+F for one of the redacted items: it must find nothing.</li>
+<li><strong>Select</strong> the black area and try to copy it: nothing must be copied.</li>
+<li><strong>Look at the file properties</strong> (title, author, subject): they sometimes contain a name. To remove them use {{tool:rimuovi-metadati}}, or {{tool:sanitizza-pdf}} to also remove attachments, comments and hidden data.</li>
+</ol>
+<p>Remember the <strong>bookmarks</strong> and the <strong>file name</strong> too: a document called “DOC-Appeal-Surname.pdf” already reveals what you redacted inside.</p>
+`,
+  },
+  {
+    slug: "convert-thesis-to-pdfa",
+    title: "How to convert your thesis to PDF/A (and documents for government submissions)",
+    short: "What PDF/A is, why universities ask for it and how to get it for free, also for public applications.",
+    desc: "How to convert your thesis or dissertation to PDF/A for free without uploading it: what PDF/A is, which version to choose, mistakes to avoid and documents for government submissions.",
+    date: "2026-12-06",
+    tools: ["pdf-in-pdfa", "unisci-pdf", "comprimi-pdf", "ocr-pdf"],
+    body: `
+<p>Many universities ask you to submit your thesis or dissertation as <strong>PDF/A</strong>, and the same format shows up more and more in public job applications, government forms and electronic court filing. It isn't a different format from PDF: it's a PDF with a few extra rules that guarantee the file can be opened and displayed the same way many years from now.</p>
+<h2>What PDF/A is</h2>
+<p>PDF/A is an international standard (ISO 19005) for long-term archiving. Compared with an ordinary PDF:</p>
+<ul>
+<li><strong>every font is embedded</strong> in the file, so the text looks the same on any computer;</li>
+<li>colors have a <strong>declared profile</strong>, so they don't shift from one screen to another;</li>
+<li>the file carries its <strong>metadata</strong> (title, author, dates) in a standard format;</li>
+<li>JavaScript, audio and video, external content, attached files and passwords are <strong>not allowed</strong>.</li>
+</ul>
+<p>The most common versions are PDF/A-1b, PDF/A-2b and PDF/A-3b. The “b” means basic conformance, which guarantees the visual appearance: it's the level almost always required. FacilePDF creates <strong>PDF/A-2b</strong>, the most widely used version today.</p>
+<h2>Converting your thesis to PDF/A, step by step</h2>
+<ol>
+<li><strong>Finish the thesis first.</strong> Merge the title page, chapters and appendices with {{tool:unisci-pdf}}, add page numbers and bookmarks: convert to PDF/A last, because many programs drop compliance when they save the file again.</li>
+<li><strong>Open {{tool:pdf-in-pdfa}}</strong> and choose the file. The analysis tells you right away what needs fixing: fonts that aren't embedded, JavaScript, attachments, forms.</li>
+<li><strong>If all fonts are embedded</strong> (almost always the case with theses exported from Word, LibreOffice or LaTeX), the conversion keeps text and graphics as vectors: the file stays identical and light.</li>
+<li><strong>If some fonts are missing</strong>, the pages are recreated as sharp images with the original text hidden underneath: the thesis stays searchable and the text can be copied. At 200 dpi the quality is excellent in print too.</li>
+<li><strong>Download the file</strong> ending in <code>_pdfa.pdf</code> and upload it.</li>
+</ol>
+<p>Your thesis isn't uploaded to any server: the conversion happens in your browser, even for documents hundreds of pages long.</p>
+<h2>Exporting to PDF/A directly from Word or LibreOffice</h2>
+<p>If you still have the original file, you can also export to PDF/A directly:</p>
+<ul>
+<li><strong>Word</strong> (Windows): <em>File › Save As › PDF › Options</em> and tick “PDF/A compliant”.</li>
+<li><strong>LibreOffice</strong>: <em>File › Export As › Export as PDF</em> and tick “Archive (PDF/A, ISO 19005)”.</li>
+<li><strong>LaTeX</strong>: the <code>pdfx</code> package with the <code>a-2b</code> option.</li>
+</ul>
+<p>If you then merge or edit the file with other programs, convert it to PDF/A again at the end.</p>
+<h2>Public applications and government submissions</h2>
+<p>Many public calls ask for CVs, certificates, publications and declarations as PDF/A, often with a size limit per file. A few tips:</p>
+<ul>
+<li><strong>Read the requirements:</strong> if they explicitly ask for PDF/A-1a or PDF/A-1b, check that PDF/A-2b is accepted too; most of the time they just say “PDF/A”.</li>
+<li><strong>Merge first, then convert:</strong> if you must upload a single file with all your documents, merge them with {{tool:unisci-pdf}} and convert the result.</li>
+<li><strong>Scanned documents:</strong> for a document signed by hand and scanned, the PDF/A is created with the text recognized by OCR, so the file stays searchable. To check the text first, use {{tool:ocr-pdf}}.</li>
+<li><strong>If the file is too big</strong>, compress it with {{tool:comprimi-pdf}} <em>before</em> converting, then convert to PDF/A.</li>
+<li><strong>Digital signatures:</strong> if the document must be digitally signed, convert it to PDF/A <em>before</em> signing. Any change after signing would invalidate the signature.</li>
+</ul>
+<h2>How to check that the file really is PDF/A</h2>
+<p>Many PDF readers, like Adobe Acrobat Reader, show a blue bar saying the file complies with the PDF/A standard. For a full check there's veraPDF, the free, open-source reference validator. If a portal rejects the file, try converting with pages as images: it removes almost every cause of non-compliance.</p>`,
+  },
+  {
     slug: "reduce-pdf-size-under-1-mb",
     title: "How to reduce a PDF under 1 MB (or under a website's limit)",
     short: "Three steps to shrink a PDF that's too big for an upload form or an email.",
@@ -176,5 +273,40 @@ window.PDFACILE_GUIDES_EN = [
 <p>After your first visit, the main tools also work without a connection. Try it: turn on airplane mode and use the tool. On Android you can also install FacilePDF as an app from Chrome's menu.</p>
 <h2>What about conversions?</h2>
 <p>Converting a PDF to Word, extracting text, recognizing text in a scan (OCR) or turning iPhone photos into a PDF also happens in your browser. You'll find every tool on the <a href="/en/">home page</a>.</p>`,
+  },
+  {
+    slug: "bates-numbering-pdf",
+    title: "Bates numbering: what it is and how to apply it to a PDF",
+    short: "What the DOC-000001 code on legal documents is for, and how to add it for free, even to several files at once.",
+    desc: "What Bates numbering is, when it's used (litigation, discovery, archives) and how to apply it to one or more PDFs for free, without uploading the files.",
+    date: "2026-12-06",
+    tools: ["numerazione-bates", "unisci-pdf", "numeri-di-pagina"],
+    body: `
+<p><strong>Bates numbering</strong> is a unique code stamped on every page of a set of documents. It's usually a prefix and a fixed-width number: <strong>DOC-000001</strong>, DOC-000002, DOC-000003 and so on. It's named after the numbering machine Edwin Bates invented in the late 19th century.</p>
+<h2>What it's for</h2>
+<p>With thousands of pages from different documents, “page 3” isn't enough: every file has a page 3. A Bates code identifies <strong>one page across the whole set</strong>, so anyone can refer to it without ambiguity (“see DOC-000417”).</p>
+<ul>
+<li>Litigation and discovery: documents filed with the court or produced to the other side.</li>
+<li>Exhibit bundles, expert reports, insurance claims.</li>
+<li>Company archives and documents handed to an auditor.</li>
+</ul>
+<h2>Choosing a prefix</h2>
+<p>The prefix says where the documents come from: the case, the party or the kind of document, for example “DOC-”, “EX-” for exhibits, or a case code. Keep it short and use the same one for the whole set. Six digits (up to 999,999 pages) are almost always enough.</p>
+<h2>How to apply it with FacilePDF</h2>
+<ol>
+<li>Open {{tool:numerazione-bates}} and choose one or more PDFs.</li>
+<li>Put the files in the right order: the numbering continues from one file to the next.</li>
+<li>Type the prefix, the first number and how many digits to use; choose the position (usually bottom right).</li>
+<li>Press “Apply numbering”. With several files you get a ZIP; each file keeps its name, and you can add the range to it (e.g. <code>contract_DOC-000001-DOC-000042.pdf</code>).</li>
+</ol>
+<p>If you want a single PDF, merge the files first with {{tool:unisci-pdf}} and then apply the numbering.</p>
+<h2>Tips</h2>
+<ul>
+<li>Always work on a copy: the numbering becomes part of the pages and can't be removed with one click.</li>
+<li>On scans, turn on “White background behind the code” so it stays readable over text or marks.</li>
+<li>To continue an existing numbering, set the first number (e.g. 151 if the last one was DOC-000150).</li>
+<li>If you only need “Page 1 of 10”, use {{tool:numeri-di-pagina}}.</li>
+</ul>
+<p>Everything happens in your browser: the documents, often confidential, are never uploaded to a server.</p>`,
   },
 ];

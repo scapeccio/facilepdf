@@ -39,11 +39,15 @@ const LIBS = {
   zip: "assets/vendor/jszip.min.js",
   sortable: "assets/vendor/Sortable.min.js",
 };
-const NEEDS = {
-  "unisci-pdf": ["sortable"], "organizza-pdf": ["sortable"], "jpg-in-pdf": ["sortable"],
-  "dividi-pdf": ["zip"], "estrai-pagine": ["zip"], "pdf-in-jpg": ["zip"],
-  "heic-in-pdf": ["sortable"], "heic-in-jpg": ["zip"], "pdf-in-word": ["zip"],
-};
+// Each tool's code: assets/js/tools/<slug>.js (or the file named by `js` in meta.js), after the shared toolkit.
+// Extra libraries come from `libs` in meta.js.
+const TOOL_KIT = "assets/js/tools/common.js";
+const toolJs = (t) => `assets/js/tools/${t.js || t.slug}.js`;
+for (const t of M.tools) {
+  if (!fs.existsSync(path.join(PUB, toolJs(t)))) throw new Error(`Missing ${toolJs(t)} for ${t.slug}`);
+  for (const l of t.libs || []) if (!LIBS[l]) throw new Error(`Unknown library "${l}" for ${t.slug}`);
+}
+const TOOL_FILES = [...new Set(M.tools.map(toolJs))];
 const BASE_JS = (lang) => ["assets/js/meta.js", ...(lang === "en" ? ["assets/js/meta.en.js"] : []), "assets/js/i18n.js", "assets/js/ads-config.js", "assets/js/views.js", "assets/js/core.js"];
 // The work area loads no advertising configuration at all.
 const FRAME_JS = (lang) => BASE_JS(lang).filter((s) => !s.includes("ads-config"));
@@ -128,7 +132,7 @@ function framePage(lang, id) {
 <main data-cat="${t.cat}">
 ${V.toolApp(id)}
 </main>
-${scriptTags([LIBS.pdflib, LIBS.pdfjs, ...(NEEDS[id] || []).map((k) => LIBS[k]), ...FRAME_JS(lang), "assets/js/tools.js"])}
+${scriptTags([LIBS.pdflib, LIBS.pdfjs, ...(t.libs || []).map((k) => LIBS[k]), ...FRAME_JS(lang), TOOL_KIT, toolJs(t)])}
 </body>
 </html>
 `);
@@ -160,7 +164,7 @@ for (const lang of ["it", "en"]) {
     page({
       lang, url, kind: "tool", id, title: t.title, description: t.desc || t.short, og: en ? `en-${t.path}` : id,
       body: V.toolPage(id),
-      // The tool page itself only shows the frame: the PDF libraries and tools.js load in the frame.
+      // The tool page itself only shows the frame: the PDF libraries and the tool code load in the frame.
       scripts: BASE_JS(lang),
       jsonld: [
         { "@context": "https://schema.org", "@type": "WebApplication", name: `${t.name} – ${M.site.name}`, url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: en ? "Any (web browser)" : "Qualsiasi (browser)", inLanguage: lang, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
@@ -357,8 +361,9 @@ write("strumento/scarica/index.html", `<!doctype html>
 
 // Main site: pages and the scripts they use.
 write("sw.js", serviceWorker(["/", ...M.tools.map((t) => `/${t.slug}/`), ...EN_PAGES, ...OWN.map(asset)], { share: true, home: true }));
-// Tools origin: the work areas, the PDF libraries and tools.js.
-write("strumento/sw.js", serviceWorker([...IT_FRAMES, ...EN_FRAMES, ...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset("assets/js/tools.js"), ...libFiles], { share: false, home: false }).replace('const PRECACHE = [', `const PRECACHE = ["/strumento/scarica/", "${asset("assets/js/save.js")}", `));
+// Tools origin: the work areas, the PDF libraries and the tools' code (small files: every tool works offline after the
+// first visit; heavy engines such as OCR or HEIC are cached on first use).
+write("strumento/sw.js", serviceWorker([...IT_FRAMES, ...EN_FRAMES, ...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset(TOOL_KIT), ...TOOL_FILES.map(asset), ...libFiles], { share: false, home: false }).replace('const PRECACHE = [', `const PRECACHE = ["/strumento/scarica/", "${asset("assets/js/save.js")}", `));
 
 // ads.txt and security headers depend on whether AdSense is configured.
 const ADS = sandbox.window.PDFACILE_ADS || {};
@@ -372,9 +377,9 @@ const csp = adsOn
 // Isolated work areas: only this site's own code, no connection to any other site, and only the
 // site's own pages may embed them. This is what guarantees that a file opened in a tool stays in the browser.
 const frameCsp = `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'none'; object-src 'none'; frame-ancestors 'self' ${PARENTS.join(" ")}; base-uri 'self'; form-action 'none'`;
-// The HEIC decoder (heic2any) compiles code at run time, so its two tools also need 'unsafe-eval'.
+// Tools marked `eval: true` in meta.js (the HEIC decoder, heic2any, compiles code at run time) also need 'unsafe-eval'.
 // It lets the page run code it builds itself, but it opens no door to the network: connect-src stays 'self'.
-const heicFrames = ["heic-in-pdf", "heic-in-jpg"].flatMap((id) => [IT_FRAMES, EN_FRAMES].map((list) => list[M.tools.findIndex((t) => t.slug === id)]));
+const evalFrames = M.tools.filter((t) => t.eval).flatMap((t) => { const i = M.tools.indexOf(t); return [IT_FRAMES[i], EN_FRAMES[i]]; });
 // "! Header" removes the value set by the /* rule (Cloudflare would otherwise send both policies).
 write("_headers", `/*
   X-Content-Type-Options: nosniff
@@ -386,7 +391,7 @@ write("_headers", `/*
   ! Content-Security-Policy
   Content-Security-Policy: ${frameCsp}
   X-Robots-Tag: noindex
-${heicFrames.map((p) => `
+${evalFrames.map((p) => `
 ${p}*
   ! Content-Security-Policy
   Content-Security-Policy: ${frameCsp.replace("'wasm-unsafe-eval'", "'wasm-unsafe-eval' 'unsafe-eval'")}
@@ -413,7 +418,7 @@ const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
   "https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js",
 ];
-const own = ["assets/js/meta.js", "assets/js/meta.en.js", "assets/js/i18n.js", "assets/js/ads-config.js", "assets/js/content.js", "assets/js/content.en.js", "assets/js/guides.js", "assets/js/guides.en.js", "assets/js/views.js", "assets/js/core.js", "assets/js/tools.js"];
+const own = ["assets/js/meta.js", "assets/js/meta.en.js", "assets/js/i18n.js", "assets/js/ads-config.js", "assets/js/content.js", "assets/js/content.en.js", "assets/js/guides.js", "assets/js/guides.en.js", "assets/js/views.js", "assets/js/core.js", TOOL_KIT, ...TOOL_FILES];
 fs.mkdirSync(path.join(ROOT, "preview"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "preview/index.html"), `<title>FacilePDF</title>
 <meta name="claude:viewport-fit-sides" content="cover">

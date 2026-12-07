@@ -546,6 +546,63 @@
     },
   };
 
+  /* ---------- suggestion chips ("Continua con…", files shared from another app) ---------- */
+  /** Fills `box` with one chip per tool: the first `limit` (popular first), the others behind «Altri strumenti». */
+  function toolChips(box, tools, limit, make, first = []) {
+    // `first`: tools to suggest before the popular ones (a tool's `next` in meta.js).
+    const rank = (t) => { const i = first.indexOf(t.slug); return i < 0 ? first.length : i; };
+    const list = V.byPopularity(tools).map((t, i) => [t, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+    list.forEach((t, i) => { const c = make(t); if (i >= limit) c.hidden = true; box.append(c); });
+    if (list.length > limit) {
+      const more = U.el(`<button class="chip more-chip" type="button">${esc(V.isEn() ? `More tools (${list.length - limit})` : `Altri strumenti (${list.length - limit})`)}</button>`);
+      more.onclick = () => { box.querySelectorAll(".chip[hidden]").forEach((c) => (c.hidden = false)); more.remove(); };
+      box.append(more);
+    }
+  }
+
+  /* ---------- home: search, categories (an accordion on phones), «Mostra tutti» ---------- */
+  const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function mountCatalog(root) {
+    const catalog = root.querySelector("#catalog");
+    if (!catalog) return;
+    document.documentElement.classList.add("js");
+    const phone = window.matchMedia("(max-width: 640px)");
+    const sections = [...catalog.querySelectorAll(".acc")];
+    const setOpen = (s, open) => { s.classList.toggle("closed", !open); s.querySelector(".acc-btn").setAttribute("aria-expanded", String(open)); };
+    // On phones the categories start closed (the one in the address, e.g. /#organizza, open).
+    const fromHash = () => decodeURIComponent(location.hash.slice(1));
+    if (phone.matches) sections.forEach((s) => setOpen(s, s.id === fromHash()));
+    window.addEventListener("hashchange", () => { const s = sections.find((x) => x.id === fromHash()); if (s) setOpen(s, true); });
+    sections.forEach((s) => {
+      s.querySelector(".acc-btn").onclick = () => { if (phone.matches) setOpen(s, s.classList.contains("closed")); };
+      const more = s.querySelector(".more");
+      if (more) more.onclick = () => { s.classList.add("open-all"); more.remove(); };
+    });
+    // Search: name, description and keywords of every tool (variants included), accents ignored.
+    const input = root.querySelector("#tool-search");
+    const out = root.querySelector("#search-results");
+    if (!input || !out) return;
+    if (phone.matches && input.dataset.short) input.placeholder = input.dataset.short;
+    const index = V.allTools().map((t) => ({ t, text: fold([t.name, t.short, t.kw, V.catName(t.cat)].join(" ")) }));
+    const run = () => {
+      const q = input.value.trim();
+      const words = fold(q).split(/\s+/).filter(Boolean);
+      if (!words.length) { out.hidden = true; out.innerHTML = ""; catalog.hidden = false; return; }
+      const hits = V.byPopularity(index.filter((x) => words.every((w) => x.text.includes(w))).map((x) => x.t));
+      const n = hits.length;
+      const title = V.isEn() ? `${n} ${n === 1 ? "result" : "results"} for “${q}”` : `${n} ${n === 1 ? "risultato" : "risultati"} per «${q}»`;
+      out.innerHTML = `<h2>${esc(title)}</h2>${n ? `<div class="grid">${hits.map((t) => V.card(t)).join("")}</div>`
+        : `<p class="muted">${esc(V.isEn() ? "No tool found. Try another word, or browse the categories below." : "Nessuno strumento trovato. Prova con un'altra parola o sfoglia le categorie qui sotto.")}</p>`}`;
+      out.hidden = false;
+      catalog.hidden = n > 0;
+    };
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", (e) => { if (e.key === "Escape") { input.value = ""; run(); } });
+    input.form.addEventListener("submit", (e) => { e.preventDefault(); const first = out.querySelector(".card"); if (first) location.href = first.href; });
+    root.querySelectorAll(".search-hint [data-q]").forEach((b) => (b.onclick = () => { input.value = b.dataset.q; run(); input.focus(); }));
+    if (input.value) run(); // the browser may restore the text when going back
+  }
+
   /* ---------- tool page controller ---------- */
   function mountTool(app) {
     const slug = app.dataset.tool;
@@ -739,16 +796,16 @@
 
       // "Continua con…" for a single PDF result.
       if (outputs.length === 1 && /\.pdf$/i.test(outputs[0].name)) {
-        const next = V.allTools().filter((t) => t.slug !== slug && t.accept.includes("pdf") && t.slug !== "sblocca-pdf");
+        const next = V.listed().filter((t) => t.slug !== slug && t.accept.includes("pdf") && t.slug !== "sblocca-pdf");
         const chips = U.el(`<div style="display:grid;gap:8px;justify-items:center"><span class="small muted">Continua con questo file</span><div class="chips"></div></div>`);
-        for (const t of next) {
+        toolChips(chips.querySelector(".chips"), next, 6, (t) => {
           const c = U.el(`<button class="chip" type="button" data-cat="${t.cat}">${V.icon(t)}${esc(t.name)}</button>`);
           c.onclick = async () => {
             await Handoff.put([{ name: outputs[0].name, type: "application/pdf", blob: outputs[0].blob }]);
             goTo(t.slug);
           };
-          chips.querySelector(".chips").append(c);
-        }
+          return c;
+        }, (V.tool(slug) || {}).next || []);
         result.append(chips);
       }
     }
@@ -778,9 +835,8 @@
     box.className = "shared-banner";
     box.innerHTML = `<strong>${list.length === 1 ? `Hai aperto «${esc(list[0].name)}»` : `Hai aperto ${list.length} file`}</strong><span class="small">Scegli cosa farne:</span><div class="chips" style="justify-content:flex-start"></div>`;
     const chips = box.querySelector(".chips");
-    V.allTools().filter((t) => (isPdf ? t.accept.includes("pdf") : !t.accept.includes("pdf"))).forEach((t) => {
-      chips.append(U.el(`<a class="chip" data-cat="${t.cat}" href="${V.href(t.slug)}">${V.icon(t)}${esc(t.name)}</a>`));
-    });
+    toolChips(chips, V.listed().filter((t) => (isPdf ? t.accept.includes("pdf") : !t.accept.includes("pdf"))), 8,
+      (t) => U.el(`<a class="chip" data-cat="${t.cat}" href="${V.href(t.slug)}">${V.icon(t)}${esc(t.name)}</a>`));
     box.hidden = false;
     return true;
   }
@@ -858,6 +914,7 @@
     }
     languageHint(root);
     dedication(root);
+    mountCatalog(root);
     const app = root.querySelector("#app");
     const frame = root.querySelector("#tool-frame");
     if (app && TOOLS[app.dataset.tool]) { mountTool(app); Ads.fillAll(root); }

@@ -1,6 +1,103 @@
 /* FacilePDF — guides. Body is trusted HTML written for the site; {{tool:slug}} becomes a link to that tool. */
 window.PDFACILE_GUIDES = [
   {
+    slug: "oscurare-dati-personali-pdf",
+    title: "Come oscurare i dati personali in un PDF prima di pubblicarlo o inviarlo",
+    short: "Perché un rettangolo nero fatto con Word non basta, e come cancellare davvero nomi, codici fiscali e IBAN da un PDF.",
+    desc: "Come oscurare davvero i dati personali in un PDF prima di pubblicarlo all'albo online o inviarlo: perché i rettangoli neri di Word lasciano il testo copiabile, come trovare codici fiscali, IBAN, email e telefoni e come controllare il risultato.",
+    date: "2026-12-06",
+    tools: ["oscura-pdf", "ocr-pdf", "sanitizza-pdf", "rimuovi-metadati"],
+    body: `
+<p>Prima di pubblicare una delibera all'albo online, depositare un atto, mandare una busta paga al commercialista o allegare un documento a una domanda, spesso bisogna <strong>nascondere alcuni dati</strong>: nomi, codici fiscali, indirizzi, IBAN, numeri di telefono, dati sanitari. Sembra semplice, ma è uno dei punti in cui si sbaglia più spesso: molti documenti pubblicati online hanno rettangoli neri che non nascondono niente.</p>
+<h2>Perché il rettangolo nero di Word non basta</h2>
+<p>Quando disegni un rettangolo nero con Word, con un programma di grafica o con lo strumento «forme» di un lettore PDF, il rettangolo viene <strong>appoggiato sopra il testo</strong>. Il testo resta nel file, intatto. Chiunque può:</p>
+<ul>
+<li>selezionare la zona coperta e <strong>copiarla</strong> in un altro programma;</li>
+<li>cercare il nome con <strong>Ctrl+F</strong> e trovarlo;</li>
+<li>aprire il PDF con un editor e <strong>spostare il rettangolo</strong>;</li>
+<li>leggere il testo con un programma di <strong>sintesi vocale</strong> o con un motore di ricerca che indicizza il file.</li>
+</ul>
+<p>Lo stesso vale per l'evidenziatore impostato sul nero e per il testo colorato di bianco. Anche il trucco di stampare il documento e riscansionarlo funziona, ma è lento, peggiora la qualità e rende il documento non più ricercabile.</p>
+<h2>Cosa significa oscurare davvero</h2>
+<p>Oscurare (in inglese <em>redaction</em>) significa <strong>cancellare il contenuto</strong> sotto la zona, non solo coprirlo. {{tool:oscura-pdf}} lo fa così: ogni pagina che contiene almeno una zona oscurata viene ricreata come immagine con i riquadri neri già impressi, quindi quello che c'era sotto non esiste più nel file. Il resto del testo della pagina viene rimesso come livello invisibile, così il documento resta ricercabile e copiabile, tranne le parti oscurate.</p>
+<h2>Oscurare un PDF, passo per passo</h2>
+<ol>
+<li><strong>Apri {{tool:oscura-pdf}}</strong> e scegli il PDF. Il file non viene caricato su nessun server: tutto avviene nel tuo browser.</li>
+<li><strong>Cerca i dati da nascondere.</strong> Nel pannello puoi scrivere parole o frasi (per esempio un cognome e un indirizzo, separati da virgola) e attivare la ricerca automatica di <strong>codici fiscali</strong>, <strong>IBAN</strong> (controllati con le cifre di verifica), <strong>indirizzi email</strong> e <strong>numeri di telefono</strong>.</li>
+<li><strong>Controlla i risultati.</strong> Ogni risultato ha la sua casella: togli la spunta a quelli che devono restare visibili, per esempio il codice fiscale dell'ente che pubblica.</li>
+<li><strong>Copri a mano il resto.</strong> Trascina sulla pagina per coprire firme, timbri, fotografie, tabelle o qualunque zona. I riquadri si spostano e si allargano.</li>
+<li><strong>Premi «Oscura PDF»</strong> e scarica il file che finisce con <code>_oscurato.pdf</code>.</li>
+</ol>
+<h2>Le scansioni</h2>
+<p>In una scansione il testo è un'immagine: la ricerca automatica non trova niente perché non c'è testo da cercare. Hai due possibilità: coprire le zone a mano, oppure passare prima il documento in {{tool:ocr-pdf}}, salvare il PDF ricercabile e poi cercare i dati in quello. Controlla comunque a occhio: il riconoscimento del testo può sbagliare qualche carattere.</p>
+<h2>Albo online, atti e privacy</h2>
+<p>Per gli atti pubblicati sul web dalla pubblica amministrazione (albo pretorio online, amministrazione trasparente) il principio è quello della <strong>minimizzazione</strong>: si pubblicano solo i dati personali necessari allo scopo. Le linee guida del Garante per la protezione dei dati personali sulla pubblicazione di atti sul web chiedono in particolare di non diffondere dati sanitari e dati che rivelano situazioni di disagio economico o sociale, e di valutare caso per caso nomi, indirizzi e codici fiscali dei privati citati negli atti.</p>
+<p>Qualche situazione tipica:</p>
+<ul>
+<li><strong>delibere e determine</strong> con nomi di beneficiari di contributi, assegnatari, dipendenti;</li>
+<li><strong>sentenze e atti giudiziari</strong> da diffondere con i nomi delle parti sostituiti da «omissis»;</li>
+<li><strong>documenti da allegare</strong> a una domanda, come buste paga, contratti d'affitto, ISEE, in cui servono solo alcune informazioni;</li>
+<li><strong>offerte e preventivi</strong> da condividere senza i prezzi o i dati di altri clienti.</li>
+</ul>
+<p>Per un atto da pubblicare, conviene preparare una versione apposita e conservare l'originale integro.</p>
+<h2>Controlla il risultato</h2>
+<p>Dopo l'oscuramento, apri il file e fai tre prove:</p>
+<ol>
+<li><strong>Cerca</strong> con Ctrl+F uno dei dati oscurati: non deve trovare niente.</li>
+<li><strong>Seleziona</strong> la zona nera e prova a copiarla: non deve copiarsi niente.</li>
+<li><strong>Guarda le proprietà del file</strong> (titolo, autore, oggetto): a volte contengono un nome. Per toglierle usa {{tool:rimuovi-metadati}}, o {{tool:sanitizza-pdf}} per togliere anche allegati, commenti e dati nascosti.</li>
+</ol>
+<p>Ricorda anche i <strong>segnalibri</strong> e il <strong>nome del file</strong>: un documento chiamato «DOC-Ricorso-Cognome.pdf» rivela già quello che hai oscurato dentro.</p>
+`,
+  },
+  {
+    slug: "tesi-in-pdfa",
+    title: "Come convertire la tesi in PDF/A (e i documenti per concorsi e PA)",
+    short: "Cos'è il PDF/A, perché l'università lo chiede per la tesi e come ottenerlo gratis, anche per i bandi pubblici.",
+    desc: "Come convertire la tesi di laurea in PDF/A gratis e senza caricarla online: cos'è il PDF/A, quale versione scegliere, gli errori da evitare e i documenti per concorsi e pubblica amministrazione.",
+    date: "2026-12-06",
+    tools: ["pdf-in-pdfa", "unisci-pdf", "comprimi-pdf", "ocr-pdf"],
+    body: `
+<p>Molte università chiedono di caricare la tesi di laurea in <strong>PDF/A</strong>, e lo stesso formato compare sempre più spesso nei bandi dei concorsi pubblici e nelle istanze alla pubblica amministrazione. Non è un formato diverso dal PDF: è un PDF con alcune regole in più, che garantiscono che il file si possa aprire e mostrare uguale anche tra molti anni.</p>
+<h2>Cos'è il PDF/A</h2>
+<p>Il PDF/A è uno standard internazionale (ISO 19005) per l'archiviazione a lungo termine. Rispetto a un PDF normale:</p>
+<ul>
+<li><strong>tutti i caratteri sono incorporati</strong> nel file, così il testo appare identico su qualsiasi computer;</li>
+<li>i colori hanno un <strong>profilo dichiarato</strong>, così non cambiano da uno schermo all'altro;</li>
+<li>il file contiene i <strong>metadati</strong> (titolo, autore, date) in un formato standard;</li>
+<li><strong>non sono ammessi</strong> JavaScript, audio e video, contenuti esterni, file allegati e password.</li>
+</ul>
+<p>Le versioni più usate sono PDF/A-1b, PDF/A-2b e PDF/A-3b. La lettera «b» indica la conformità di base, quella che garantisce l'aspetto visivo: è il livello richiesto quasi sempre. FacilePDF crea <strong>PDF/A-2b</strong>, la versione più diffusa oggi.</p>
+<h2>Convertire la tesi in PDF/A, passo per passo</h2>
+<ol>
+<li><strong>Completa prima la tesi.</strong> Unisci frontespizio, capitoli e allegati con {{tool:unisci-pdf}}, aggiungi i numeri di pagina e i segnalibri: la conversione in PDF/A va fatta per ultima, perché molti programmi tolgono la conformità quando salvano di nuovo il file.</li>
+<li><strong>Apri {{tool:pdf-in-pdfa}}</strong> e scegli il file. L'analisi ti dice subito cosa va sistemato: caratteri non incorporati, JavaScript, allegati, moduli.</li>
+<li><strong>Se i caratteri sono tutti incorporati</strong> (succede quasi sempre con le tesi esportate da Word, LibreOffice o LaTeX), la conversione mantiene testo e grafica vettoriali: il file resta identico e leggero.</li>
+<li><strong>Se mancano dei caratteri</strong>, le pagine vengono ricreate come immagini nitide con il testo originale nascosto sotto: la tesi resta ricercabile e il testo si può copiare. A 200 dpi la qualità è ottima anche in stampa.</li>
+<li><strong>Scarica il file</strong> che finisce con <code>_pdfa.pdf</code> e caricalo sul portale.</li>
+</ol>
+<p>La tesi non viene caricata su nessun server: la conversione avviene nel tuo browser, anche se il documento è lungo centinaia di pagine.</p>
+<h2>Esportare direttamente in PDF/A da Word o LibreOffice</h2>
+<p>Se hai ancora il file originale, puoi anche esportare direttamente in PDF/A:</p>
+<ul>
+<li><strong>Word</strong> (Windows): <em>File › Salva con nome › PDF › Opzioni</em> e spunta «Conforme a PDF/A».</li>
+<li><strong>LibreOffice</strong>: <em>File › Esporta come › Esporta come PDF</em> e spunta «Archivio (PDF/A, ISO 19005)».</li>
+<li><strong>LaTeX</strong>: il pacchetto <code>pdfx</code> con l'opzione <code>a-2b</code>.</li>
+</ul>
+<p>Se poi unisci o modifichi il file con altri programmi, riconvertilo in PDF/A alla fine.</p>
+<h2>Concorsi pubblici e pubblica amministrazione</h2>
+<p>Molti bandi chiedono che curriculum, titoli, pubblicazioni e dichiarazioni siano allegati in PDF/A, spesso con un limite di peso per file. Qualche consiglio:</p>
+<ul>
+<li><strong>Leggi il bando:</strong> se chiede esplicitamente PDF/A-1a o PDF/A-1b, verifica che il portale accetti anche PDF/A-2b; nella maggior parte dei casi viene indicato solo «PDF/A».</li>
+<li><strong>Prima unisci, poi converti:</strong> se devi caricare un unico file con tutti i titoli, uniscili con {{tool:unisci-pdf}} e converti il risultato.</li>
+<li><strong>Documenti scansionati:</strong> per un documento firmato a mano e scansionato, il PDF/A viene creato con il testo riconosciuto dall'OCR, così il file resta ricercabile. Se vuoi controllare prima il testo, usa {{tool:ocr-pdf}}.</li>
+<li><strong>Se il file è troppo pesante</strong>, comprimilo con {{tool:comprimi-pdf}} <em>prima</em> della conversione, poi converti in PDF/A.</li>
+<li><strong>Firma digitale:</strong> se il documento va firmato digitalmente (file .p7m o firma PAdES), convertilo in PDF/A <em>prima</em> di firmarlo. Qualsiasi modifica dopo la firma la renderebbe non valida.</li>
+</ul>
+<h2>Come controllare che il file sia davvero PDF/A</h2>
+<p>Molti lettori PDF, come Adobe Acrobat Reader, mostrano una barra azzurra con la scritta «Questo file è conforme allo standard PDF/A». Per un controllo completo esiste veraPDF, il validatore gratuito e open source di riferimento. Se il portale rifiuta il file, prova la conversione con le pagine come immagini: elimina quasi tutte le cause di non conformità.</p>`,
+  },
+  {
     slug: "ridurre-pdf-sotto-1-mb",
     title: "Come ridurre un PDF sotto 1 MB (o sotto il limite di un portale)",
     short: "Tre passaggi per alleggerire un PDF troppo pesante per un portale, un'email o la PEC.",
@@ -213,5 +310,40 @@ window.PDFACILE_GUIDES = [
 <p>Dopo la prima visita, gli strumenti principali funzionano anche senza connessione. Puoi provarlo: attiva la modalità aereo e usa lo strumento. Su Android puoi anche installare FacilePDF come app dal menu di Chrome, per averlo sempre a portata di mano.</p>
 <h2>E le conversioni?</h2>
 <p>Anche convertire un PDF in Word, estrarre il testo, riconoscere il testo di una scansione (OCR) o trasformare le foto dell'iPhone in PDF avviene nel browser. Trovi tutti gli strumenti nella <a href="/">home</a>.</p>`,
+  },
+  {
+    slug: "numerazione-bates-pdf",
+    title: "Numerazione Bates: cos'è e come applicarla a un PDF",
+    short: "A cosa serve il codice DOC-000001 sulle pagine degli atti e come aggiungerlo gratis, anche a più file insieme.",
+    desc: "Cos'è la numerazione Bates, quando si usa (atti legali, cause, archivi) e come applicarla a uno o più PDF gratis, senza caricare i file online.",
+    date: "2026-12-06",
+    tools: ["numerazione-bates", "unisci-pdf", "numeri-di-pagina"],
+    body: `
+<p>La <strong>numerazione Bates</strong> è un codice univoco stampato su ogni pagina di un insieme di documenti. Di solito è formato da un prefisso e da un numero a cifre fisse: <strong>DOC-000001</strong>, DOC-000002, DOC-000003 e così via. Prende il nome dalla macchina numeratrice inventata da Edwin Bates alla fine dell'Ottocento.</p>
+<h2>A cosa serve</h2>
+<p>Con migliaia di pagine provenienti da documenti diversi, «pagina 3» non basta: ogni file ha la sua pagina 3. Il codice Bates invece identifica <strong>una sola pagina in tutto l'insieme</strong>, così chiunque può citarla senza ambiguità («vedi DOC-000417»).</p>
+<ul>
+<li>Atti legali e cause: documenti depositati o scambiati tra le parti.</li>
+<li>Fascicoli di allegati, perizie, pratiche assicurative.</li>
+<li>Archivi aziendali e documentazione da consegnare a un revisore.</li>
+</ul>
+<h2>Come scegliere il prefisso</h2>
+<p>Il prefisso indica da dove vengono i documenti: la pratica, la parte o il tipo di documento, ad esempio «DOC-», «ALL-» per gli allegati o un codice della pratica. Tienilo breve e usa sempre lo stesso per tutto l'insieme. Sei cifre (fino a 999.999 pagine) bastano quasi sempre.</p>
+<h2>Come applicarla con FacilePDF</h2>
+<ol>
+<li>Apri {{tool:numerazione-bates}} e scegli uno o più PDF.</li>
+<li>Metti i file nell'ordine giusto: la numerazione continua da un file al successivo.</li>
+<li>Scrivi il prefisso, il primo numero e quante cifre usare; scegli la posizione (di solito in basso a destra).</li>
+<li>Premi «Applica numerazione». Con più file ricevi uno ZIP; ogni file mantiene il suo nome, e puoi aggiungerci l'intervallo (es. <code>contratto_DOC-000001-DOC-000042.pdf</code>).</li>
+</ol>
+<p>Se vuoi un unico PDF, prima uniscili con {{tool:unisci-pdf}} e poi applica la numerazione.</p>
+<h2>Consigli</h2>
+<ul>
+<li>Lavora sempre su una copia: la numerazione fa parte delle pagine, non si toglie con un clic.</li>
+<li>Sulle scansioni attiva «Fondo bianco sotto il codice», così resta leggibile anche sopra testo o macchie.</li>
+<li>Per continuare una numerazione già iniziata, imposta il primo numero (es. 151 se l'ultimo era DOC-000150).</li>
+<li>Se ti serve solo «Pagina 1 di 10», usa {{tool:numeri-di-pagina}}.</li>
+</ul>
+<p>Tutto avviene nel browser: i documenti, spesso riservati, non vengono caricati su nessun server.</p>`,
   },
 ];
