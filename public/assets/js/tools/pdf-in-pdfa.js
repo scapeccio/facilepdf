@@ -281,7 +281,7 @@
     return window.Tesseract.createWorker(isEn() ? "eng" : "ita", 1, {
       workerPath: abs("vendor/tesseract/worker.min.js"), corePath: abs("vendor/tesseract/"), langPath: abs("vendor/tessdata"),
       logger: (m) => { if (/loading/.test(m.status)) ctx.progress(null, "Carico i dati della lingua…"); },
-    });
+    }, { user_words_suffix: "" }); // the Italian model asks for an "ita.special-words" list that tessdata doesn't ship
   }
 
   /** Image route: each page as a JPEG (same boxes and rotation) plus invisible text (render mode 3, no font embedding needed). */
@@ -323,7 +323,7 @@
         if (!words.length && ocr) {
           ctx.progress((i - 1) / view.numPages, `Riconosco il testo: pagina ${i} di ${view.numPages}`);
           worker = worker || (await ocrWorker(ctx));
-          const { data } = await worker.recognize(canvas);
+          const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
           const list = data.words || (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words)));
           for (const wd of list) {
             const str = toWinAnsi(wd.text || "").trim();

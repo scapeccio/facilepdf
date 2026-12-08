@@ -8,11 +8,11 @@ Promemoria: ricontrollare le versioni **ogni 3 mesi** (prossimo controllo: **mar
 |---|---|---|---|---|---|
 | pdf.js (pdfjs-dist), build *legacy* | 6.5.438 | `pdf.min.mjs`, `pdf.worker.min.mjs`, `cmaps/`, `standard_fonts/`, `pdfjs-wasm/`, `pdfjs-iccs/` | `pdfjs-dist` | 2026-12-07 | Build legacy per i dispositivi meno recenti. Non compila mai codice preso dai PDF (scripting spento). `pdfjs-wasm/` contiene solo i decodificatori di immagini (OpenJPEG, JBIG2, qcms), non QuickJS. |
 | heic-to (libheif 1.23.7) | 1.6.7 | `heic-to.csp.min.mjs` | `heic-to`, file `dist/csp/heic-to.min.js` | 2026-12-07 | Usare **sempre la build `csp`**: funziona senza `'unsafe-eval'`. Ha sostituito heic2any 0.0.4. |
-| qpdf (qpdf-wasm) | qpdf 11.7.0 / qpdf-wasm 0.3.1 | `qpdf.js`, `qpdf.wasm` | `github.com/neslinesli93/qpdf-wasm` | — | Un po' indietro rispetto a qpdf 11.9/11.10; aggiornare quando esce una build WASM più recente. |
+| qpdf (qpdf-wasm) | qpdf 12.2.0 / qpdf-wasm 0.3.1 | `qpdf.js`, `qpdf.wasm` | `@neslinesli93/qpdf-wasm` (`github.com/neslinesli93/qpdf-wasm`) | 2026-12-07 (verificata) | La versione di qpdf si legge nel file: `strings qpdf.wasm \| grep -E '^1[0-9]\.[0-9]+\.[0-9]+$'`. |
 | pdf-lib | 1.17.1 | `pdf-lib.min.js` | `pdf-lib` (anche in `package.json`) | — | Ultima versione; progetto non più mantenuto. |
-| JSZip | 3.10.1 | `jszip.min.js` | `jszip` | — | Corregge CVE-2022-48285. |
-| Tesseract.js / tesseract.js-core | 5.1.1 | `tesseract/`, `tessdata/` | `tesseract.js`, `tesseract.js-core` | — | Worker, core e lingue serviti dal sito: nessuna chiamata esterna. |
-| SortableJS | 1.15.6 | `Sortable.min.js` | `sortablejs` | — | Superficie di sicurezza trascurabile. |
+| JSZip | 3.10.2 | `jszip.min.js` | `jszip` | 2026-12-07 | Il sito crea solo zip, non ne apre. CVE-2022-48285 corretta dalla 3.8.0. |
+| Tesseract.js / tesseract.js-core | 7.0.0 | `tesseract/` (`tesseract.min.js`, `worker.min.js`, `tesseract-core-{lstm,simd-lstm,relaxedsimd-lstm}.wasm.js`), `tessdata/` | `tesseract.js`, `tesseract.js-core` | 2026-12-07 | Worker, core e lingue serviti dal sito: nessuna chiamata esterna. Il motore incluso è precedente a Tesseract 5.5.3: le CVE di ottobre 2026 (es. CVE-2026-73066) richiedono un file `.traineddata` manomesso, e i modelli li serve solo il sito. Aggiornare quando esce un core con Tesseract ≥ 5.5.3. Dalla v6 le parole con posizione arrivano solo chiedendo `{ blocks: true }` a `recognize`. |
+| SortableJS | 1.15.7 | `Sortable.min.js` | `sortablejs` | 2026-12-07 | Superficie di sicurezza trascurabile. |
 
 ## Come aggiornare
 

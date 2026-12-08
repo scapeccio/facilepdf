@@ -229,6 +229,19 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
   await tool("compila-moduli-pdf", [files.form], async (p) => { await p.fill("#ff-0", "Giuseppe Verdi"); await p.check("#ff-1"); await p.selectOption("#ff-2", "Bari"); }, async (b) => {
     const f = (await PDFDocument.load(b)).getForm(); return expect(f.getTextField("nome").getText() === "Giuseppe Verdi" && f.getCheckBox("accetto").isChecked() && f.getDropdown("citta").getSelected()[0] === "Bari", "campi compilati");
   });
+  // pdf-lib fixes in tools/common.js: flatten leaves no dangling refs, copied pages keep their form fields.
+  const popplerClean = (b, name) => { const f = path.join(OUT, name); fs.writeFileSync(f, b); return !String(require("child_process").spawnSync("pdfinfo", [f]).stderr).trim(); };
+  await tool("compila-moduli-pdf", [files.form], async (p) => { await p.fill("#ff-0", "Mario (Rossi) \\ srl"); await p.check("#flatten"); }, async (b) => {
+    const d = await PDFDocument.load(b); return expect(d.getForm().getFields().length === 0 && popplerClean(b, "bloccato.pdf"), "«Blocca i valori»: nessun riferimento rotto");
+  });
+  await tool("unisci-pdf", [files.form, { ...files.form, name: "modulo2.pdf" }], null, async (b) => {
+    const f = (await PDFDocument.load(b)).getForm(); const names = f.getFields().map((x) => x.getName()).sort().join(",");
+    f.getTextField("nome (2)").setText("Bianchi");
+    return expect(names === "accetto,accetto (2),citta,citta (2),nome,nome (2)" && popplerClean(b, "unito-moduli.pdf"), `campi ancora compilabili: ${names}`);
+  });
+  await tool("estrai-pagine", [{ name: "modulo-lungo.pdf", mimeType: "application/pdf", buffer: await (async () => { const d = await PDFDocument.load(files.form.buffer); const [p] = await d.copyPages(await PDFDocument.load(files.big.buffer), [0]); d.addPage(p); return Buffer.from(await d.save()); })() }], async (p) => { await p.fill("#pick", "2"); await p.dispatchEvent("#pick", "input"); }, async (b) => {
+    const d = await PDFDocument.load(b); return expect(d.getPageCount() === 1 && d.getForm().getFields().length === 0 && popplerClean(b, "estratto-modulo.pdf"), "pagina senza campi: nessun campo residuo");
+  });
   let protectedPdf;
   await tool("proteggi-pdf", [files.a], async (p) => { await p.fill("#pw1", "segreta1"); await p.fill("#pw2", "segreta1"); await p.uncheck("#allow-print"); }, async (b) => {
     protectedPdf = b;
@@ -370,6 +383,7 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
       const d = await PDFDocument.load(b); const names = d.catalog.lookup(PDFName.of("Names"), PDFDict);
       return expect(names && names.lookup(PDFName.of("EmbeddedFiles")) && /_allegati\.pdf$/.test(n), "file allegato al PDF");
     });
+    await tool("allegati-pdf", [files.a], async (p) => { await p.setInputFiles("#at-add", { name: "conti (2024) \\ v2.csv", mimeType: "text/csv", buffer: Buffer.from("a\n") }); }, async (b) => expect(popplerClean(b, "allegato-parentesi.pdf"), "nome con parentesi e barra: PDF valido"));
     if (attached) await tool("estrai-allegati-pdf", [{ name: "con-allegato.pdf", mimeType: "application/pdf", buffer: attached }], null, async (b, p, n) => expect(n === "dati.csv" && b.toString() === "a;b\n1;2\n", `allegato estratto: ${n}`));
     const damaged = { name: "rotto.pdf", mimeType: "application/pdf", buffer: Buffer.from(files.a.buffer.toString("latin1").replace(/startxref[\s\S]*$/, "").replace(/xref\s+0 \d+[\s\S]*?trailer/, "trailer"), "latin1") };
     await tool("ripara-pdf", [damaged], null, async (b, p, n) => expect((await pages(b)) === 3 && /_riparato\.pdf$/.test(n), "PDF senza tabella xref riparato, 3 pagine"));
@@ -450,6 +464,118 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
       const names = f.getFields().map((x) => x.getName()).sort().join(",");
       return expect(names === "Campo 1,Casella 1,Menu 1" && f.getDropdown("Menu 1").getOptions().join() === "Bari,Roma" && /_modulo\.pdf$/.test(n), `campi ${names}`);
     });
+    // Crea modulo, advanced fields: number with range, codice fiscale, formula and sum, choices, signature field.
+    let formPdf;
+    const tapAt = async (p, fx, fy) => { const [x, y] = await onStage(p, fx, fy); await p.mouse.click(x, y); };
+    const fmType = (p, t) => p.click(`input[name="fmtype"][value="${t}"] + span`);
+    await tool("crea-modulo-pdf", [files.a], async (p) => {
+      await tapAt(p, 0.3, 0.1); await p.fill("#fm-name", "Quantità"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-kind", "number"); await p.fill("#fm-min", "1"); await p.fill("#fm-max", "99"); await p.dispatchEvent("#fm-max", "input");
+      await tapAt(p, 0.3, 0.15); await p.fill("#fm-name", "Prezzo"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-kind", "eur");
+      await tapAt(p, 0.3, 0.2); await p.fill("#fm-name", "CF"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-kind", "cf");
+      await fmType(p, "calc"); await tapAt(p, 0.3, 0.25); await p.fill("#fm-name", "Totale"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-op", "formula");
+      await p.click('#fm-chips button[data-name="Quantità"]'); await p.fill("#fm-formula", (await p.inputValue("#fm-formula")) + " × "); await p.click('#fm-chips button[data-name="Prezzo"]'); await p.selectOption("#fm-cfmt", "eur");
+      await tapAt(p, 0.3, 0.3); await p.fill("#fm-name", "Con IVA"); await p.dispatchEvent("#fm-name", "change"); await p.locator("#fm-src label", { hasText: "Totale" }).locator("input").check(); await p.locator("#fm-src label", { hasText: "Prezzo" }).locator("input").check();
+      await fmType(p, "radio"); await tapAt(p, 0.1, 0.4); await tapAt(p, 0.3, 0.4); await p.fill("#fm-val", "Sì"); await p.dispatchEvent("#fm-val", "input"); await p.check("#fm-req");
+      await fmType(p, "sig"); await tapAt(p, 0.5, 0.6); await p.check("#fm-lock");
+      // A formula that refers to itself in a circle is refused.
+      await fmType(p, "calc"); await tapAt(p, 0.7, 0.1); await p.fill("#fm-name", "A"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-op", "formula"); await p.fill("#fm-formula", "[B] + 1");
+      await tapAt(p, 0.7, 0.15); await p.fill("#fm-name", "B"); await p.dispatchEvent("#fm-name", "change"); await p.selectOption("#fm-op", "formula"); await p.fill("#fm-formula", "[A] + 1");
+      const st = await p.textContent(".actionbar .status"), off = await p.isDisabled('[data-act="run"]');
+      if (!/girano in tondo/.test(st) || !off) throw new Error("ciclo non segnalato: " + st);
+      for (let k = 0; k < 2; k++) await p.locator(".bx.fm-calc").last().locator(".x").evaluate((b) => b.click());
+    }, async (b, p, n) => {
+      formPdf = b;
+      const d = await PDFDocument.load(b), f = d.getForm();
+      const js = (name, k) => f.getField(name).acroField.dict.lookup(PDFName.of("AA")).lookup(PDFName.of(k)).lookup(PDFName.of("JS")).decodeText();
+      const co = f.acroForm.dict.lookup(PDFName.of("CO"), PDFArray).asArray().map((r) => d.context.lookup(r).get(PDFName.of("T")).decodeText());
+      const radio = f.getRadioGroup("Scelta 1"), sig = f.getFields().find((x) => x.constructor.name === "PDFSignature");
+      // The PDF's own scripts, run in a sandbox with stand-ins for Acrobat's functions.
+      const vm = require("vm");
+      const vals = { "Quantità": "3", Prezzo: "10.5" };
+      const sb = { AFMakeNumber: (s) => { const x = parseFloat(String(s).replace(",", ".")); return isNaN(x) ? null : x; }, app: { alert: (m) => (sb.said = m) }, doc: { getField: (k) => (k in vals ? { value: vals[k] } : null) } };
+      const runJs = (code, event) => { sb.event = event; vm.runInNewContext(`(function(){${code}}).call(doc)`, sb); return event; };
+      const tot = runJs(js("Totale", "C"), { value: "" }).value, bad = runJs(js("CF", "V"), { value: "RSSMRA85T10A562X", rc: true }), good = runJs(js("CF", "V"), { value: "RSSMRA85T10A562S", rc: true });
+      return expect(tot === 31.5 && !bad.rc && /codice fiscale/.test(sb.said) && good.rc && co.join() === "Totale,Con IVA" && /AFRange_Validate\(true, 1, true, 99\)/.test(js("Quantità", "V")) && /AFSimple_Calculate\("SUM", new Array\("Totale", "Prezzo"\)\)/.test(js("Con IVA", "C"))
+        && radio.getOptions().join() === "Opzione 1,Sì" && radio.isRequired() && sig && sig.acroField.dict.has(PDFName.of("Lock")) && f.getTextField("Totale").isReadOnly() && !f.getFields().some((x) => /^[AB]$/.test(x.getName())),
+        `formula ${tot}, codice fiscale controllato, ordine di calcolo ${co.join(" → ")}, scelta con 2 opzioni, campo firma con blocco`);
+    });
+    if (formPdf) {
+      await tool("compila-moduli-pdf", [{ name: "ordine.pdf", mimeType: "application/pdf", buffer: formPdf }], async (p) => {
+        const id = (name) => p.$eval(".fields", (f, n) => [...f.querySelectorAll("label")].find((x) => x.textContent.replace("*", "").trim() === n).getAttribute("for"), name);
+        const q = await id("Quantità"), pr = await id("Prezzo"), cf = await id("CF"), tot = await id("Totale"), iva = await id("Con IVA");
+        await p.fill("#" + q, "150"); await p.dispatchEvent("#" + q, "change");
+        const e1 = await p.textContent(`#${q}-e`), off = await p.isDisabled('[data-act="run"]');
+        await p.fill("#" + q, "3"); await p.dispatchEvent("#" + q, "change");
+        await p.fill("#" + pr, "1.234,5"); await p.dispatchEvent("#" + pr, "change");
+        await p.fill("#" + cf, "RSSMRA85T10A562X"); await p.dispatchEvent("#" + cf, "change");
+        const e2 = await p.textContent(`#${cf}-e`);
+        await p.fill("#" + cf, "RSSMRA85T10A562S"); await p.dispatchEvent("#" + cf, "change");
+        const shown = [await p.inputValue("#" + tot), await p.inputValue("#" + iva)];
+        if (!/fra 1 e 99/.test(e1) || !off || !/codice fiscale/.test(e2) || shown.join("|") !== "3.703,50 €|4.938,00") throw new Error(`controlli/calcoli: ${e1} ${off} ${e2} ${shown}`);
+        await p.click('.seg input[value="Sì"] + span');
+        await p.click('.ff-sig input[value="hand"] + span'); await p.click('.ff-sig input[value="type"] + span'); await p.fill(".ff-sig [data-sigtext]", "Anna Bianchi");
+      }, async (b, p, n) => {
+        const d = await PDFDocument.load(b), f = d.getForm();
+        const t = (k) => f.getTextField(k).getText();
+        const annots = d.getPage(0).node.Annots().asArray().map((r) => d.context.lookup(r));
+        const { execFileSync } = require("child_process");
+        const poppler = execFileSync("pdftocairo", ["-png", "-r", "20", "-singlefile", "-", "-"], { input: b, stdio: ["pipe", "pipe", "pipe"] }) && "ok";
+        return expect(t("Quantità") === "3" && t("Prezzo") === "1234.5" && t("Totale") === "3703.5" && t("Con IVA") === "4938" && t("CF") === "RSSMRA85T10A562S" && f.getRadioGroup("Scelta 1").getSelected() === "Sì"
+          && !f.getFields().some((x) => x.constructor.name === "PDFSignature") && annots.every(Boolean) && imageCount(d, 0) === 1 && poppler,
+          "valori controllati, totali 3703.5 e 4938, scelta «Sì», firma a mano sulla pagina");
+      });
+    }
+    // The new form panels and messages in English.
+    {
+      const IT = /\b(Campo|Casella|Obbligatorio|Tocca|Scelta|Calcolo|Firma|firma|Valore|gruppo|Operazione|Somma|Formato|Decimali|Minimo|Massimo|facoltativ[ao]|Testo|calcoli|controlli|Numero|Importo|Calcolato|Lascia|Disegna|Scrivi|Correggi|campi)\b/;
+      const bad = [];
+      const page = await ctx.newPage();
+      await page.goto(`${base}/strumento/en/create-pdf-form/`);
+      await page.setInputFiles("#file-input", files.a);
+      await page.waitForSelector("#stage canvas"); await page.$eval("#stage", (el) => el.scrollIntoView({ block: "start" }));
+      const side = () => page.$eval(".side", (e) => e.innerText);
+      await tapAt(page, 0.3, 0.1); await page.selectOption("#fm-kind", "number"); bad.push(await side());
+      await fmType(page, "calc"); await tapAt(page, 0.3, 0.2); bad.push(await side()); await page.selectOption("#fm-op", "formula"); await page.fill("#fm-formula", "[Field 1] *"); bad.push(await side(), await page.textContent(".actionbar .status"));
+      await page.fill("#fm-formula", "[Field 1] * 2");
+      await fmType(page, "radio"); await tapAt(page, 0.1, 0.4); bad.push(await side(), await page.textContent(".actionbar .status")); await tapAt(page, 0.3, 0.4);
+      await fmType(page, "sig"); await tapAt(page, 0.5, 0.6); bad.push(await side());
+      await page.click('[data-act="run"]');
+      await page.waitForSelector(".result:not([hidden])");
+      const [dl] = await Promise.all([page.waitForEvent("download"), page.click(".result .main-actions .btn.primary")]);
+      const enForm = fs.readFileSync(await dl.path());
+      await page.goto(`${base}/strumento/en/fill-pdf-forms/`);
+      await page.setInputFiles("#file-input", { name: "form.pdf", mimeType: "application/pdf", buffer: enForm });
+      await page.waitForSelector(".fields");
+      const fid = await page.$eval(".fields", (f) => [...f.querySelectorAll("label")].find((x) => x.textContent.trim() === "Field 1").getAttribute("for"));
+      await page.fill("#" + fid, "abc"); await page.dispatchEvent("#" + fid, "change");
+      await page.click('.ff-sig input[value="hand"] + span');
+      bad.push(await page.$eval("#app", (a) => a.innerText));
+      await page.close();
+      const left = bad.join("\n").split("\n").filter((l) => IT.test(l));
+      results.push([left.length ? "ERR" : "OK ", "moduli in inglese", left.length ? left.slice(0, 4).join(" | ") : "pannelli di Crea modulo e controlli di Compila moduli tradotti"]);
+    }
+    // A digitally signed PDF: the tools that change it warn that the signature won't be valid any more.
+    {
+      const d = await PDFDocument.create(); d.addPage([595, 842]);
+      d.context.register(d.context.obj({ Type: "Sig", Filter: "Adobe.PPKLite", ByteRange: [0, 10, 20, 30], Contents: PDFString.of("00") }));
+      const signedPdf = { name: "firmato.pdf", mimeType: "application/pdf", buffer: Buffer.from(await d.save({ useObjectStreams: false })) };
+      const seen = [];
+      for (const slug of ["ruota-pdf", "compila-moduli-pdf", "pdf-in-jpg"]) {
+        const page = await ctx.newPage();
+        await page.goto(`${base}/strumento/${slug}/`);
+        await page.setInputFiles("#file-input", signedPdf);
+        await page.waitForTimeout(1500);
+        seen.push(await page.isVisible(".notice.warn"));
+        await page.close();
+      }
+      const page = await ctx.newPage();
+      await page.goto(`${base}/strumento/ruota-pdf/`);
+      await page.setInputFiles("#file-input", files.a);
+      await page.waitForTimeout(1200);
+      const plain = await page.isVisible(".notice.warn");
+      await page.close();
+      results.push([seen.join() === "true,true,false" && !plain ? "OK " : "ERR", "avviso PDF firmato", `ruota/compila/pdf-in-jpg ${seen.join("/")}, PDF non firmato ${plain}`]);
+    }
     await tool("timbri-pdf", [files.a], async (p) => { await p.click('input[value="recv"] + span'); await p.waitForTimeout(300); const [x, y] = await onStage(p, 0.7, 0.2); await p.mouse.click(x, y); await p.check("#st-all"); }, async (b, p, n) => {
       const d = await PDFDocument.load(b); return expect([0, 1, 2].every((i) => imageCount(d, i) === 1) && /_timbrato\.pdf$/.test(n), "timbro «Ricevuto» con data su tutte le pagine");
     });
@@ -709,7 +835,7 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
       "crea-modulo-pdf": async (p) => { await p.waitForSelector("#stage canvas"); await p.$eval("#stage", (el) => el.scrollIntoView({ block: "start" })); const st = await (await p.$("#stage canvas")).boundingBox(); await p.mouse.click(st.x + st.width * 0.4, st.y + st.height * 0.2); },
       "timbri-pdf": async (p) => { await p.waitForSelector("#stage canvas"); await p.$eval("#stage", (el) => el.scrollIntoView({ block: "start" })); const st = await (await p.$("#stage canvas")).boundingBox(); await p.mouse.click(st.x + st.width * 0.6, st.y + st.height * 0.2); },
       "livelli-pdf": async (p) => p.check('[data-d="1"]'),
-      "firma-pdf": async (p) => { await p.click('input[value="type"] + span'); await p.fill("#sigtext", "Jane Smith"); await p.click("#use"); await p.$eval("#stage", (el) => el.scrollIntoView({ block: "start" })); const st = await (await p.$("#stage canvas")).boundingBox(); await p.mouse.click(st.x + st.width * 0.5, st.y + st.height * 0.3); },
+      "firma-pdf": async (p) => { await p.click('input[value="type"] + span'); await p.fill("#sigtext", "Jane Smith"); await p.click("#use"); await p.waitForSelector("#sigprev:not([hidden])"); await p.$eval("#stage", (el) => el.scrollIntoView({ block: "start" })); const st = await (await p.$("#stage canvas")).boundingBox(); await p.mouse.click(st.x + st.width * 0.5, st.y + st.height * 0.3); },
     };
     const leftovers = [];
     let done = 0;

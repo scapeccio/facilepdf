@@ -540,9 +540,11 @@ window.PDFACILE = {
       title: "Compilare moduli PDF gratis, senza caricarli online | FacilePDF",
       desc: "Compilare un modulo PDF gratis dal browser. Privato e sicuro: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: false, action: "Salva modulo",
-      steps: ["Scegli il modulo PDF.", "Compila i campi che compaiono nell'elenco.", "Premi «Salva modulo»; attiva «Blocca i valori» se non devono più essere modificati."],
+      steps: ["Scegli il modulo PDF.", "Compila i campi che compaiono nell'elenco: i controlli e i calcoli del modulo si applicano mentre scrivi.", "Premi «Salva modulo»; attiva «Blocca i valori» se non devono più essere modificati."],
       faq: [
         ["Non compare nessun campo: perché?", "Il PDF non contiene campi compilabili (è una scansione o un documento normale). In quel caso usa «Firma PDF» o stampalo."],
+        ["Il modulo controlla i dati e fa i calcoli?", "Sì: se il modulo chiede un numero, una data, un codice fiscale, una partita IVA o un IBAN, FacilePDF controlla che il valore sia valido, e calcola da solo i totali. Lo fa con il proprio codice, senza eseguire gli script contenuti nel PDF."],
+        ["Posso firmare il campo firma?", "Puoi lasciarlo vuoto per la firma digitale, da apporre poi con Acrobat o con il programma della tua firma digitale, oppure firmare a mano disegnando o scrivendo il nome. La firma a mano è un'immagine e non ha il valore legale della firma digitale."],
       ],
     },
     {
@@ -921,16 +923,17 @@ window.PDFACILE = {
     },
     {
       slug: "crea-modulo-pdf", cat: "modifica", icon: "formcreate",
-      kw: "creare modulo compilabile campi casella di controllo menu a tendina data form fillable",
+      kw: "creare modulo compilabile campi casella di controllo pulsanti di scelta radio menu a tendina data calcolo totale somma formula firma digitale controllo codice fiscale partita iva iban form fillable",
       name: "Crea modulo PDF",
-      short: "Aggiungi campi compilabili: testo, caselle, menu a tendina e date.",
+      short: "Aggiungi campi compilabili: testo, caselle, scelte, menu, date, calcoli e firma.",
       title: "Creare un modulo PDF compilabile gratis | FacilePDF",
-      desc: "Trasformare un PDF in un modulo compilabile: disegna campi di testo, caselle di controllo, menu a tendina e date sulla pagina. Gratis e privato: il file non viene caricato su nessun server.",
+      desc: "Trasformare un PDF in un modulo compilabile: campi di testo con controlli (numeri, codice fiscale, IBAN…), caselle, pulsanti di scelta, menu, date, totali automatici e campo firma. Gratis e privato: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: false, action: "Crea modulo",
-      steps: ["Scegli il PDF da trasformare in modulo.", "Scegli il tipo di campo e disegnalo sulla pagina; dai un nome a ogni campo.", "Premi «Crea modulo» e scarica il PDF compilabile."],
+      steps: ["Scegli il PDF da trasformare in modulo.", "Scegli il tipo di campo e disegnalo sulla pagina; dai un nome a ogni campo e, se serve, scegli controlli e calcoli.", "Premi «Crea modulo» e scarica il PDF compilabile."],
       faq: [
         ["Con cosa si compila il modulo?", "Con qualsiasi lettore PDF, anche sul telefono, o con «Compila moduli» di questo sito."],
         ["Posso partire da un documento Word?", "Sì: salvalo prima in PDF dal programma con cui l'hai scritto, poi aggiungi i campi qui."],
+        ["Controlli e calcoli funzionano in tutti i lettori?", "No: usano piccoli script che funzionano in Adobe Acrobat e Reader, Firefox e Foxit, in parte in Chrome, non in Anteprima di Mac e iPhone né in molte app Android. «Compila moduli» di FacilePDF li applica sempre. Le scelte, le caselle, i menu e la lunghezza massima funzionano ovunque."],
       ],
     },
     {

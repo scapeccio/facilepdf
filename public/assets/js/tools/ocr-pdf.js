@@ -53,6 +53,8 @@
       const Tesseract = await loadTesseract();
       const abs = (p) => new URL(u.BASE + p, location.href).href;
       let current = { i: 0, n: 1 };
+      // The Italian model asks for an "ita.special-words" list that tessdata doesn't ship: skip it.
+      const NO_USER_WORDS = { user_words_suffix: "" };
       const worker = await Tesseract.createWorker(lang, 1, {
         workerPath: abs("vendor/tesseract/worker.min.js"),
         corePath: abs("vendor/tesseract/"),
@@ -61,7 +63,7 @@
           if (m.status === "recognizing text") ctx.progress((current.i + m.progress) / current.n, `Pagina ${current.i + 1} di ${current.n}`);
           else if (/loading/.test(m.status)) ctx.progress(null, "Carico i dati della lingua…");
         },
-      });
+      }, NO_USER_WORDS);
       // Collect page images.
       const jobs = [];
       for (const src of this.sources) {
@@ -97,7 +99,7 @@
             const k2 = Math.min(1, maxSide / Math.max(wPt, hPt));
             wPt *= k2; hPt *= k2;
           }
-          const { data } = await worker.recognize(canvas);
+          const { data } = await worker.recognize(canvas, {}, { text: true, blocks: true });
           texts.push(data.text.trim());
           if (doc) {
             const jpg = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.75));

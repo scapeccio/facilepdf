@@ -1,7 +1,7 @@
 /* FacilePDF — allegati-pdf (see, add, remove the files attached inside a PDF) and estrai-allegati-pdf (save them
    all). Attachments live in the document's EmbeddedFiles name tree, or in file-attachment annotations on pages. */
 (function () {
-  const { T, I, esc, core, fileHeader, plural, streamBytes, prune } = window.PDFACILE_KIT;
+  const { T, I, esc, core, fileHeader, plural, streamBytes, prune, pdfStr } = window.PDFACILE_KIT;
 
   /** All attachments: [{name, size, source: "doc"|"page", page?, key?, spec, annot?}] */
   function listAttachments(doc) {
@@ -132,7 +132,7 @@
         const stream = C.flateStream(f.data, { Type: "EmbeddedFile", Params: { Size: f.data.length, ModDate: L.PDFString.fromDate(now) } });
         if (f.type) stream.dict.set(N("Subtype"), N(f.type.replace(/[^\w.+-]/g, (ch) => "#" + ch.charCodeAt(0).toString(16).padStart(2, "0"))));
         const ref = C.register(stream);
-        const spec = C.obj({ Type: "Filespec", F: L.PDFString.of(f.name.replace(/[^\x20-\x7e]/g, "_")), UF: L.PDFHexString.fromText(f.name), EF: { F: ref, UF: ref } });
+        const spec = C.obj({ Type: "Filespec", F: pdfStr(f.name.replace(/[^\x20-\x7e]/g, "_")), UF: L.PDFHexString.fromText(f.name), EF: { F: ref, UF: ref } });
         keep.push([L.PDFHexString.fromText(f.name), C.register(spec)]);
       }
       const keyText = (k) => { const v = C.lookup(k); return v && v.decodeText ? v.decodeText() : String(v); };

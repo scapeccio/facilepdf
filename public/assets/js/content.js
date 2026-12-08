@@ -302,6 +302,7 @@ window.PDFACILE_CONTENT = {
     h: "Compilare un modulo PDF",
     intro: [
       "Molti moduli PDF (domande, autocertificazioni, moduli di iscrizione) hanno campi compilabili. FacilePDF li elenca tutti: caselle di testo, caselle da spuntare, menu a tendina e scelte multiple. Li compili come un normale modulo web e scarichi il PDF compilato.",
+      "Se il modulo controlla i dati (numeri, date, codice fiscale, partita IVA, IBAN) o calcola dei totali, FacilePDF fa lo stesso mentre scrivi, con il proprio codice e senza eseguire gli script del PDF. I campi firma si possono lasciare vuoti per la firma digitale o firmare a mano.",
       "Attiva «Blocca i valori» se chi riceve il documento non deve poterli modificare. Se il PDF non ha campi compilabili (ad esempio è una scansione), lo strumento te lo dice.",
     ],
     uses: [
@@ -917,15 +918,20 @@ window.PDFACILE_CONTENT = {
     see: ["compila-moduli-pdf", "Devi solo compilare un modulo?"],
     intro: [
       "Un modulo stampato si compila a penna; un modulo PDF compilabile si compila al computer o sul telefono, e chi lo riceve legge testi chiari. Con «Crea modulo PDF» trasformi qualsiasi PDF, per esempio un modulo esportato da Word, in un modulo con campi veri.",
-      "Disegni sulla pagina campi di testo, anche su più righe, caselle di controllo, menu a tendina con le voci che vuoi e campi per le date. Ogni campo ha un nome e può essere obbligatorio.",
+      "Disegni sulla pagina campi di testo, anche su più righe, caselle di controllo, pulsanti di scelta (se ne può scegliere uno solo), menu a tendina con le voci che vuoi, campi per le date e uno spazio per la firma. Ogni campo ha un nome e può essere obbligatorio.",
+      "Un campo di testo può accettare solo un certo contenuto: un numero (anche con minimo e massimo), un importo in euro, un'email, un telefono, un CAP, un codice fiscale, una partita IVA o un IBAN, con il controllo del carattere di verifica. I campi di calcolo fanno da soli somme, medie o una formula come «[Quantità] × [Prezzo]».",
     ],
     uses: [
-      "Rendere compilabile il modulo di iscrizione di un'associazione.",
-      "Preparare una richiesta interna da compilare al computer.",
+      "Rendere compilabile il modulo di iscrizione di un'associazione, con la scelta socio ordinario o sostenitore.",
+      "Preparare un modulo d'ordine che calcola da solo totale e IVA.",
+      "Preparare una richiesta interna da firmare digitalmente.",
       "Trasformare una scheda cartacea in un PDF da mandare via email.",
     ],
     faq: [
-      ["I campi funzionano in tutti i lettori PDF?", "Sì: sono campi standard (AcroForm), compilabili con Adobe Reader, i browser, le app dei telefoni e i lettori più diffusi."],
+      ["I campi funzionano in tutti i lettori PDF?", "Sì: sono campi standard (AcroForm), compilabili con Adobe Reader, i browser, le app dei telefoni e i lettori più diffusi. I controlli sul contenuto e i calcoli invece usano piccoli script, che alcuni lettori non eseguono: «Compila moduli» di FacilePDF li applica sempre."],
+      ["Il modulo con calcoli e controlli è sicuro?", "Gli script vengono scritti da FacilePDF partendo da modelli fissi: nessuno può inserire codice proprio e non aprono siti né inviano dati. Alcuni filtri di posta e uffici pubblici però bloccano i PDF con script: per un modulo da mandare alla pubblica amministrazione, preferisci campi senza calcoli e controlli."],
+      ["Il campo firma vale come firma digitale?", "Il campo firma è lo spazio dove chi riceve il modulo appone la firma digitale con Acrobat o con il programma della propria firma digitale. Con «Compila moduli» si può anche firmare a mano, ma la firma grafica non ha lo stesso valore legale."],
+      ["Calcoli e controlli restano se converto il modulo in PDF/A?", "No: il formato PDF/A non ammette script. I valori scritti nei campi restano, i calcoli e i controlli no."],
     ],
   },
   "timbri-pdf": {

@@ -2,7 +2,7 @@
    paragraphs with bold/italic/code/links, headings, lists, quotes, code blocks, rules and tables (also used to
    print a CSV file as a table, with the header row repeated on every page). */
 (function () {
-  const { T, esc, core, isEn, fileHeader, plural, radios, val, select, toWinAnsi, textWidth, parseCsv } = window.PDFACILE_KIT;
+  const { T, esc, core, isEn, fileHeader, plural, radios, val, select, toWinAnsi, textWidth, parseCsv, pdfStr } = window.PDFACILE_KIT;
   const MM = 72 / 25.4;
   const GRAY = [0.42, 0.45, 0.5], LINE = [0.82, 0.84, 0.86], LINK = [0.1, 0.27, 0.82], CODEBG = [0.95, 0.96, 0.97];
 
@@ -200,7 +200,7 @@
   function addLinks(doc, links) {
     const L = core().lib(), C = doc.context;
     for (const l of links) {
-      const a = C.register(C.obj({ Type: "Annot", Subtype: "Link", Rect: l.rect, Border: [0, 0, 0], A: { S: "URI", URI: L.PDFString.of(l.url) } }));
+      const a = C.register(C.obj({ Type: "Annot", Subtype: "Link", Rect: l.rect, Border: [0, 0, 0], A: { S: "URI", URI: pdfStr(l.url) } }));
       const annots = l.page.node.Annots();
       if (annots) annots.push(a); else l.page.node.set(L.PDFName.of("Annots"), C.obj([a]));
     }

@@ -694,5 +694,312 @@
     }
     for (const [ref] of C.enumerateIndirectObjects()) if (!seen.has(ref.toString())) C.delete(ref);
   }
-  window.PDFACILE_KIT = { T, V, I, esc, core, tr, isEn, pageGrid, normRot, embedVisible, drawCentered, PAPER, select, fileHeader, radios, val, plural, loadSingle, isHeic, heicToJpeg, pageParagraphs, extractAll, buildDocx, previewPages, winAnsiOk, toWinAnsi, textWidth, rasterize, toGray, paperColor, isInk, wrapPage, streamBytes, filterNames, pageContent, latin1, buildXlsx, toCsv, parseCsv, xmlEsc, prune, csTokens, fromLatin1, eachContent, boxEditor, boxToPdf, textFrac };
+  /* ---------- Form rules: content checks and calculations (Crea modulo writes them, Compila moduli applies them) ---------- */
+  // The check functions are plain ES5 on purpose: their source is copied into the PDF's own scripts,
+  // and Acrobat runs an older JavaScript engine. Compila moduli calls the same functions directly: no PDF script is ever run here.
+  const FORM_CHECKS = {
+    email: function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); },
+    phone: function (s) { return /^\+?[0-9]{6,15}$/.test(s.replace(/[\s.\-\/()]/g, "")); },
+    cap: function (s) { return /^[0-9]{5}$/.test(s); },
+    piva: function (s) {
+      s = s.replace(/\s/g, "").replace(/^IT/i, "");
+      if (!/^[0-9]{11}$/.test(s)) return false;
+      var t = 0;
+      for (var i = 0; i < 11; i++) { var d = +s.charAt(i); if (i % 2) { d *= 2; if (d > 9) d -= 9; } t += d; }
+      return t % 10 === 0;
+    },
+    cf: function (s) {
+      s = s.replace(/\s/g, "").toUpperCase();
+      var t = 0, i;
+      if (/^[0-9]{11}$/.test(s)) { // companies and associations: same number as the partita IVA
+        for (i = 0; i < 11; i++) { var d = +s.charAt(i); if (i % 2) { d *= 2; if (d > 9) d -= 9; } t += d; }
+        return t % 10 === 0;
+      }
+      if (!/^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(s)) return false;
+      var odd = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23];
+      for (i = 0; i < 15; i++) { var c = s.charCodeAt(i), v = c < 65 ? c - 48 : c - 65; t += i % 2 ? v : odd[v]; }
+      return String.fromCharCode(65 + (t % 26)) === s.charAt(15);
+    },
+    iban: function (s) {
+      s = s.replace(/\s/g, "").toUpperCase();
+      if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(s) || (s.slice(0, 2) === "IT" && s.length !== 27)) return false;
+      var r = s.slice(4) + s.slice(0, 4), m = 0;
+      for (var i = 0; i < r.length; i++) { var c = r.charCodeAt(i), v = c < 65 ? c - 48 : c - 55; m = v > 9 ? (m * 100 + v) % 97 : (m * 10 + v) % 97; }
+      return m === 1;
+    },
+  };
+  const FORM_CHECK_MSG = {
+    email: ["L'indirizzo email non è valido.", "The email address isn't valid."],
+    phone: ["Il numero di telefono non è valido.", "The phone number isn't valid."],
+    cap: ["Il CAP deve avere 5 cifre.", "The postcode (CAP) must have 5 digits."],
+    cf: ["Il codice fiscale non è valido.", "The Italian tax code (codice fiscale) isn't valid."],
+    piva: ["La partita IVA non è valida.", "The Italian VAT number (partita IVA) isn't valid."],
+    iban: ["L'IBAN non è valido.", "The IBAN isn't valid."],
+  };
+  /** A JavaScript string literal, safe to put inside a PDF script whatever the text holds. */
+  const jsStr = (s) => JSON.stringify(String(s)).replace(/[\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16));
+  /** Marker comments let Compila moduli read back what Crea modulo wrote, without running the script. "/" is escaped so that
+      no text can close the comment early. */
+  const marker = (k, v) => `/*facilepdf:${k}=${JSON.stringify(v).replace(/\//g, "\\/")}*/`;
+
+  function formulaError(msg) { const e = new Error(msg); e.code = "formula"; return e; }
+  /** Formulas: field names in square brackets, numbers (comma or point), + − × ÷ and parentheses. Nothing else is accepted,
+      so the script written from a formula can only do arithmetic on field values. */
+  function parseFormula(src) {
+    const s = String(src).replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-");
+    const toks = [];
+    for (let i = 0; i < s.length; ) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === "[") {
+        const j = s.indexOf("]", i);
+        if (j < 0) throw formulaError("Manca una parentesi quadra di chiusura.");
+        toks.push({ t: "f", v: s.slice(i + 1, j).trim() });
+        i = j + 1;
+        continue;
+      }
+      const m = /^\d+(?:[.,]\d+)?/.exec(s.slice(i));
+      if (m) { toks.push({ t: "n", v: parseFloat(m[0].replace(",", ".")) }); i += m[0].length; continue; }
+      if ("+-*/()".includes(c)) { toks.push({ t: c }); i++; continue; }
+      throw formulaError(`Nella formula non si può usare «${c}». Metti i nomi dei campi tra parentesi quadre.`);
+    }
+    if (!toks.length) throw formulaError("Scrivi la formula.");
+    let p = 0;
+    const peek = () => toks[p] && toks[p].t;
+    const bad = () => formulaError("La formula non è scritta correttamente.");
+    const expr = () => { let n = term(); while (peek() === "+" || peek() === "-") { const op = toks[p++].t; n = { op, a: n, b: term() }; } return n; };
+    const term = () => { let n = unary(); while (peek() === "*" || peek() === "/") { const op = toks[p++].t; n = { op, a: n, b: unary() }; } return n; };
+    const unary = () => { if (peek() === "-") { p++; return { op: "neg", a: unary() }; } if (peek() === "+") { p++; return unary(); } return atom(); };
+    const atom = () => {
+      const k = toks[p++];
+      if (!k) throw bad();
+      if (k.t === "n") return { n: k.v };
+      if (k.t === "f") { if (!k.v) throw bad(); return { f: k.v }; }
+      if (k.t === "(") { const n = expr(); if (peek() !== ")") throw formulaError("Manca una parentesi di chiusura."); p++; return n; }
+      throw bad();
+    };
+    const ast = expr();
+    if (p < toks.length) throw toks[p].t === ")" ? formulaError("C'è una parentesi di chiusura di troppo.") : bad();
+    return ast;
+  }
+  function formulaFields(ast, out = new Set()) {
+    if (ast.f !== undefined) out.add(ast.f);
+    if (ast.a) formulaFields(ast.a, out);
+    if (ast.b) formulaFields(ast.b, out);
+    return out;
+  }
+  function evalFormula(ast, get) {
+    if (ast.n !== undefined) return ast.n;
+    if (ast.f !== undefined) return get(ast.f);
+    const a = evalFormula(ast.a, get);
+    if (ast.op === "neg") return -a;
+    const b = evalFormula(ast.b, get);
+    return ast.op === "+" ? a + b : ast.op === "-" ? a - b : ast.op === "*" ? a * b : a / b;
+  }
+  const formulaJs = (ast) =>
+    ast.n !== undefined ? String(ast.n) : ast.f !== undefined ? `v(${jsStr(ast.f)})` : ast.op === "neg" ? `(-${formulaJs(ast.a)})` : `(${formulaJs(ast.a)} ${ast.op} ${formulaJs(ast.b)})`;
+  const CALC_OPS = { sum: "SUM", avg: "AVG", min: "MIN", max: "MAX", prd: "PRD" };
+
+  /** Number formats as Acrobat numbers them (sepStyle): 0 = 1,234.56 · 1 = 1234.56 · 2 = 1.234,56 · 3 = 1234,56 · 4 = 1'234.56 */
+  function formatNumber(x, f) {
+    if (x === null || x === "" || !isFinite(x)) return "";
+    const neg = x < 0;
+    let [int, dec] = Math.abs(x).toFixed(f.dec).split(".");
+    const sep = [",", "", ".", "", "'"][f.sep] ?? ",";
+    if (sep) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    let s = int + (dec ? ([2, 3].includes(f.sep) ? "," : ".") + dec : "");
+    if (f.cur) s = f.pre ? f.cur + s : s + f.cur;
+    return (neg ? "-" : "") + s;
+  }
+  /** Reads a number typed by a person: "1.234,5", "1234,5" or "1234.5" (a lone point is a decimal point unless it groups thousands). */
+  function parseNumber(s, sep = 2) {
+    let t = String(s ?? "").replace(/[\s€$£'%]/g, "");
+    if (!t) return null;
+    const comma = [2, 3].includes(sep);
+    const pointIsDecimal = !t.includes(",") && !/^-?\d{1,3}(\.\d{3})+$/.test(t); // "12.5" typed in an Italian form
+    if (comma && !pointIsDecimal) t = t.replace(/\./g, "").replace(",", ".");
+    else t = t.replace(/,/g, "");
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
+  }
+  /** A date format of Acrobat ("dd/mm/yyyy"…) as a pattern; null when it has parts other than day, month and year. */
+  function dateCheck(fmt) {
+    const parts = String(fmt).match(/[a-zA-Z]+|[^a-zA-Z]+/g) || [];
+    if (parts.some((x) => /[a-zA-Z]/.test(x) && !/^(yyyy|yy|mm|m|dd|d)$/.test(x))) return null;
+    const order = [];
+    const re = new RegExp("^" + parts.map((x) => {
+      if (/^(yyyy|yy|mm|m|dd|d)$/.test(x)) { order.push(x[0]); return x === "yyyy" ? "(\\d{4})" : x === "yy" ? "(\\d{2})" : "(\\d{1,2})"; }
+      return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("") + "$");
+    return (s) => {
+      const m = re.exec(String(s).trim());
+      if (!m) return false;
+      const v = {};
+      order.forEach((k, i) => (v[k] = +m[i + 1]));
+      const y = v.y < 100 ? 2000 + v.y : v.y, dt = new Date(y, v.m - 1, v.d);
+      return dt.getFullYear() === y && dt.getMonth() === v.m - 1 && dt.getDate() === v.d;
+    };
+  }
+  /** What a field's scripts (AA) say about it: number format, range, date, our checks and formulas, Acrobat's simple calculations.
+      The scripts are only read with patterns, never run. */
+  function fieldRules(field) {
+    const L = core().lib();
+    const aa = field.acroField.dict.lookup(L.PDFName.of("AA"));
+    const js = (k) => {
+      if (!(aa instanceof L.PDFDict)) return "";
+      const a = aa.lookup(L.PDFName.of(k));
+      if (!(a instanceof L.PDFDict)) return "";
+      const j = a.lookup(L.PDFName.of("JS"));
+      if (j instanceof L.PDFString || j instanceof L.PDFHexString) return j.decodeText();
+      if (j instanceof L.PDFStream) { try { return fromLatin1(streamBytes(j)); } catch (e) { return ""; } }
+      return "";
+    };
+    const K = js("K"), F = js("F"), Va = js("V"), C = js("C");
+    const r = {};
+    const str = (q) => { try { return JSON.parse(q); } catch (e) { return q.slice(1, -1); } };
+    let m;
+    if ((m = /AFNumber_(?:Format|Keystroke)\(\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*\d+\s*,\s*\d+\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(true|false))?/.exec(F + "\n" + K)))
+      r.number = { dec: Math.min(10, +m[1]), sep: +m[2], cur: m[3] ? str(m[3]) : "", pre: m[4] === "true" };
+    if ((m = /AFRange_Validate\(\s*(true|false)\s*,\s*(-?[\d.]+)\s*,\s*(true|false)\s*,\s*(-?[\d.]+)\s*\)/.exec(Va))) {
+      if (m[1] === "true") r.min = +m[2];
+      if (m[3] === "true") r.max = +m[4];
+    }
+    if ((m = /AFDate_(?:Format|Keystroke)Ex\(\s*("(?:[^"\\]|\\.)*")/.exec(F + "\n" + K))) r.date = str(m[1]);
+    if ((m = /\/\*facilepdf:check="(\w+)"\*\//.exec(Va)) && FORM_CHECKS[m[1]]) r.check = m[1];
+    if ((m = /\/\*facilepdf:formula=("(?:[^"\\]|\\.)*")\*\//.exec(C))) { try { r.formula = parseFormula(JSON.parse(m[1])); } catch (e) { /* not ours */ } }
+    else if ((m = /AFSimple_Calculate\(\s*"(SUM|PRD|AVG|MIN|MAX)"\s*,\s*(?:new\s+Array\s*\(([^)]*)\)|\[([^\]]*)\]|("(?:[^"\\]|\\.)*"))/.exec(C))) {
+      const list = m[2] ?? m[3] ?? m[4];
+      let names = (list.match(/"(?:[^"\\]|\\.)*"/g) || []).map(str);
+      if (names.length === 1 && names[0].includes(",")) names = names[0].split(",").map((x) => x.trim());
+      r.calc = { op: m[1], names };
+    }
+    if (C && !r.formula && !r.calc) r.unknownCalc = true;
+    return r;
+  }
+  /** Value of one of Acrobat's simple calculations. */
+  function simpleCalc(op, values) {
+    if (!values.length) return 0;
+    if (op === "SUM") return values.reduce((a, b) => a + b, 0);
+    if (op === "PRD") return values.reduce((a, b) => a * b, 1);
+    if (op === "AVG") return values.reduce((a, b) => a + b, 0) / values.length;
+    return op === "MIN" ? Math.min(...values) : Math.max(...values);
+  }
+  /** True when the file carries a digital signature (a signature dictionary with a /ByteRange). Signature dictionaries
+      can't sit in compressed object streams, so a plain byte search finds them. */
+  function hasDigitalSignature(bytes) {
+    const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    const pat = [47, 66, 121, 116, 101, 82, 97, 110, 103, 101]; // "/ByteRange"
+    outer: for (let i = b.indexOf(47); i >= 0 && i <= b.length - pat.length; i = b.indexOf(47, i + 1)) {
+      for (let k = 1; k < pat.length; k++) if (b[i + k] !== pat[k]) continue outer;
+      return true;
+    }
+    return false;
+  }
+  const forms = { CHECKS: FORM_CHECKS, CHECK_MSG: FORM_CHECK_MSG, jsStr, marker, parseFormula, formulaFields, evalFormula, formulaJs, CALC_OPS, formatNumber, parseNumber, dateCheck, fieldRules, simpleCalc, hasDigitalSignature };
+
+  /* ---------- Corrections to pdf-lib 1.17.1 (no longer maintained: these bugs won't be fixed upstream) ---------- */
+  /** A literal PDF string with "\", "(" and ")" escaped: pdf-lib's PDFString.of writes the text as it is, and one
+      unbalanced bracket (in a file name or a link) breaks the whole file. */
+  const pdfStr = (s) => window.PDFLib.PDFString.of(String(s).replace(/[\\()]/g, "\\$&").replace(/\r/g, "\\r").replace(/\n/g, "\\n"));
+
+  /** After pages were copied from other PDFs: puts the form fields of the copied pages into this document's form
+      (pdf-lib copies the widgets but leaves the fields out, so they can no longer be filled in), keeps in each field only
+      the widgets that are on a page of this document, renames fields whose name is already taken, and brings along the
+      default appearance and fonts of the original forms. Returns true if there was a form to rebuild. */
+  function rebuildForm(doc, sources) {
+    const L = window.PDFLib, C = doc.context, N = (k) => L.PDFName.of(k);
+    const isWidget = (d) => d instanceof L.PDFDict && String(d.get(N("Subtype"))) === "/Widget";
+    const onPage = new Set(), tops = [];
+    for (const pg of doc.getPages()) {
+      const a = pg.node.Annots();
+      if (!a) continue;
+      for (const r of a.asArray()) {
+        if (!(r instanceof L.PDFRef)) continue;
+        const w = C.lookup(r);
+        if (!isWidget(w)) continue;
+        onPage.add(String(r));
+        w.set(N("P"), pg.ref);
+        let top = r, cur = w;
+        for (let g = 0; g < 32 && cur.get(N("Parent")) instanceof L.PDFRef; g++) { top = cur.get(N("Parent")); cur = C.lookup(top); }
+        if (cur instanceof L.PDFDict && !tops.some((t) => String(t) === String(top))) tops.push(top);
+      }
+    }
+    if (!tops.length) return false;
+    const alive = (ref, depth) => {
+      const d = C.lookup(ref);
+      if (!(d instanceof L.PDFDict) || depth > 32) return false;
+      const kids = d.lookup(N("Kids"));
+      if (!(kids instanceof L.PDFArray)) return isWidget(d) ? onPage.has(String(ref)) : true;
+      const keep = kids.asArray().filter((k) => k instanceof L.PDFRef && alive(k, depth + 1));
+      d.set(N("Kids"), C.obj(keep));
+      return keep.length > 0 || (isWidget(d) && onPage.has(String(ref)));
+    };
+    const af = doc.catalog.getOrCreateAcroForm().dict;
+    let fields = af.lookup(N("Fields"));
+    if (!(fields instanceof L.PDFArray)) { fields = C.obj([]); af.set(N("Fields"), fields); }
+    const nameOf = (r) => { const d = C.lookup(r), t = d instanceof L.PDFDict && d.lookup(N("T")); return t && t.decodeText ? t.decodeText() : ""; };
+    const have = new Set(fields.asArray().map(String)), names = new Set(fields.asArray().map(nameOf));
+    for (const top of tops) {
+      if (have.has(String(top))) continue;
+      alive(top, 0);
+      const d = C.lookup(top), base = nameOf(top);
+      if (base) {
+        // Two copies of the same form would share every value: the second copy's fields get "(2)" and so on.
+        let name = base, n = 1;
+        while (names.has(name)) name = `${base} (${++n})`;
+        if (name !== base) d.set(N("T"), L.PDFHexString.fromText(name));
+        names.add(name);
+      }
+      fields.push(top);
+      have.add(String(top));
+    }
+    for (const src of sources) {
+      const sf = src.catalog.lookup(N("AcroForm"));
+      if (!(sf instanceof L.PDFDict)) continue;
+      if (!af.has(N("DA")) && sf.lookup(N("DA"))) af.set(N("DA"), sf.lookup(N("DA")));
+      const dr = sf.lookup(N("DR"));
+      if (dr instanceof L.PDFDict && !af.has(N("DR"))) af.set(N("DR"), L.PDFObjectCopier.for(src.context, C).copy(dr));
+      if (sf.lookup(N("NeedAppearances")) === L.PDFBool.True) af.set(N("NeedAppearances"), L.PDFBool.True);
+    }
+    return true;
+  }
+
+  (function patchPdfLib() {
+    const L = window.PDFLib;
+    if (!L || L.__facilepdf) return;
+    L.__facilepdf = true;
+    /* removeField (and flatten, which calls it for every field) took the widget's appearance for the widget itself, so
+       the widget stayed in the page's /Annots pointing to a deleted object ("Invalid XRef entry"). Same fix as the
+       maintained fork @cantoo/pdf-lib and the open pull request Hopding/pdf-lib#1785. */
+    L.PDFForm.prototype.removeField = function (field) {
+      const C = this.doc.context;
+      const kids = field.acroField.normalizedEntries().Kids.asArray().filter((r) => r instanceof L.PDFRef);
+      const refs = new Set([field.ref, ...kids].map(String));
+      for (const w of field.acroField.getWidgets()) { const r = C.getObjectRef(w.dict); if (r) refs.add(String(r)); }
+      for (const pg of this.doc.getPages()) {
+        const a = pg.node.Annots();
+        if (a) for (let k = a.size() - 1; k >= 0; k--) if (refs.has(String(a.get(k)))) a.remove(k);
+      }
+      this.acroForm.removeField(field.acroField);
+      for (const r of kids) C.delete(r);
+      C.delete(field.ref);
+    };
+    // copyPages leaves the form fields behind: remember where pages came from and rebuild the form when saving.
+    const copyPages = L.PDFDocument.prototype.copyPages, save = L.PDFDocument.prototype.save;
+    L.PDFDocument.prototype.copyPages = function (src, indices) {
+      if (src !== this) { this.__formSources = this.__formSources || []; if (!this.__formSources.includes(src)) this.__formSources.push(src); }
+      return copyPages.call(this, src, indices);
+    };
+    L.PDFDocument.prototype.save = async function (options) {
+      const sources = this.__formSources;
+      this.__formSources = null;
+      if (sources) {
+        await this.flush();
+        // Widgets also point to the other pages of the original: once the fields are rebuilt, those copies are orphans.
+        if (rebuildForm(this, sources)) prune(this);
+      }
+      return save.call(this, options);
+    };
+  })();
+
+  window.PDFACILE_KIT = { T, V, I, esc, core, tr, isEn, pageGrid, normRot, embedVisible, drawCentered, PAPER, select, fileHeader, radios, val, plural, loadSingle, isHeic, heicToJpeg, pageParagraphs, extractAll, buildDocx, previewPages, winAnsiOk, toWinAnsi, textWidth, rasterize, toGray, paperColor, isInk, wrapPage, streamBytes, filterNames, pageContent, latin1, buildXlsx, toCsv, parseCsv, xmlEsc, prune, csTokens, fromLatin1, eachContent, boxEditor, boxToPdf, textFrac, forms, pdfStr };
 })();

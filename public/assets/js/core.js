@@ -622,6 +622,8 @@
   /* ---------- tool page controller ---------- */
   function mountTool(app) {
     const slug = app.dataset.tool;
+    // Tools whose result is not the PDF itself (images, text, tables, attachments, a comparison report).
+    const NO_PDF_OUT = new Set(["pdf-in-jpg", "pdf-in-png", "pdf-in-webp", "pdf-in-word", "pdf-in-excel", "pdf-in-csv", "pdf-in-testo", "estrai-immagini-pdf", "estrai-allegati-pdf", "confronta-pdf"]);
     const meta = V.tool(slug);
     const impl = TOOLS[slug];
     const drop = app.querySelector("#drop");
@@ -641,7 +643,10 @@
         <span class="row"><button class="btn ghost" type="button" data-act="restart">Ricomincia</button>
         <button class="btn primary big" type="button" data-act="run">${esc(meta.action)}</button></span>
       </div>`);
+    // A digitally signed PDF loses its signature when it is changed: say so before the person works on it.
+    const sigNote = U.el('<p class="notice warn" role="note" hidden>Hai scelto un PDF firmato digitalmente. Qualsiasi modifica rende la firma non valida: il PDF che scaricherai non risulterà più firmato. Conserva l\'originale e, se serve, fallo firmare di nuovo dopo le modifiche.</p>');
     app.prepend(notice);
+    notice.after(sigNote);
     if ((impl.needsQpdf || impl.needsEngine) && window.PDFACILE_PREVIEW) {
       app.prepend(U.el('<p class="notice">Nell\'anteprima su claude.ai questo strumento non è attivo, perché usa un motore che sarà incluso nel sito pubblicato. Gli altri strumenti funzionano.</p>'));
     }
@@ -697,6 +702,7 @@
       if (side) side.innerHTML = "";
       result.innerHTML = "";
       notice.hidden = true;
+      sigNote.hidden = true;
       input.value = "";
       impl.reset && impl.reset();
       show("drop");
@@ -721,10 +727,19 @@
       ctx.setStatus("Caricamento…");
       try {
         await impl.onFiles(ctx, newFiles, { append });
+        if (!append) sigNote.hidden = true;
+        if (!NO_PDF_OUT.has(slug) && (await signed(newFiles))) sigNote.hidden = false;
       } catch (e) {
         if (!append) restart();
         showError(e);
       }
+    }
+
+    async function signed(list) {
+      const kit = window.PDFACILE_KIT;
+      if (!kit || !kit.forms) return false;
+      for (const f of list) if (U.isPdf(f) && kit.forms.hasDigitalSignature(await U.bytes(f))) return true;
+      return false;
     }
 
     input.addEventListener("change", () => intake(input.files).finally(() => { input.value = ""; }));

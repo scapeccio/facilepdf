@@ -425,8 +425,8 @@ ${p}*
 // the qpdf engine is not included there, so Proteggi/Sblocca/Leggera are off in the preview.
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
-    "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
-  "https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.2/jszip.min.js",
+  "https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js",
 ];
 const own = ["assets/js/meta.js", "assets/js/meta.en.js", "assets/js/i18n.js", "assets/js/ads-config.js", "assets/js/content.js", "assets/js/content.en.js", "assets/js/guides.js", "assets/js/guides.en.js", "assets/js/views.js", "assets/js/core.js", TOOL_KIT, ...TOOL_FILES];
 fs.mkdirSync(path.join(ROOT, "preview"), { recursive: true });

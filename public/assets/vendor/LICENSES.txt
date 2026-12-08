@@ -4,13 +4,13 @@ pdf-lib 1.17.1               MIT          https://github.com/Hopding/pdf-lib
 pdf.js (pdfjs-dist) 6.5.438 Apache-2.0   https://github.com/mozilla/pdf.js
   (build legacy; decodificatori WebAssembly in pdfjs-wasm/: OpenJPEG BSD-2-Clause, JBIG2 di PDFium BSD-3-Clause,
    qcms MIT; licenze complete nei file LICENSE_* della cartella)
-JSZip 3.10.1                 MIT          https://github.com/Stuk/jszip
-SortableJS 1.15.6            MIT          https://github.com/SortableJS/Sortable
+JSZip 3.10.2                 MIT          https://github.com/Stuk/jszip
+SortableJS 1.15.7            MIT          https://github.com/SortableJS/Sortable
 qpdf-wasm 0.3.1 (qpdf)       ISC / Apache-2.0  https://github.com/neslinesli93/qpdf-wasm , https://github.com/qpdf/qpdf
 
 Caratteri (SIL Open Font License 1.1), tramite Fontsource:
 Inter, Bricolage Grotesque, Caveat
-tesseract.js 5.1.1           Apache-2.0   https://github.com/naptha/tesseract.js
-tesseract.js-core 5.1.1      Apache-2.0   https://github.com/naptha/tesseract.js-core
+tesseract.js 7.0.0           Apache-2.0   https://github.com/naptha/tesseract.js
+tesseract.js-core 7.0.0      Apache-2.0   https://github.com/naptha/tesseract.js-core
 Dati linguistici ita/eng (tessdata_best int) Apache-2.0  https://github.com/tesseract-ocr/tessdata
 heic-to 1.6.7 (libheif 1.23.7)  LGPL-3.0  https://github.com/hoppergee/heic-to
