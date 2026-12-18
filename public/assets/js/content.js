@@ -403,7 +403,7 @@ window.PDFACILE_CONTENT = {
   "dividi-pagine-a-meta": {
     h: "Dividere a metà le pagine di un PDF",
     intro: [
-      "Quando si scansiona un libro, un quaderno o una rivista aperti, ogni pagina del PDF contiene due pagine affiancate. Per leggerlo comodamente sul telefono, stamparlo o inviarlo serve separarle. «Dividi pagine a metà» taglia ogni pagina in verticale (sinistra e destra) o in orizzontale (sopra e sotto).",
+      "Quando hai delle scansioni di due pagine in una. «Dividi pagine a metà» taglia ogni pagina in verticale (sinistra e destra) o in orizzontale (sopra e sotto).",
       "Il taglio non ridisegna nulla: ogni metà è la stessa pagina con un'area visibile più piccola, quindi testo e immagini restano nitidi come nell'originale. Puoi lasciare intere la copertina e l'ultima pagina e scegliere l'ordine da destra a sinistra per i testi che si leggono così.",
     ],
     uses: [
