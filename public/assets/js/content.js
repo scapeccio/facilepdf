@@ -418,7 +418,7 @@ window.PDFACILE_CONTENT = {
   "piu-pagine-per-foglio": {
     h: "Stampare più pagine per foglio (N-up)",
     intro: [
-      "Slide, dispense e documenti lunghi consumano molta carta. Mettendo 2, 4 o più pagine su ogni foglio si stampa con un quarto o un ottavo dei fogli, e spesso il risultato si legge ancora bene. «Più pagine per foglio» crea un nuovo PDF già impaginato, da stampare con qualsiasi stampante, anche quando il programma di stampa non offre questa opzione.",
+      "Consente di mettere 2, 4 o più pagine su ogni foglio. Crea un nuovo PDF già impaginato, da stampare con qualsiasi stampante, anche quando il programma di stampa non offre questa opzione.",
       "Le pagine non vengono trasformate in immagini: restano vettoriali, con il testo nitido e selezionabile. Scegli il formato del foglio (A4, A3, Letter), l'orientamento, l'ordine per righe o per colonne, il margine e un bordo sottile intorno a ogni pagina.",
     ],
     uses: [

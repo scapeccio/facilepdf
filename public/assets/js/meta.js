@@ -119,7 +119,6 @@ window.PDFACILE = {
       steps: ["Scegli il PDF.", "Scegli quante pagine per foglio, il formato del foglio e l'ordine.", "Premi «Crea PDF» e stampa il nuovo file."],
       faq: [
         ["Il testo resta leggibile e selezionabile?", "Sì. Le pagine vengono rimpicciolite ma non trasformate in immagini: il testo resta nitido e selezionabile."],
-        ["Qual è la scelta migliore per le slide?", "Con slide orizzontali, 2 o 6 per foglio su A4 danno pagine grandi e leggibili; l'orientamento automatico sceglie la disposizione con le pagine più grandi."],
       ],
     },
     {
