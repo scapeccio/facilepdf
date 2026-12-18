@@ -22,8 +22,7 @@ window.PDFACILE_CONTENT = {
   "estrai-pagine": {
     h: "Estrarre pagine da un PDF: a cosa serve",
     intro: [
-      "Estrarre pagine da un PDF significa creare un nuovo file con solo le pagine che ti servono: la pagina firmata di un contratto, il riepilogo di una relazione, un singolo modulo da un fascicolo. Tocca le pagine da tenere oppure scrivi i numeri, ad esempio 1, 3, 5-7.",
-      "Puoi anche salvare ogni pagina scelta come file separato. Il PDF originale resta com'è e niente viene caricato su un server.",
+      "Estrarre pagine da un PDF per creare un nuovo file con solo le pagine che ti servono: la pagina firmata di un contratto, il riepilogo di una relazione, un singolo modulo da un fascicolo. Clicca o tocca sulle pagine da tenere oppure scrivi i numeri, ad esempio 1, 3, 5-7.",
     ],
     uses: [
       "Inviare solo la pagina firmata di un documento lungo.",
