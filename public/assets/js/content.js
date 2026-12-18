@@ -433,16 +433,8 @@ window.PDFACILE_CONTENT = {
   "opuscolo-pdf": {
     h: "Stampare un PDF come opuscolo",
     intro: [
-      "Un opuscolo è un libretto fatto di fogli piegati a metà e infilati uno dentro l'altro: programmi di eventi, libretti di messa e di matrimonio, piccoli manuali, fanzine. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
-      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF fronte-retro capovolgendo sul lato corto. Se il numero di pagine non è multiplo di 4, in fondo vengono aggiunte pagine bianche.",
-    ],
-    uses: [
-      "Stampare il libretto di un matrimonio, di una cerimonia o di uno spettacolo.",
-      "Preparare un piccolo manuale o una guida da distribuire.",
-      "Stampare una fanzine o un racconto in formato tascabile.",
-    ],
-    faq: [
-      ["Quante pagine può avere un opuscolo?", "Non c'è un limite, ma oltre le 40-60 pagine i fogli piegati diventano spessi: conviene dividere il PDF e creare più fascicoli."],
+      "Lo strumento consente di creare un libretto composto da fogli piegati a metà e infilati uno dentro l'altro, ad esempio programmi di eventi, libretti di messa e di matrimonio, piccoli manuali. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
+      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF impostando la stampa con fronte-retro e capovolgendo sul lato corto.",
     ],
   },
   "elimina-pagine": { "see": ["rimuovi-pagine-vuote", "Vuoi togliere in automatico le pagine bianche?"],
