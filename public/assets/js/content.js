@@ -7,12 +7,6 @@ window.PDFACILE_CONTENT = {
       "Unire PDF serve ogni volta che devi consegnare più documenti come un file solo: una domanda con i suoi allegati, le scansioni di un contratto fatte una pagina alla volta, le ricevute di un rimborso spese. Con FacilePDF scegli i file, li metti nell'ordine giusto trascinandoli e scarichi un unico PDF.",
       "L'unione avviene nel tuo browser: i documenti non vengono caricati su un server, quindi puoi unire anche file riservati come buste paga, referti o documenti d'identità. Testo, immagini, link e qualità delle pagine restano quelli originali.",
     ],
-    uses: [
-      "Allegare a una domanda (bandi, concorsi, iscrizioni) tutti i documenti in un solo PDF, come richiesto da molti portali.",
-      "Rimettere insieme le pagine di un documento scansionato una alla volta.",
-      "Raccogliere fatture o ricevute del mese in un file unico per il commercialista.",
-      "Preparare un unico PDF da inviare via PEC al posto di tanti allegati.",
-    ],
     faq: [
       ["Posso unire PDF dal telefono?", "Sì. Apri la pagina dal browser del telefono, scegli i file da «File» o da Google Drive e trascina le schede per ordinarle. Su Android puoi anche installare FacilePDF come app."],
       ["Il PDF unito perde qualità?", "No. Le pagine vengono copiate così come sono, senza ricomprimere immagini o testo."],
