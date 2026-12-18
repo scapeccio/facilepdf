@@ -78,7 +78,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Salva PDF",
       steps: ["Scegli il PDF.", "Ruota tutte le pagine con i pulsanti, tocca le singole pagine, oppure scegli un angolo libero per raddrizzare una scansione storta.", "Premi «Salva PDF»."],
       faq: [
-        ["La rotazione riduce la qualità?", "No. La rotazione cambia solo l'orientamento della pagina, il contenuto resta identico."],
         ["Posso ruotare di pochi gradi?", "Sì, con «Angolo libero» (da −180° a 180°, anche mezzi gradi): serve a raddrizzare una scansione storta. Puoi rimpicciolire la pagina per non tagliarne gli angoli."],
       ],
     },

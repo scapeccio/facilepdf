@@ -42,16 +42,7 @@ window.PDFACILE_CONTENT = {
   "ruota-pdf": {
     h: "Ruotare un PDF: a cosa serve",
     intro: [
-      "Capita spesso che una scansione o un PDF fatto col telefono abbia pagine girate di lato o a testa in giù. Con «Ruota PDF» giri tutte le pagine insieme oppure tocchi solo quelle storte, che ruotano di 90° a ogni tocco.",
-      "La rotazione cambia solo l'orientamento con cui la pagina viene mostrata: il contenuto, la qualità e il testo selezionabile restano identici.",
-    ],
-    uses: [
-      "Raddrizzare una scansione fatta con il foglio girato.",
-      "Mettere in orizzontale tabelle e grafici stampati in verticale.",
-      "Sistemare un PDF prima di stamparlo o allegarlo a una domanda.",
-    ],
-    faq: [
-      ["La rotazione resta salvata?", "Sì: il PDF che scarichi si apre già con le pagine dritte in qualsiasi lettore."],
+      "Con Ruota PDF giri tutte le pagine insieme oppure tocchi solo quelle storte, che ruotano di 90° a ogni tocco; il contenuto, la qualità e il testo selezionabile restano identici.",
     ],
   },
   "comprimi-pdf": {
