@@ -42,7 +42,6 @@ window.PDFACILE = {
       steps: ["Scegli il PDF da dividere.", "Indica come dividerlo: per intervalli (es. 1-3, 4-10), ogni N pagine o una pagina per file.", "Scarica i file, raccolti in un archivio ZIP."],
       faq: [
         ["Come scrivo gli intervalli?", "Separa gli intervalli con una virgola: «1-3, 4, 5-12» crea tre file. Puoi usare anche numeri singoli."],
-        ["Ottengo un file solo o tanti file?", "Se il risultato è un solo PDF lo scarichi direttamente, altrimenti i PDF arrivano in un archivio ZIP."],
       ],
     },
     {

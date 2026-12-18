@@ -15,18 +15,8 @@ window.PDFACILE_CONTENT = {
   "dividi-pdf": {
     h: "Dividere un PDF: a cosa serve",
     intro: [
-      "Dividere un PDF è utile quando un solo file contiene documenti diversi, o quando un portale accetta allegati di poche pagine o di peso limitato. Con FacilePDF puoi separare il PDF per intervalli di pagine (ad esempio 1-3, 4-10), in blocchi di N pagine o in un file per ogni pagina.",
+      "Dividere un PDF è utile quando un solo file contiene documenti diversi, o quando un portale accetta allegati di poche pagine o di peso limitato oppure quando devi dividere un file pesante per inviarlo con più email. Con FacilePDF puoi separare il PDF per intervalli di pagine (ad esempio 1-3, 4-10), in blocchi di N pagine o in un file per ogni pagina.",
       "Se ottieni più file, li scarichi tutti insieme in un archivio ZIP oppure uno alla volta. La divisione avviene nel browser e il documento originale non viene modificato.",
-    ],
-    uses: [
-      "Separare i documenti scansionati tutti insieme in un unico PDF (carta d'identità, codice fiscale, certificati).",
-      "Spezzare un PDF troppo pesante in più parti da inviare in email diverse.",
-      "Estrarre i capitoli di un libro o di una dispensa in file separati.",
-      "Dividere un estratto conto o un registro in file mensili.",
-    ],
-    faq: [
-      ["Posso dividere un PDF in parti uguali?", "Sì: scegli «Ogni N pagine» e indica quante pagine mettere in ogni file. L'ultimo file contiene le pagine rimanenti."],
-      ["Come apro il file ZIP?", "Su Android e iPhone basta toccarlo nell'app File; su computer fai doppio clic. Dentro trovi i PDF separati."],
     ],
   },
   "estrai-pagine": {
