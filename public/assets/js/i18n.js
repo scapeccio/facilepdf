@@ -9,7 +9,7 @@
     "Strumenti": "Tools", "Guide": "Guides", "Privacy": "Privacy", "Preferenze cookie": "Cookie preferences", "Home": "Home",
     "Strumenti PDF che funzionano nel tuo browser": "PDF tools that work in your browser",
     "Lavora sui PDF": "Work on PDFs", "senza caricarli": "without uploading them", "da nessuna parte.": "anywhere.",
-    "Unisci, dividi, comprimi, firma e converti i tuoi PDF gratis. Tutto avviene nel tuo browser: i documenti restano sul tuo telefono o computer.": "Merge, split, compress, sign and convert your PDFs for free. Everything happens in your browser: your documents stay on your phone or computer.",
+    "Unisci, dividi, comprimi, firma e converti i tuoi PDF con pochi click e gratis. Il tutto nel massimo della riservatezza, infatti i documenti vengono elaborati sul tuo computer o telefono senza essere inviati al server.": "Merge, split, compress, sign and convert your PDFs for free. Everything happens in your browser: your documents stay on your phone or computer.",
     "Nessun caricamento · Nessuna registrazione · Gratis": "No uploads · No sign-up · Free",
     "Scegli i file": "Choose files", "Scegli il file": "Choose file",
     "oppure trascinali qui": "or drop them here", "oppure trascinalo qui": "or drop it here",

@@ -228,7 +228,7 @@
     return `<main class="wrap">
   <section class="hero">
     <h1>${T("Lavora sui PDF")} <span class="mark">${T("senza caricarli")}</span> ${T("da nessuna parte.")}</h1>
-    <p>${T("Unisci, dividi, comprimi, firma e converti i tuoi PDF gratis. Tutto avviene nel tuo browser: i documenti restano sul tuo telefono o computer.")}</p>
+    <p>${T("Unisci, dividi, comprimi, firma e converti i tuoi PDF con pochi click e gratis. Il tutto nel massimo della riservatezza, infatti i documenti vengono elaborati sul tuo computer o telefono senza essere inviati al server.")}</p>
     <form class="search" role="search" action="#">
       ${ICONS.search}
       <input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" aria-label="${T("Cerca uno strumento")}" placeholder="${T("Cerca uno strumento: unire, comprimere, password…")}" data-short="${T("Cerca uno strumento…")}">
