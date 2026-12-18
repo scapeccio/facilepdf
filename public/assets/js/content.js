@@ -440,13 +440,8 @@ window.PDFACILE_CONTENT = {
   "elimina-pagine": { "see": ["rimuovi-pagine-vuote", "Vuoi togliere in automatico le pagine bianche?"],
     h: "Eliminare pagine da un PDF",
     intro: [
-      "Una pagina bianca nella scansione, una copertina inutile, gli allegati che non servono: «Elimina pagine» le toglie dal PDF in pochi secondi. Tocca le pagine da eliminare oppure scrivi i loro numeri, anche a intervalli come 2, 5-7, e scarica il nuovo file.",
+      "Tocca le pagine da eliminare oppure scrivi i loro numeri, anche a intervalli come 2, 5-7, e scarica il nuovo file.",
       "Il documento originale non viene toccato e l'operazione avviene nel browser: puoi usarla anche con documenti riservati. Le pagine che restano mantengono testo, immagini e qualità originali.",
-    ],
-    uses: [
-      "Togliere le pagine bianche da una scansione fronte-retro.",
-      "Eliminare informative, condizioni generali o pubblicità prima di inoltrare un documento.",
-      "Ridurre un PDF alle sole pagine richieste da un portale.",
     ],
     faq: [
       ["Meglio «Elimina pagine» o «Estrai pagine»?", "Fanno la stessa cosa da due lati: se devi togliere poche pagine usa «Elimina pagine», se devi tenerne poche usa «Estrai pagine»."],

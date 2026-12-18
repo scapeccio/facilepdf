@@ -145,7 +145,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Elimina pagine",
       steps: ["Scegli il PDF.", "Tocca le pagine da eliminare, oppure scrivi i numeri (es. 2, 5-7).", "Premi «Elimina pagine» e scarica il PDF senza quelle pagine."],
       faq: [
-        ["Il PDF originale viene modificato?", "No: viene creato un nuovo file senza le pagine scelte, l'originale resta com'è."],
         ["Posso eliminare tutte le pagine pari o dispari?", "Sì, con i pulsanti «Pari» e «Dispari»: utile quando una scansione fronte-retro contiene retri bianchi."],
       ],
     },
