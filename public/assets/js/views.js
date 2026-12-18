@@ -524,20 +524,20 @@
 </article></main>`;
     return `<main class="wrap">${top}<article class="prose">
   <h1>Sicurezza e privacy: i tuoi file non lasciano il dispositivo</h1>
-  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia fino ai loro server, viene elaborato lì e poi torna indietro. FacilePDF funziona in modo diverso. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
+  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia su internet fino ai loro server, viene elaborato e poi torna indietro. FacilePDF funziona diversamente. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
   <h2>Come funziona</h2>
   <ol>
-    <li>Quando apri uno strumento, il browser scarica la pagina e il motore PDF (librerie open source come pdf.js, pdf-lib, qpdf e Tesseract), come per qualsiasi pagina web. Lo strumento vero e proprio si carica in un'area separata e isolata (vedi sotto).</li>
-    <li>Quando scegli un file, il browser lo legge <strong>in locale</strong>. Non viene inviato su Internet.</li>
+    <li>Quando apri uno strumento, il browser scarica la pagina e il motore PDF (librerie open source come pdf.js, pdf-lib, qpdf e Tesseract), come per qualsiasi pagina web. Lo strumento vero e proprio si carica in un'area separata e isolata.</li>
+    <li>Quando scegli un file, il browser lo legge <strong>in locale</strong> e non viene inviato su Internet.</li>
     <li>Il risultato viene creato sul tuo dispositivo e salvato con «Scarica». Quando chiudi la pagina, da noi non resta nulla, perché nulla ci è mai arrivato.</li>
   </ol>
   <h2>L'area di lavoro è isolata</h2>
-  <p>In una pagina strumento, la parte in cui scegli il file, lo elabori e scarichi il risultato è un riquadro servito da un indirizzo separato, <strong>${TOOLS_HOST}</strong>. Il resto della pagina (testi, guide, pubblicità) arriva da facilepdf.it. Questa separazione dà due garanzie:</p>
+  <p>In una pagina strumento, la parte del sito in cui scegli il file, lo elabori e scarichi il risultato è un riquadro servito da un indirizzo separato, <strong>${TOOLS_HOST}</strong>. Il resto della pagina (testi, guide, pubblicità) arriva da facilepdf.it. Questa separazione dà due garanzie:</p>
   <ul>
-    <li><strong>La pagina non può guardare dentro lo strumento.</strong> I browser impediscono a uno script di un sito di leggere il contenuto di un riquadro di un altro sito (la regola detta <em>same-origin policy</em>). Quindi nessuno script della pagina, nemmeno quelli della pubblicità, può leggere il file che apri.</li>
-    <li><strong>Lo strumento non può inviare nulla all'esterno.</strong> L'area di lavoro ha una regola di sicurezza severa (<em>Content Security Policy</em>): può eseguire solo il codice di FacilePDF, non carica nulla da altri siti e le è vietata qualunque connessione verso indirizzi diversi da ${TOOLS_HOST}. Lì non gira nessuna pubblicità né codice di terzi.</li>
+    <li>I browser impediscono a uno script di un sito di leggere il contenuto di un riquadro di un altro sito (la regola detta <em>same-origin policy</em>). Quindi nessuno script della pagina, nemmeno quelli della pubblicità, può leggere il file che apri.</li>
+    <li><strong>Lo strumento non può inviare nulla all'esterno</strong> dato che l'area di lavoro ha una regola di sicurezza severa (<em>Content Security Policy</em>): può eseguire solo il codice di FacilePDF, non carica nulla da altri siti e le è vietata qualunque connessione verso indirizzi diversi da ${TOOLS_HOST}. Lì non gira nessuna pubblicità né codice di terzi.</li>
   </ul>
-  <p>Gli utenti esperti possono verificarlo: negli strumenti per sviluppatori del browser, il pannello <em>Rete</em> mostra la regola nell'intestazione <code>Content-Security-Policy</code> della pagina di ${TOOLS_HOST}.</p>
+  <p>Puoi verificare facilmente con gli strumenti per sviluppatori del browser: il pannello <em>Rete</em> mostra la regola nell'intestazione <code>Content-Security-Policy</code> della pagina di ${TOOLS_HOST}.</p>
   <h2>Verificalo da solo, in modalità aereo</h2>
   <p>Non devi fidarti sulla parola:</p>
   <ol>
@@ -545,7 +545,7 @@
     <li>Attiva la <strong>modalità aereo</strong>, oppure scollega il Wi-Fi.</li>
     <li>Scegli il file e usa lo strumento: funziona lo stesso, perché non ha bisogno di inviare nulla.</li>
   </ol>
-  <p class="muted">Il riconoscimento del testo (OCR), Proteggi/Sblocca PDF e gli strumenti HEIC scaricano il loro motore al primo utilizzo; dopo funzionano anche offline.</p>
+  <p class="muted">Il riconoscimento del testo (OCR), Proteggi/Sblocca PDF e gli strumenti HEIC scaricano il loro motore al primo utilizzo e poi funzionano anche offline.</p>
   <h2>Cosa non facciamo</h2>
   <ul>
     <li>Non riceviamo, non conserviamo e non leggiamo i tuoi documenti.</li>
