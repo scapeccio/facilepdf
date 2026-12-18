@@ -150,13 +150,7 @@
   }
   /** All FAQ of a tool page (also used for the FAQPage structured data). */
   function toolFaq(id) {
-    const t = tool(id);
-    const c = CONTENT()[id] || {};
-    const later = NEEDS_FIRST_USE.includes(id);
-    const priv = isEn()
-      ? [`Is it safe to use “${t.name}” with confidential documents?`, `Yes. Your file is not uploaded: “${t.name}” processes it right in your browser, on your phone or computer. Contracts, payslips, IDs and medical records stay on your device and no copy is kept anywhere. You can check it yourself: ${later ? "after the first use" : "after your first visit"} the tool also works in airplane mode.`]
-      : [`È sicuro usare «${t.name}» con documenti riservati?`, `Sì. Il file non viene caricato: «${t.name}» lo elabora direttamente nel tuo browser, sul tuo telefono o computer. Contratti, buste paga, documenti d'identità e referti restano sul tuo dispositivo e non ne viene conservata nessuna copia. Puoi verificarlo da solo: ${later ? "dopo il primo utilizzo" : "dopo la prima visita"} lo strumento funziona anche in modalità aereo.`];
-    return [priv].concat(t.faq, c.faq || [], [[T("È davvero gratis?"), T("Sì. Gli strumenti che funzionano nel browser non hanno limiti e non richiedono registrazione.")]]);
+    return tool(id).faq.concat((CONTENT()[id] || {}).faq || []);
   }
   const ihref = (kind) => { const sl = INFO[kind][isEn() ? 1 : 0]; return isSpa() ? "#" + (isEn() ? "en-" : "") + sl : (isEn() ? "/en/" : "/") + sl + "/"; };
   const EMAIL = "info@facilepdf.it";
@@ -287,9 +281,6 @@
     const c = CONTENT()[slug] || {};
     const faq = toolFaq(slug);
     const guides = GUIDES().filter((g) => g.tools.includes(slug)).slice(0, 3);
-    const safe = isEn()
-      ? `${M.site.name} works entirely in your browser: the document is processed by your phone or computer and is never sent to a server. It also works offline after the first visit and needs no sign-up.`
-      : `${M.site.name} lavora interamente nel browser: il documento viene elaborato dal tuo telefono o computer e non viene mai inviato a un server. Funziona anche senza connessione dopo la prima visita e non richiede registrazione.`;
     return `<main class="wrap" data-cat="${t.cat}">
   ${crumbs(toolCrumbs(t))}
   <div class="tool-head">${icon(t)}<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p>
@@ -302,9 +293,7 @@
   ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
     ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}</section>` : ""}
   <section class="content">
-    <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      <h3 style="margin-top:28px">${T("I tuoi file restano tuoi")}</h3>
-      <p class="muted" style="margin-top:8px;max-width:60ch">${safe}</p></div>
+    <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
     <div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
   </section>
   ${guides.length ? `<section class="cat"><h2>${T("Guide utili")}</h2><div class="grid">${guides.map(guideCard).join("")}</div></section>` : ""}

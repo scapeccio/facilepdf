@@ -16,7 +16,7 @@
     "PDF o immagini": "PDF or images", "JPG, PNG, WebP, HEIC": "JPG, PNG, WebP, HEIC",
     "Per usare questo strumento attiva JavaScript nel browser.": "To use this tool, turn on JavaScript in your browser.",
     "Come si fa": "How to do it", "Domande frequenti": "Frequently asked questions", "Quando ti serve": "When you need it",
-    "I tuoi file restano tuoi": "Your files stay yours", "Altri strumenti": "More tools", "Guide utili": "Useful guides",
+    "Altri strumenti": "More tools", "Guide utili": "Useful guides",
     "Strumenti usati in questa guida": "Tools used in this guide", "Altre guide": "More guides",
     "Pubblicità": "Advertisement", "Percorso": "Breadcrumb",
     "Hai aperto": "You opened", "Scegli cosa farne:": "Choose what to do with it:",
@@ -277,8 +277,6 @@
     "Non sono riuscito a sbloccare questo PDF: il file potrebbe essere danneggiato.": "I couldn't unlock this PDF: the file may be damaged.",
     "PDF sbloccato": "PDF unlocked",
 
-    "È davvero gratis?": "Is it really free?",
-    "Sì. Gli strumenti che funzionano nel browser non hanno limiti e non richiedono registrazione.": "Yes. Tools that run in the browser have no limits and need no sign-up.",
     "Converti": "Convert",
 
     // Lotto 6
