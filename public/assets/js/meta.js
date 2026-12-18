@@ -91,7 +91,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: true, action: "Riordina pagine",
       steps: ["Scegli il PDF scansionato (prima i fronti, poi i retri) oppure i due PDF con fronti e retri.", "Indica se i retri sono in ordine inverso, come succede girando il blocco di fogli nello scanner.", "Premi «Riordina pagine» e scarica il PDF in ordine."],
       faq: [
-        ["Perché i retri sono in ordine inverso?", "Con uno scanner che legge un solo lato, dopo i fronti giri il blocco di fogli e lo rimetti nell'alimentatore: così il primo retro letto è quello dell'ultimo foglio. Con l'opzione attiva FacilePDF lo rimette al posto giusto."],
         ["Posso alternare più di due PDF?", "Sì: le pagine si alternano prendendo la prima di ogni file, poi la seconda di ogni file, e così via."],
       ],
     },

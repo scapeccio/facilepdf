@@ -388,8 +388,8 @@ window.PDFACILE_CONTENT = {
   "fronte-retro-pdf": {
     h: "Rimettere in ordine una scansione fronte-retro",
     intro: [
-      "Molti scanner da ufficio e quasi tutte le stampanti multifunzione di casa leggono un solo lato del foglio. Per scansionare un documento fronte-retro si passano prima tutti i fronti, poi si gira il blocco di fogli e si passano i retri: il risultato è un PDF con le pagine nell'ordine sbagliato. «Fronte/retro e alterna» le rimette a posto: fronte 1, retro 1, fronte 2, retro 2.",
-      "Se i retri sono in un secondo PDF, scegli entrambi i file: le pagine vengono alternate. Lo stesso funziona con più file, ad esempio per intercalare le pagine di due versioni di un documento. Tutto avviene nel browser, senza caricare le scansioni da nessuna parte.",
+      "Alcuni scanner da ufficio e quasi tutte le stampanti multifunzione di casa leggono un solo lato del foglio. Per scansionare un documento fronte-retro si passano prima tutti i fronti, poi si gira il blocco di fogli e si passano i retri: il risultato è un PDF con le pagine nell'ordine sbagliato. «Fronte/retro e alterna» le rimette a posto: fronte 1, retro 1, fronte 2, retro 2.",
+      "Se i retri sono in un secondo PDF, scegli entrambi i file: le pagine vengono alternate. Lo stesso funziona con più file, ad esempio per intercalare le pagine di due versioni di un documento. Tutto avviene nel browser, senza inviare i file su Internet.",
     ],
     uses: [
       "Sistemare la scansione di un contratto o di un modulo stampato su entrambi i lati.",
