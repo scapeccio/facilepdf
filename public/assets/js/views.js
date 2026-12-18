@@ -378,19 +378,19 @@
 </article></main>`;
     return `<main class="wrap">${top}<article class="prose">
   <h1>Chi siamo</h1>
-  <p class="lead">Strumenti PDF semplici, gratuiti e privati, che funzionano nel tuo browser, senza registrazione e senza caricare i tuoi file.</p>
+  <p class="lead">Strumenti PDF semplici, gratuiti e privati, che funzionano nel browser del tuo PC o telefono, senza registrazione e senza caricare i tuoi file.</p>
   <h2>Com'è nato</h2>
-  <p>Mia moglie Cristiana mi aveva chiesto come fare per lavorare con i PDF. Così ho chiesto a Claude, l'assistente di intelligenza artificiale di Anthropic, di aiutarmi a mettere su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo, senza inviare i file da nessuna parte. Il sito è dedicato a lei.</p>
+  <p>Il sito è dedicato a mia moglie Cristiana. Mi aveva chiesto come fare per lavorare con alcuni PDF che le servivano per il lavoro. Così con l'aiuto di Claude, l'assistente di intelligenza artificiale di Anthropic, ho messo su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo senza inviare i file su internet.</p>
   <h2>Cosa vogliamo fare</h2>
   <p>Rendere facili le incombenze con i PDF che capitano a tutti: un modulo da firmare, un documento troppo pesante per un portale o per la PEC, delle foto da trasformare in PDF, pagine da unire o dividere. Oggi gli strumenti sono ${n}, in italiano e in inglese, con guide per i problemi più comuni.</p>
   <h2>Prima di tutto la privacy</h2>
-  <p>La maggior parte dei servizi PDF online carica i tuoi documenti sui propri server. FacilePDF fa il contrario: ogni strumento funziona <strong>dentro il tuo browser</strong>, usando il tuo telefono o computer. In più gli strumenti girano in un'area separata del sito, dove non si carica nessuna pubblicità né codice di terzi e nessuna connessione verso altri siti è permessa. La pagina <a href="${ihref("security")}">Sicurezza</a> spiega come funziona e come verificarlo da solo.</p>
+  <p>La maggior parte dei servizi PDF online carica i tuoi documenti sui propri server. FacilePDF fa il contrario: ogni strumento funziona nel browser del tuo telefono o computer. Inoltre gli strumenti girano in un'area separata del sito, dove non viene caricata alcuna pubblicità né codice di terzi e connessione verso altri siti non sono permesse. La pagina <a href="${ihref("security")}">Sicurezza</a> spiega come funziona e come verificarlo da solo.</p>
   <h2>Codice aperto</h2>
-  <p>Il codice del sito è <a href="${SOURCE}" rel="noopener">pubblico su GitHub</a>: chiunque può controllare cosa fa. Si basa su librerie open source molto diffuse: pdf.js, pdf-lib, qpdf e Tesseract.</p>
+  <p>Il codice del sito è <a href="${SOURCE}" rel="noopener">pubblicato su GitHub</a>: chiunque può controllare come funziona. Si basa su librerie open source molto diffuse: pdf.js, pdf-lib, qpdf e Tesseract.</p>
   <h2>Gratis, senza registrazione</h2>
-  <p>Niente account, niente limiti giornalieri e nessuna filigrana sui tuoi file.</p>
+  <p>Nessun account richiesto, nessun limite giornaliero e nessuna filigrana sui tuoi file.</p>
   <h2>Perché c'è la pubblicità</h2>
-  <p>La pubblicità serve come contributo per pagare l'abbonamento a Claude, con cui il sito è stato costruito e continua a essere migliorato. Gli annunci compaiono nelle pagine del sito, mai nell'area dove apri i file.</p>
+  <p>Con la pubblicità spero di pagare almeno in parte l'abbonamento a Claude, con cui il sito è stato costruito e continua a essere mantenuto. Gli annunci compaiono nelle pagine del sito, ma mai nell'area dove apri i file.</p>
   <h2>Scrivici</h2>
   <p>Idee, problemi o uno strumento che vorresti? <a href="${ihref("contact")}">Contattaci</a>.</p>
 </article></main>`;
