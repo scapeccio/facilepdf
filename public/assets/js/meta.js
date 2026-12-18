@@ -66,9 +66,7 @@ window.PDFACILE = {
       desc: "Riordinare le pagine di un PDF trascinandole. Privato e sicuro: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: false, action: "Salva PDF",
       steps: ["Scegli il PDF.", "Trascina le pagine per riordinarle; usa i pulsanti su ogni pagina per ruotarla o eliminarla.", "Premi «Salva PDF» e scarica il risultato."],
-      faq: [
-        ["Posso annullare un'eliminazione?", "Sì: finché non salvi, premi «Ripristina» per tornare all'ordine originale."],
-      ],
+      faq: [],
     },
     {
       slug: "ruota-pdf", cat: "organizza", icon: "rotate",

@@ -102,7 +102,7 @@ ${altLinks}
 ${V.adsOn() ? `<meta name="google-adsense-account" content="${esc(W.PDFACILE_ADS.client)}">\n` : ""}<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("assets/css/style.css")}">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(Array.isArray(jsonld) ? jsonld.filter(Boolean) : jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
 ${V.header(kind, id)}
@@ -171,7 +171,7 @@ for (const lang of ["it", "en"]) {
       jsonld: [
         { "@context": "https://schema.org", "@type": "WebApplication", name: `${t.name} – ${M.site.name}`, url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: en ? "Any (web browser)" : "Qualsiasi (browser)", inLanguage: lang, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
         breadcrumbLd(V.toolCrumbs(t)),
-        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: V.toolFaq(id).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        V.toolFaq(id).length && { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: V.toolFaq(id).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ],
     });
     framePage(lang, id);

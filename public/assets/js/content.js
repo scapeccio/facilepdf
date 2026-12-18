@@ -36,16 +36,7 @@ window.PDFACILE_CONTENT = {
   "organizza-pdf": {
     h: "Riordinare, ruotare ed eliminare le pagine di un PDF",
     intro: [
-      "Con «Organizza pagine» vedi tutte le pagine del PDF in miniatura e le sistemi come vuoi: trascinale per cambiare l'ordine, ruotale se sono storte, eliminale se non servono. Finché non salvi puoi ripristinare l'originale con un tocco.",
-      "È lo strumento giusto per mettere in ordine una scansione disordinata o togliere pagine bianche e duplicate prima di inviare un documento.",
-    ],
-    uses: [
-      "Rimettere in ordine pagine scansionate al contrario o mescolate.",
-      "Eliminare pagine bianche, copertine o pagine duplicate.",
-      "Raddrizzare le pagine in orizzontale di una scansione.",
-    ],
-    faq: [
-      ["Funziona con il touch?", "Sì: sul telefono tieni premuta una pagina per un attimo e trascinala nella nuova posizione."],
+      "Con «Organizza pagine» vedi tutte le pagine del PDF in miniatura e le sistemi come vuoi: trascinale per cambiare l'ordine, ruotale se sono storte, eliminale se non servono. Finché non salvi puoi ripristinare l'originale.",
     ],
   },
   "ruota-pdf": {

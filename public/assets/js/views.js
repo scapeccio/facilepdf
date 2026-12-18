@@ -294,7 +294,7 @@
     ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}</section>` : ""}
   <section class="content">
     <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
-    <div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+    ${faq.length ? `<div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>` : ""}
   </section>
   ${guides.length ? `<section class="cat"><h2>${T("Guide utili")}</h2><div class="grid">${guides.map(guideCard).join("")}</div></section>` : ""}
   ${related.length ? `<section class="cat"><h2>${T("Altri strumenti")}</h2><div class="grid">${related.map(card).join("")}</div></section>` : ""}
