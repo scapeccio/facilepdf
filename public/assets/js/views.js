@@ -380,7 +380,7 @@
   <h1>Chi siamo</h1>
   <p class="lead">Strumenti PDF semplici, gratuiti e privati, che funzionano nel browser del tuo PC o telefono, senza registrazione e senza caricare i tuoi file.</p>
   <h2>Com'è nato</h2>
-  <p>Il sito è dedicato a mia moglie Cristiana. Mi aveva chiesto come fare per lavorare con alcuni PDF che le servivano per il lavoro. Così con l'aiuto di Claude, l'assistente di intelligenza artificiale di Anthropic, ho messo su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo senza inviare i file su internet.</p>
+  <p>Il sito è dedicato a mia moglie Cristiana. Mi aveva chiesto come fare per lavorare con alcuni PDF che le servivano per il lavoro. Così con l'aiuto di Claude, l'assistente di intelligenza artificiale di Anthropic, ho messo su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo senza inviare i file su Internet.</p>
   <h2>Cosa vogliamo fare</h2>
   <p>Rendere facili le incombenze con i PDF che capitano a tutti: un modulo da firmare, un documento troppo pesante per un portale o per la PEC, delle foto da trasformare in PDF, pagine da unire o dividere. Oggi gli strumenti sono ${n}, in italiano e in inglese, con guide per i problemi più comuni.</p>
   <h2>Prima di tutto la privacy</h2>
@@ -524,7 +524,7 @@
 </article></main>`;
     return `<main class="wrap">${top}<article class="prose">
   <h1>Sicurezza e privacy: i tuoi file non lasciano il dispositivo</h1>
-  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia su internet fino ai loro server, viene elaborato e poi torna indietro. FacilePDF funziona diversamente. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
+  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia su Internet fino ai loro server, viene elaborato e poi torna indietro. FacilePDF funziona diversamente. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
   <h2>Come funziona</h2>
   <ol>
     <li>Quando apri uno strumento, il browser scarica la pagina e il motore PDF (librerie open source come pdf.js, pdf-lib, qpdf e Tesseract), come per qualsiasi pagina web. Lo strumento vero e proprio si carica in un'area separata e isolata.</li>
