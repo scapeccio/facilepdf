@@ -9,14 +9,14 @@
     "Strumenti": "Tools", "Guide": "Guides", "Privacy": "Privacy", "Preferenze cookie": "Cookie preferences", "Home": "Home",
     "Strumenti PDF che funzionano nel tuo browser": "PDF tools that work in your browser",
     "Lavora sui PDF": "Work on PDFs", "senza caricarli": "without uploading them", "da nessuna parte.": "anywhere.",
-    "Unisci, dividi, comprimi, firma e converti i tuoi PDF gratis. Tutto avviene nel tuo browser: i documenti restano sul tuo telefono o computer.": "Merge, split, compress, sign and convert your PDFs for free. Everything happens in your browser: your documents stay on your phone or computer.",
+    "Unisci, dividi, comprimi, firma e converti i tuoi PDF con pochi click e gratis. Il tutto nel massimo della riservatezza, infatti i documenti vengono elaborati sul tuo computer o telefono senza essere inviati al server.": "Merge, split, compress, sign and convert your PDFs for free. Everything happens in your browser: your documents stay on your phone or computer.",
     "Nessun caricamento · Nessuna registrazione · Gratis": "No uploads · No sign-up · Free",
     "Scegli i file": "Choose files", "Scegli il file": "Choose file",
     "oppure trascinali qui": "or drop them here", "oppure trascinalo qui": "or drop it here",
     "PDF o immagini": "PDF or images", "JPG, PNG, WebP, HEIC": "JPG, PNG, WebP, HEIC",
     "Per usare questo strumento attiva JavaScript nel browser.": "To use this tool, turn on JavaScript in your browser.",
     "Come si fa": "How to do it", "Domande frequenti": "Frequently asked questions", "Quando ti serve": "When you need it",
-    "I tuoi file restano tuoi": "Your files stay yours", "Altri strumenti": "More tools", "Guide utili": "Useful guides",
+    "Altri strumenti": "More tools", "Guide utili": "Useful guides",
     "Strumenti usati in questa guida": "Tools used in this guide", "Altre guide": "More guides",
     "Pubblicità": "Advertisement", "Percorso": "Breadcrumb",
     "Hai aperto": "You opened", "Scegli cosa farne:": "Choose what to do with it:",
@@ -277,8 +277,6 @@
     "Non sono riuscito a sbloccare questo PDF: il file potrebbe essere danneggiato.": "I couldn't unlock this PDF: the file may be damaged.",
     "PDF sbloccato": "PDF unlocked",
 
-    "È davvero gratis?": "Is it really free?",
-    "Sì. Gli strumenti che funzionano nel browser non hanno limiti e non richiedono registrazione.": "Yes. Tools that run in the browser have no limits and need no sign-up.",
     "Converti": "Convert",
 
     // Lotto 6

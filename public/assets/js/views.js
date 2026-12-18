@@ -150,19 +150,15 @@
   }
   /** All FAQ of a tool page (also used for the FAQPage structured data). */
   function toolFaq(id) {
-    const t = tool(id);
-    const c = CONTENT()[id] || {};
-    const later = NEEDS_FIRST_USE.includes(id);
-    const priv = isEn()
-      ? [`Is it safe to use “${t.name}” with confidential documents?`, `Yes. Your file is not uploaded: “${t.name}” processes it right in your browser, on your phone or computer. Contracts, payslips, IDs and medical records stay on your device and no copy is kept anywhere. You can check it yourself: ${later ? "after the first use" : "after your first visit"} the tool also works in airplane mode.`]
-      : [`È sicuro usare «${t.name}» con documenti riservati?`, `Sì. Il file non viene caricato: «${t.name}» lo elabora direttamente nel tuo browser, sul tuo telefono o computer. Contratti, buste paga, documenti d'identità e referti restano sul tuo dispositivo e non ne viene conservata nessuna copia. Puoi verificarlo da solo: ${later ? "dopo il primo utilizzo" : "dopo la prima visita"} lo strumento funziona anche in modalità aereo.`];
-    return [priv].concat(t.faq, c.faq || [], [[T("È davvero gratis?"), T("Sì. Gli strumenti che funzionano nel browser non hanno limiti e non richiedono registrazione.")]]);
+    return (tool(id).faq || []).concat((CONTENT()[id] || {}).faq || []);
   }
   const ihref = (kind) => { const sl = INFO[kind][isEn() ? 1 : 0]; return isSpa() ? "#" + (isEn() ? "en-" : "") + sl : (isEn() ? "/en/" : "/") + sl + "/"; };
   const EMAIL = "info@facilepdf.it";
   // Public source code of the site.
   const SOURCE = "https://github.com/scapeccio/facilepdf";
   const TOOLS_HOST = "strumenti.facilepdf.it";
+  // The site's own address: a normal page opened on the tools address is sent back here (core.js).
+  const SITE_HOST = "facilepdf.it";
   // Italian guide ↔ English guide (only where both exist).
   const GUIDE_PAIRS = { "ridurre-pdf-sotto-1-mb": "reduce-pdf-size-under-1-mb", "unire-pdf-dal-telefono": "merge-pdf-on-phone", "scansionare-documento-telefono-pdf": "scan-document-with-phone-to-pdf", "convertire-pdf-in-word": "convert-pdf-to-word-free", "firma-grafica-o-digitale": "electronic-vs-digital-signature", "siti-pdf-online-sono-sicuri": "are-online-pdf-tools-safe", "pdf-senza-caricarlo-online": "edit-pdf-without-uploading", "numerazione-bates-pdf": "bates-numbering-pdf", "tesi-in-pdfa": "convert-thesis-to-pdfa", "oscurare-dati-personali-pdf": "redact-personal-data-pdf" };
   /** URL of the same page in the other language: kind = home | tool | guides | guide | privacy. */
@@ -228,7 +224,7 @@
     return `<main class="wrap">
   <section class="hero">
     <h1>${T("Lavora sui PDF")} <span class="mark">${T("senza caricarli")}</span> ${T("da nessuna parte.")}</h1>
-    <p>${T("Unisci, dividi, comprimi, firma e converti i tuoi PDF gratis. Tutto avviene nel tuo browser: i documenti restano sul tuo telefono o computer.")}</p>
+    <p>${T("Unisci, dividi, comprimi, firma e converti i tuoi PDF con pochi click e gratis. Il tutto nel massimo della riservatezza, infatti i documenti vengono elaborati sul tuo computer o telefono senza essere inviati al server.")}</p>
     <form class="search" role="search" action="#">
       ${ICONS.search}
       <input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" aria-label="${T("Cerca uno strumento")}" placeholder="${T("Cerca uno strumento: unire, comprimere, password…")}" data-short="${T("Cerca uno strumento…")}">
@@ -287,9 +283,6 @@
     const c = CONTENT()[slug] || {};
     const faq = toolFaq(slug);
     const guides = GUIDES().filter((g) => g.tools.includes(slug)).slice(0, 3);
-    const safe = isEn()
-      ? `${M.site.name} works entirely in your browser: the document is processed by your phone or computer and is never sent to a server. It also works offline after the first visit and needs no sign-up.`
-      : `${M.site.name} lavora interamente nel browser: il documento viene elaborato dal tuo telefono o computer e non viene mai inviato a un server. Funziona anche senza connessione dopo la prima visita e non richiede registrazione.`;
     return `<main class="wrap" data-cat="${t.cat}">
   ${crumbs(toolCrumbs(t))}
   <div class="tool-head">${icon(t)}<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p>
@@ -297,16 +290,15 @@
   ${privacyBadge(t)}
   ${isStatic() ? toolFrame(t) : toolApp(slug)}
   ${c.see && tool(c.see[0]) ? `<p class="see-also">${esc(c.see[1])} <a href="${href(c.see[0])}">${esc(tool(c.see[0]).name)} →</a></p>` : ""}
-  ${adSlot("tool")}
   <aside class="ad-side-wrap">${adSlot("side")}</aside>
   ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
-    ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+    ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}
+    ${(c.more || []).map((m) => `<h3>${esc(m.h)}</h3>${m.p.map((x) => `<p>${esc(x)}</p>`).join("")}${m.li ? `<ul>${m.li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`).join("")}</section>` : ""}
   <section class="content">
-    <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      <h3 style="margin-top:28px">${T("I tuoi file restano tuoi")}</h3>
-      <p class="muted" style="margin-top:8px;max-width:60ch">${safe}</p></div>
-    <div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+    <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
+    ${faq.length ? `<div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>` : ""}
   </section>
+  ${adSlot("tool")}
   ${guides.length ? `<section class="cat"><h2>${T("Guide utili")}</h2><div class="grid">${guides.map(guideCard).join("")}</div></section>` : ""}
   ${related.length ? `<section class="cat"><h2>${T("Altri strumenti")}</h2><div class="grid">${related.map(card).join("")}</div></section>` : ""}
 </main>`;
@@ -378,19 +370,19 @@
 </article></main>`;
     return `<main class="wrap">${top}<article class="prose">
   <h1>Chi siamo</h1>
-  <p class="lead">Strumenti PDF semplici, gratuiti e privati, che funzionano nel tuo browser, senza registrazione e senza caricare i tuoi file.</p>
+  <p class="lead">Strumenti PDF semplici, gratuiti e privati, che funzionano nel browser del tuo PC o telefono, senza registrazione e senza caricare i tuoi file.</p>
   <h2>Com'è nato</h2>
-  <p>Mia moglie Cristiana mi aveva chiesto come fare per lavorare con i PDF. Così ho chiesto a Claude, l'assistente di intelligenza artificiale di Anthropic, di aiutarmi a mettere su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo, senza inviare i file da nessuna parte. Il sito è dedicato a lei.</p>
+  <p>Il sito è dedicato a mia moglie Cristiana. Mi aveva chiesto come fare per lavorare con alcuni PDF che le servivano per il lavoro. Così con l'aiuto di Claude, l'assistente di intelligenza artificiale di Anthropic, ho messo su facilepdf.it: una raccolta di strumenti semplici che fanno tutto sul tuo dispositivo senza inviare i file su Internet.</p>
   <h2>Cosa vogliamo fare</h2>
   <p>Rendere facili le incombenze con i PDF che capitano a tutti: un modulo da firmare, un documento troppo pesante per un portale o per la PEC, delle foto da trasformare in PDF, pagine da unire o dividere. Oggi gli strumenti sono ${n}, in italiano e in inglese, con guide per i problemi più comuni.</p>
   <h2>Prima di tutto la privacy</h2>
-  <p>La maggior parte dei servizi PDF online carica i tuoi documenti sui propri server. FacilePDF fa il contrario: ogni strumento funziona <strong>dentro il tuo browser</strong>, usando il tuo telefono o computer. In più gli strumenti girano in un'area separata del sito, dove non si carica nessuna pubblicità né codice di terzi e nessuna connessione verso altri siti è permessa. La pagina <a href="${ihref("security")}">Sicurezza</a> spiega come funziona e come verificarlo da solo.</p>
+  <p>La maggior parte dei servizi PDF online carica i tuoi documenti sui propri server. FacilePDF fa il contrario: ogni strumento funziona nel browser del tuo telefono o computer. Inoltre gli strumenti girano in un'area separata del sito, dove non viene caricata alcuna pubblicità né codice di terzi e connessione verso altri siti non sono permesse. La pagina <a href="${ihref("security")}">Sicurezza</a> spiega come funziona e come verificarlo da solo.</p>
   <h2>Codice aperto</h2>
-  <p>Il codice del sito è <a href="${SOURCE}" rel="noopener">pubblico su GitHub</a>: chiunque può controllare cosa fa. Si basa su librerie open source molto diffuse: pdf.js, pdf-lib, qpdf e Tesseract.</p>
+  <p>Il codice del sito è <a href="${SOURCE}" rel="noopener">pubblicato su GitHub</a>: chiunque può controllare come funziona. Si basa su librerie open source molto diffuse: pdf.js, pdf-lib, qpdf e Tesseract.</p>
   <h2>Gratis, senza registrazione</h2>
-  <p>Niente account, niente limiti giornalieri e nessuna filigrana sui tuoi file.</p>
+  <p>Nessun account richiesto, nessun limite giornaliero e nessuna filigrana sui tuoi file.</p>
   <h2>Perché c'è la pubblicità</h2>
-  <p>La pubblicità serve come contributo per pagare l'abbonamento a Claude, con cui il sito è stato costruito e continua a essere migliorato. Gli annunci compaiono nelle pagine del sito, mai nell'area dove apri i file.</p>
+  <p>Con la pubblicità spero di pagare almeno in parte l'abbonamento a Claude, con cui il sito è stato costruito e continua a essere mantenuto. Gli annunci compaiono nelle pagine del sito, ma mai nell'area dove apri i file.</p>
   <h2>Scrivici</h2>
   <p>Idee, problemi o uno strumento che vorresti? <a href="${ihref("contact")}">Contattaci</a>.</p>
 </article></main>`;
@@ -524,20 +516,20 @@
 </article></main>`;
     return `<main class="wrap">${top}<article class="prose">
   <h1>Sicurezza e privacy: i tuoi file non lasciano il dispositivo</h1>
-  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia fino ai loro server, viene elaborato lì e poi torna indietro. FacilePDF funziona in modo diverso. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
+  <p>La maggior parte dei servizi PDF online ti chiede di <strong>caricare</strong> il documento: il file viaggia su Internet fino ai loro server, viene elaborato e poi torna indietro. FacilePDF funziona diversamente. Ogni strumento lavora <strong>dentro il tuo browser</strong>, usando il processore del tuo telefono o computer. Il tuo PDF non viene mai inviato a noi né a nessun altro.</p>
   <h2>Come funziona</h2>
   <ol>
-    <li>Quando apri uno strumento, il browser scarica la pagina e il motore PDF (librerie open source come pdf.js, pdf-lib, qpdf e Tesseract), come per qualsiasi pagina web. Lo strumento vero e proprio si carica in un'area separata e isolata (vedi sotto).</li>
-    <li>Quando scegli un file, il browser lo legge <strong>in locale</strong>. Non viene inviato su Internet.</li>
+    <li>Quando apri uno strumento, il browser scarica la pagina e il motore PDF (librerie open source come pdf.js, pdf-lib, qpdf e Tesseract), come per qualsiasi pagina web. Lo strumento vero e proprio si carica in un'area separata e isolata.</li>
+    <li>Quando scegli un file, il browser lo legge <strong>in locale</strong> e non viene inviato su Internet.</li>
     <li>Il risultato viene creato sul tuo dispositivo e salvato con «Scarica». Quando chiudi la pagina, da noi non resta nulla, perché nulla ci è mai arrivato.</li>
   </ol>
   <h2>L'area di lavoro è isolata</h2>
-  <p>In una pagina strumento, la parte in cui scegli il file, lo elabori e scarichi il risultato è un riquadro servito da un indirizzo separato, <strong>${TOOLS_HOST}</strong>. Il resto della pagina (testi, guide, pubblicità) arriva da facilepdf.it. Questa separazione dà due garanzie:</p>
+  <p>In una pagina strumento, la parte del sito in cui scegli il file, lo elabori e scarichi il risultato è un riquadro servito da un indirizzo separato, <strong>${TOOLS_HOST}</strong>. Il resto della pagina (testi, guide, pubblicità) arriva da facilepdf.it. Questa separazione dà due garanzie:</p>
   <ul>
-    <li><strong>La pagina non può guardare dentro lo strumento.</strong> I browser impediscono a uno script di un sito di leggere il contenuto di un riquadro di un altro sito (la regola detta <em>same-origin policy</em>). Quindi nessuno script della pagina, nemmeno quelli della pubblicità, può leggere il file che apri.</li>
-    <li><strong>Lo strumento non può inviare nulla all'esterno.</strong> L'area di lavoro ha una regola di sicurezza severa (<em>Content Security Policy</em>): può eseguire solo il codice di FacilePDF, non carica nulla da altri siti e le è vietata qualunque connessione verso indirizzi diversi da ${TOOLS_HOST}. Lì non gira nessuna pubblicità né codice di terzi.</li>
+    <li>I browser impediscono a uno script di un sito di leggere il contenuto di un riquadro di un altro sito (la regola detta <em>same-origin policy</em>). Quindi nessuno script della pagina, nemmeno quelli della pubblicità, può leggere il file che apri.</li>
+    <li><strong>Lo strumento non può inviare nulla all'esterno</strong> dato che l'area di lavoro ha una regola di sicurezza severa (<em>Content Security Policy</em>): può eseguire solo il codice di FacilePDF, non carica nulla da altri siti e le è vietata qualunque connessione verso indirizzi diversi da ${TOOLS_HOST}. Lì non gira nessuna pubblicità né codice di terzi.</li>
   </ul>
-  <p>Gli utenti esperti possono verificarlo: negli strumenti per sviluppatori del browser, il pannello <em>Rete</em> mostra la regola nell'intestazione <code>Content-Security-Policy</code> della pagina di ${TOOLS_HOST}.</p>
+  <p>Puoi verificare facilmente con gli strumenti per sviluppatori del browser: il pannello <em>Rete</em> mostra la regola nell'intestazione <code>Content-Security-Policy</code> della pagina di ${TOOLS_HOST}.</p>
   <h2>Verificalo da solo, in modalità aereo</h2>
   <p>Non devi fidarti sulla parola:</p>
   <ol>
@@ -545,7 +537,7 @@
     <li>Attiva la <strong>modalità aereo</strong>, oppure scollega il Wi-Fi.</li>
     <li>Scegli il file e usa lo strumento: funziona lo stesso, perché non ha bisogno di inviare nulla.</li>
   </ol>
-  <p class="muted">Il riconoscimento del testo (OCR), Proteggi/Sblocca PDF e gli strumenti HEIC scaricano il loro motore al primo utilizzo; dopo funzionano anche offline.</p>
+  <p class="muted">Il riconoscimento del testo (OCR), Proteggi/Sblocca PDF e gli strumenti HEIC scaricano il loro motore al primo utilizzo e poi funzionano anche offline.</p>
   <h2>Cosa non facciamo</h2>
   <ul>
     <li>Non riceviamo, non conserviamo e non leggiamo i tuoi documenti.</li>
@@ -606,5 +598,5 @@
 </main>`;
   }
 
-  window.PDFACILE_VIEWS = { security, securityFaq, toolFaq, about, contact, terms, notFound, ihref, INFO, lang, isEn, withLang, site, allTools, toolByPath, catName, phref, altHref, GUIDE_PAIRS, guide, ghref, guidesIndex, guidePage, toolCrumbs, guideCrumbs, adsOn, adSlot, toolApp, framePath, ICONS, LOGO, esc, href, tool, icon, header, footer, home, toolPage, privacy, card, listed, byPopularity, countLabel };
+  window.PDFACILE_VIEWS = { TOOLS_HOST, SITE_HOST, security, securityFaq, toolFaq, about, contact, terms, notFound, ihref, INFO, lang, isEn, withLang, site, allTools, toolByPath, catName, phref, altHref, GUIDE_PAIRS, guide, ghref, guidesIndex, guidePage, toolCrumbs, guideCrumbs, adsOn, adSlot, toolApp, framePath, ICONS, LOGO, esc, href, tool, icon, header, footer, home, toolPage, privacy, card, listed, byPopularity, countLabel };
 })();

@@ -22,28 +22,26 @@ window.PDFACILE = {
       slug: "unisci-pdf", next: ["pdf-in-pdfa"], cat: "organizza", icon: "merge",
       libs: ["sortable"], kw: "unire combinare accorpare mettere insieme più file allegati",
       name: "Unisci PDF",
-      short: "Combina più PDF in un unico file, nell'ordine che vuoi.",
+      short: "Combina più PDF in un unico file nell'ordine che vuoi.",
       title: "Unire PDF online gratis, senza caricare i file | FacilePDF",
       desc: "Unire PDF gratis e senza registrazione: combina più PDF in un unico file, nell'ordine che vuoi. Privato e sicuro: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: true, action: "Unisci PDF",
       steps: ["Scegli o trascina i PDF da unire.", "Trascina le schede per cambiare l'ordine.", "Premi «Unisci PDF» e scarica il file."],
       faq: [
         ["C'è un limite al numero di file?", "No. Il limite pratico è la memoria del tuo dispositivo: su un telefono recente si uniscono senza problemi decine di file."],
-        ["I file vengono caricati su un server?", "No. L'unione avviene nel tuo browser e i file non vengono inviati a nessuno."],
       ],
     },
     {
       slug: "dividi-pdf", cat: "organizza", icon: "split",
       libs: ["zip"], kw: "dividere separare spezzare suddividere intervalli",
       name: "Dividi PDF",
-      short: "Separa un PDF in più file: per intervalli, ogni N pagine o pagina per pagina.",
+      short: "Separa un PDF in più file.",
       title: "Dividere PDF gratis senza caricarlo online | FacilePDF",
       desc: "Dividere un PDF in più file gratis. Privato e sicuro: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: false, action: "Dividi PDF",
       steps: ["Scegli il PDF da dividere.", "Indica come dividerlo: per intervalli (es. 1-3, 4-10), ogni N pagine o una pagina per file.", "Scarica i file, raccolti in un archivio ZIP."],
       faq: [
         ["Come scrivo gli intervalli?", "Separa gli intervalli con una virgola: «1-3, 4, 5-12» crea tre file. Puoi usare anche numeri singoli."],
-        ["Ottengo un file solo o tanti file?", "Se il risultato è un solo PDF lo scarichi direttamente, altrimenti i PDF arrivano in un archivio ZIP."],
       ],
     },
     {
@@ -68,9 +66,7 @@ window.PDFACILE = {
       desc: "Riordinare le pagine di un PDF trascinandole. Privato e sicuro: il file non viene caricato su nessun server.",
       accept: "application/pdf", multiple: false, action: "Salva PDF",
       steps: ["Scegli il PDF.", "Trascina le pagine per riordinarle; usa i pulsanti su ogni pagina per ruotarla o eliminarla.", "Premi «Salva PDF» e scarica il risultato."],
-      faq: [
-        ["Posso annullare un'eliminazione?", "Sì: finché non salvi, premi «Ripristina» per tornare all'ordine originale."],
-      ],
+      faq: [],
     },
     {
       slug: "ruota-pdf", cat: "organizza", icon: "rotate",
@@ -82,7 +78,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Salva PDF",
       steps: ["Scegli il PDF.", "Ruota tutte le pagine con i pulsanti, tocca le singole pagine, oppure scegli un angolo libero per raddrizzare una scansione storta.", "Premi «Salva PDF»."],
       faq: [
-        ["La rotazione riduce la qualità?", "No. La rotazione cambia solo l'orientamento della pagina, il contenuto resta identico."],
         ["Posso ruotare di pochi gradi?", "Sì, con «Angolo libero» (da −180° a 180°, anche mezzi gradi): serve a raddrizzare una scansione storta. Puoi rimpicciolire la pagina per non tagliarne gli angoli."],
       ],
     },
@@ -96,7 +91,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: true, action: "Riordina pagine",
       steps: ["Scegli il PDF scansionato (prima i fronti, poi i retri) oppure i due PDF con fronti e retri.", "Indica se i retri sono in ordine inverso, come succede girando il blocco di fogli nello scanner.", "Premi «Riordina pagine» e scarica il PDF in ordine."],
       faq: [
-        ["Perché i retri sono in ordine inverso?", "Con uno scanner che legge un solo lato, dopo i fronti giri il blocco di fogli e lo rimetti nell'alimentatore: così il primo retro letto è quello dell'ultimo foglio. Con l'opzione attiva FacilePDF lo rimette al posto giusto."],
         ["Posso alternare più di due PDF?", "Sì: le pagine si alternano prendendo la prima di ogni file, poi la seconda di ogni file, e così via."],
       ],
     },
@@ -125,7 +119,6 @@ window.PDFACILE = {
       steps: ["Scegli il PDF.", "Scegli quante pagine per foglio, il formato del foglio e l'ordine.", "Premi «Crea PDF» e stampa il nuovo file."],
       faq: [
         ["Il testo resta leggibile e selezionabile?", "Sì. Le pagine vengono rimpicciolite ma non trasformate in immagini: il testo resta nitido e selezionabile."],
-        ["Qual è la scelta migliore per le slide?", "Con slide orizzontali, 2 o 6 per foglio su A4 danno pagine grandi e leggibili; l'orientamento automatico sceglie la disposizione con le pagine più grandi."],
       ],
     },
     {
@@ -143,7 +136,7 @@ window.PDFACILE = {
       ],
     },
     {
-      slug: "elimina-pagine", cat: "organizza", icon: "deletepages", home: false,
+      slug: "elimina-pagine", cat: "organizza", icon: "deletepages", home: false, index: true, // frequent search: stays on Google
       kw: "eliminare cancellare togliere rimuovere pagine pagina",
       name: "Elimina pagine",
       short: "Togli le pagine che non servono da un PDF.",
@@ -152,7 +145,6 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Elimina pagine",
       steps: ["Scegli il PDF.", "Tocca le pagine da eliminare, oppure scrivi i numeri (es. 2, 5-7).", "Premi «Elimina pagine» e scarica il PDF senza quelle pagine."],
       faq: [
-        ["Il PDF originale viene modificato?", "No: viene creato un nuovo file senza le pagine scelte, l'originale resta com'è."],
         ["Posso eliminare tutte le pagine pari o dispari?", "Sì, con i pulsanti «Pari» e «Dispari»: utile quando una scansione fronte-retro contiene retri bianchi."],
       ],
     },

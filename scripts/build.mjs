@@ -62,9 +62,12 @@ const breadcrumbLd = (items) => ({
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: SITE + it.url })),
 });
 const sitemap = []; // {loc, alt: {it, en}}
+// Variants (home: false) have little text of their own: kept out of Google ("noindex, follow") and of the
+// sitemap until their page is enriched; then mark them `index: true` in meta.js.
+const indexed = (t) => t.home !== false || t.index === true;
 
 /** One HTML page. `path` is the site-relative URL ("/" or "/x/"); kind/id identify it for the language switch. */
-function page({ lang, url, kind, id, title, description, body, scripts, jsonld, og = "home", type = "website" }) {
+function page({ lang, url, kind, id, title, description, body, scripts, jsonld, og = "home", type = "website", noindex = false }) {
   setLang(lang);
   const img = ogImage(og);
   const other = lang === "en" ? "it" : "en";
@@ -72,7 +75,7 @@ function page({ lang, url, kind, id, title, description, body, scripts, jsonld, 
   // hreflang only when the other language has the same page.
   const paired = kind !== "guide" || (lang === "it" ? V.GUIDE_PAIRS[id] : Object.values(V.GUIDE_PAIRS).includes(id));
   const alt = paired ? { [lang]: url, [other]: otherUrl } : { [lang]: url };
-  sitemap.push({ loc: url, alt });
+  if (!noindex) sitemap.push({ loc: url, alt });
   const altLinks = Object.entries(alt).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join("\n")
     + (alt.it ? `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alt.it}">` : "");
   const html = `<!doctype html>
@@ -84,7 +87,7 @@ function page({ lang, url, kind, id, title, description, body, scripts, jsonld, 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${url}">
 ${altLinks}
-<meta name="theme-color" content="#1f45d1">
+${noindex ? `<meta name="robots" content="noindex, follow">\n` : ""}<meta name="theme-color" content="#1f45d1">
 <link rel="manifest" href="${lang === "en" ? "/en/manifest.webmanifest" : "/manifest.webmanifest"}">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -102,7 +105,7 @@ ${altLinks}
 ${V.adsOn() ? `<meta name="google-adsense-account" content="${esc(W.PDFACILE_ADS.client)}">\n` : ""}<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset("assets/css/style.css")}">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(Array.isArray(jsonld) ? jsonld.filter(Boolean) : jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
 ${V.header(kind, id)}
@@ -166,12 +169,13 @@ for (const lang of ["it", "en"]) {
     page({
       lang, url, kind: "tool", id, title: t.title, description: t.desc || t.short, og: en ? `en-${t.path}` : id,
       body: V.toolPage(id),
+      noindex: !indexed(t),
       // The tool page itself only shows the frame: the PDF libraries and the tool code load in the frame.
       scripts: BASE_JS(lang),
       jsonld: [
         { "@context": "https://schema.org", "@type": "WebApplication", name: `${t.name} – ${M.site.name}`, url: SITE + url, applicationCategory: "UtilitiesApplication", operatingSystem: en ? "Any (web browser)" : "Qualsiasi (browser)", inLanguage: lang, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } },
         breadcrumbLd(V.toolCrumbs(t)),
-        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: V.toolFaq(id).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        V.toolFaq(id).length && { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: V.toolFaq(id).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ],
     });
     framePage(lang, id);
@@ -280,9 +284,12 @@ const EN_FRAMES = M.tools.map((t) => V.framePath(t.slug));
 setLang("it");
 const IT_FRAMES = M.tools.map((t) => V.framePath(t.slug));
 const libFiles = [...Object.values(LIBS).map((l) => "/" + l), "/assets/vendor/pdf.worker.min.mjs"];
-function serviceWorker(precache, { share, home }) {
+/** Service worker. `precache` is downloaded at install: kept small (home and shared files). Every other page and file is
+ *  kept the first time it is used: pages and assets loaded before the worker took control are sent by core.js
+ *  ("keep" message). `versionOf` also lists files that are not precached, so the cache name changes when they do. */
+function serviceWorker(precache, { share, home, versionOf = [] }) {
   precache = [...new Set(precache)]; // duplicates would make the whole install fail
-  const version = crypto.createHash("sha1").update(precache.join()).digest("hex").slice(0, 10);
+  const version = crypto.createHash("sha1").update(precache.concat(versionOf).join()).digest("hex").slice(0, 10);
   return `// Generated by scripts/build.mjs
 const CACHE = "pdfacile-${share ? "" : "tools-"}${version}";
 const PRECACHE = ${JSON.stringify(precache)};
@@ -292,6 +299,20 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   // Old versions of this worker's own cache only (the two workers can share an origin in local tests).
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && ${share ? `k.startsWith("pdfacile-") && !k.startsWith("pdfacile-tools-")` : `k.startsWith("pdfacile-tools-")`}).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+// The page that registered the worker sends what it loaded before the worker controlled it: keep it for offline use.
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (!d.page && !d.assets) return;
+  const keys = [];
+  if (typeof d.page === "string" && d.page.startsWith("/")) keys.push([d.page, d.page]);
+  for (const a of d.assets || []) {
+    let u;
+    try { u = new URL(a, location.origin); } catch (err) { continue; }
+    if (u.origin === location.origin && u.pathname.startsWith("/assets/")) keys.push([u.href, u.href]);
+  }
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(keys.slice(0, 60).map(([key, src]) =>
+    c.match(key).then((hit) => hit || fetch(src).then((res) => (res.ok ? c.put(key, res) : null))).catch(() => null)))));
 });
 ${share ? `function putHandoff(items) {
   return new Promise((res, rej) => {
@@ -362,10 +383,12 @@ write("strumento/scarica/index.html", `<!doctype html>
 `);
 
 // Main site: pages and the scripts they use.
-write("sw.js", serviceWorker(["/", ...M.tools.map((t) => `/${t.slug}/`), ...EN_PAGES, ...OWN.map(asset)], { share: true, home: true }));
+// Only the two home pages are downloaded in advance: each other page is kept when it's visited.
+write("sw.js", serviceWorker(["/", "/en/", ...OWN.map(asset)], { share: true, home: true }));
 // Tools origin: the work areas, the PDF libraries and the tools' code (small files: every tool works offline after the
 // first visit; heavy engines such as OCR or HEIC are cached on first use).
-write("strumento/sw.js", serviceWorker([...IT_FRAMES, ...EN_FRAMES, ...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset(TOOL_KIT), ...TOOL_FILES.map(asset), ...libFiles], { share: false, home: false }).replace('const PRECACHE = [', `const PRECACHE = ["/strumento/scarica/", "${asset("assets/js/save.js")}", `));
+// A tool's work area, its code and its libraries are kept the first time that tool is opened (not all 73 in advance).
+write("strumento/sw.js", serviceWorker([...OWN.filter((f) => !f.includes("ads-config")).map(asset), asset(TOOL_KIT)], { share: false, home: false, versionOf: [...IT_FRAMES, ...EN_FRAMES, ...TOOL_FILES.map(asset), ...libFiles.map((f) => f + "?" + hash(f.slice(1)))] }).replace('const PRECACHE = [', `const PRECACHE = ["/strumento/scarica/", "${asset("assets/js/save.js")}", `));
 
 // ads.txt and security headers depend on whether AdSense is configured.
 const ADS = sandbox.window.PDFACILE_ADS || {};
@@ -441,4 +464,4 @@ ${CDN.map((s) => `<script src="${s}"></script>`).join("\n")}
 ${own.map((s) => `<script src="${s}?v=${hash(s)}"></script>`).join("\n")}
 `);
 
-console.log(`Built ${sitemap.length} pages (${M.tools.length} tools × 2 languages) for ${SITE}`);
+console.log(`Built ${M.tools.length} tools × 2 languages for ${SITE}; ${sitemap.length} pages in the sitemap`);

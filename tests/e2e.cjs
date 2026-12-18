@@ -795,8 +795,9 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
     const og = await page.$eval('meta[property="og:image"]', (m) => m.content);
     const about = await page.$eval(".about", (a) => a.textContent.split(/\s+/).length).catch(() => 0);
     results.push([crumbs === "Home › Ottimizza e ripara › Comprimi PDF" && ld.includes("BreadcrumbList") && og.endsWith("/og/comprimi-pdf.png") && about > 120 ? "OK " : "ERR", "SEO pagina strumento", `${crumbs} · og ${og.split("/").pop()} · testo ${about} parole`]);
-    const adBox = await page.$eval(".ad-tool", (a) => [a.hidden, Math.round(a.getBoundingClientRect().height)]).catch(() => null);
-    results.push([adBox && !adBox[0] && adBox[1] >= 290 ? "OK " : "ERR", "spazio annuncio riservato", adBox ? `${adBox[1]} px prima del caricamento` : "assente"]);
+    // Until Google delivers an ad the slot stays folded (no empty labelled box) but keeps its width, after the page text.
+    const adBox = await page.$eval(".ad-tool", (a) => [a.hidden, Math.round(a.getBoundingClientRect().height), Math.round(a.getBoundingClientRect().width), !!(a.previousElementSibling && a.previousElementSibling.matches("section.content"))]).catch(() => null);
+    results.push([adBox && !adBox[0] && adBox[1] === 0 && adBox[2] > 200 && adBox[3] ? "OK " : "ERR", "spazio annuncio chiuso finché vuoto", adBox ? `${adBox[1]} px di altezza, ${adBox[2]} px di larghezza, ${adBox[3] ? "dopo il testo" : "NON dopo il testo"}` : "assente"]);
     await page.close();
   }
 
@@ -919,6 +920,28 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
     const ok = got.length === 12 && !got.some((x) => x.includes("✗")) && optout === 1 && mail === "mailto:info@facilepdf.it" && /noindex/.test(nf) && /Pagina non trovata/.test(nf);
     results.push([ok ? "OK " : "ERR", "pagine informative", `${got.length} link del piè di pagina funzionanti, opt-out pubblicità ${optout ? "sì" : "no"}, email ${mail}, 404 ${/noindex/.test(nf) ? "sì" : "no"}${got.some((x) => x.includes("✗")) ? " · " + got.join(" ") : ""}`]);
     await page.close();
+  }
+
+  // A normal page opened on the tools' address: no advertising code, and it goes back to facilepdf.it.
+  {
+    const c = await browser.newContext();
+    const ads = [];
+    await c.route("**/*", (route) => {
+      const u = new URL(route.request().url());
+      if (/googlesyndication|doubleclick|fundingchoices|google\.com/.test(u.hostname)) { if ((route.request().headers().referer || "").includes("strumenti.facilepdf.it")) ads.push(u.hostname); return route.abort(); }
+      if (u.hostname !== "facilepdf.it" && u.hostname !== "strumenti.facilepdf.it") return route.abort();
+      let p = decodeURIComponent(u.pathname);
+      if (p.endsWith("/")) p += "index.html";
+      const f = path.join(PUB, p);
+      if (!f.startsWith(PUB) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: "" });
+      route.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) });
+    });
+    const page = await c.newPage();
+    await page.goto("https://strumenti.facilepdf.it/unisci-pdf/?x=1");
+    await page.waitForURL("https://facilepdf.it/**", { timeout: 10000 }).catch(() => {});
+    const landed = page.url();
+    await c.close();
+    results.push([landed === "https://facilepdf.it/unisci-pdf/?x=1" && !ads.length ? "OK " : "ERR", "pagina sul dominio strumenti", `→ ${landed}, codice pubblicitario ${ads.length ? "caricato (" + ads.join(" ") + ")" : "non caricato"}`]);
   }
 
   for (const r of results) console.log(r.join("  "));

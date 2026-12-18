@@ -7,12 +7,6 @@ window.PDFACILE_CONTENT = {
       "Unire PDF serve ogni volta che devi consegnare più documenti come un file solo: una domanda con i suoi allegati, le scansioni di un contratto fatte una pagina alla volta, le ricevute di un rimborso spese. Con FacilePDF scegli i file, li metti nell'ordine giusto trascinandoli e scarichi un unico PDF.",
       "L'unione avviene nel tuo browser: i documenti non vengono caricati su un server, quindi puoi unire anche file riservati come buste paga, referti o documenti d'identità. Testo, immagini, link e qualità delle pagine restano quelli originali.",
     ],
-    uses: [
-      "Allegare a una domanda (bandi, concorsi, iscrizioni) tutti i documenti in un solo PDF, come richiesto da molti portali.",
-      "Rimettere insieme le pagine di un documento scansionato una alla volta.",
-      "Raccogliere fatture o ricevute del mese in un file unico per il commercialista.",
-      "Preparare un unico PDF da inviare via PEC al posto di tanti allegati.",
-    ],
     faq: [
       ["Posso unire PDF dal telefono?", "Sì. Apri la pagina dal browser del telefono, scegli i file da «File» o da Google Drive e trascina le schede per ordinarle. Su Android puoi anche installare FacilePDF come app."],
       ["Il PDF unito perde qualità?", "No. Le pagine vengono copiate così come sono, senza ricomprimere immagini o testo."],
@@ -21,25 +15,14 @@ window.PDFACILE_CONTENT = {
   "dividi-pdf": {
     h: "Dividere un PDF: a cosa serve",
     intro: [
-      "Dividere un PDF è utile quando un solo file contiene documenti diversi, o quando un portale accetta allegati di poche pagine o di peso limitato. Con FacilePDF puoi separare il PDF per intervalli di pagine (ad esempio 1-3, 4-10), in blocchi di N pagine o in un file per ogni pagina.",
+      "Dividere un PDF è utile quando un solo file contiene documenti diversi, o quando un portale accetta allegati di poche pagine o di peso limitato oppure quando devi dividere un file pesante per inviarlo con più email. Con FacilePDF puoi separare il PDF per intervalli di pagine (ad esempio 1-3, 4-10), in blocchi di N pagine o in un file per ogni pagina.",
       "Se ottieni più file, li scarichi tutti insieme in un archivio ZIP oppure uno alla volta. La divisione avviene nel browser e il documento originale non viene modificato.",
-    ],
-    uses: [
-      "Separare i documenti scansionati tutti insieme in un unico PDF (carta d'identità, codice fiscale, certificati).",
-      "Spezzare un PDF troppo pesante in più parti da inviare in email diverse.",
-      "Estrarre i capitoli di un libro o di una dispensa in file separati.",
-      "Dividere un estratto conto o un registro in file mensili.",
-    ],
-    faq: [
-      ["Posso dividere un PDF in parti uguali?", "Sì: scegli «Ogni N pagine» e indica quante pagine mettere in ogni file. L'ultimo file contiene le pagine rimanenti."],
-      ["Come apro il file ZIP?", "Su Android e iPhone basta toccarlo nell'app File; su computer fai doppio clic. Dentro trovi i PDF separati."],
     ],
   },
   "estrai-pagine": {
     h: "Estrarre pagine da un PDF: a cosa serve",
     intro: [
-      "Estrarre pagine da un PDF significa creare un nuovo file con solo le pagine che ti servono: la pagina firmata di un contratto, il riepilogo di una relazione, un singolo modulo da un fascicolo. Tocca le pagine da tenere oppure scrivi i numeri, ad esempio 1, 3, 5-7.",
-      "Puoi anche salvare ogni pagina scelta come file separato. Il PDF originale resta com'è e niente viene caricato su un server.",
+      "Estrarre pagine da un PDF per creare un nuovo file con solo le pagine che ti servono: la pagina firmata di un contratto, il riepilogo di una relazione, un singolo modulo da un fascicolo. Clicca o tocca sulle pagine da tenere oppure scrivi i numeri, ad esempio 1, 3, 5-7.",
     ],
     uses: [
       "Inviare solo la pagina firmata di un documento lungo.",
@@ -53,31 +36,13 @@ window.PDFACILE_CONTENT = {
   "organizza-pdf": {
     h: "Riordinare, ruotare ed eliminare le pagine di un PDF",
     intro: [
-      "Con «Organizza pagine» vedi tutte le pagine del PDF in miniatura e le sistemi come vuoi: trascinale per cambiare l'ordine, ruotale se sono storte, eliminale se non servono. Finché non salvi puoi ripristinare l'originale con un tocco.",
-      "È lo strumento giusto per mettere in ordine una scansione disordinata o togliere pagine bianche e duplicate prima di inviare un documento.",
-    ],
-    uses: [
-      "Rimettere in ordine pagine scansionate al contrario o mescolate.",
-      "Eliminare pagine bianche, copertine o pagine duplicate.",
-      "Raddrizzare le pagine in orizzontale di una scansione.",
-    ],
-    faq: [
-      ["Funziona con il touch?", "Sì: sul telefono tieni premuta una pagina per un attimo e trascinala nella nuova posizione."],
+      "Con «Organizza pagine» vedi tutte le pagine del PDF in miniatura e le sistemi come vuoi: trascinale per cambiare l'ordine, ruotale se sono storte, eliminale se non servono. Finché non salvi puoi ripristinare l'originale.",
     ],
   },
   "ruota-pdf": {
     h: "Ruotare un PDF: a cosa serve",
     intro: [
-      "Capita spesso che una scansione o un PDF fatto col telefono abbia pagine girate di lato o a testa in giù. Con «Ruota PDF» giri tutte le pagine insieme oppure tocchi solo quelle storte, che ruotano di 90° a ogni tocco.",
-      "La rotazione cambia solo l'orientamento con cui la pagina viene mostrata: il contenuto, la qualità e il testo selezionabile restano identici.",
-    ],
-    uses: [
-      "Raddrizzare una scansione fatta con il foglio girato.",
-      "Mettere in orizzontale tabelle e grafici stampati in verticale.",
-      "Sistemare un PDF prima di stamparlo o allegarlo a una domanda.",
-    ],
-    faq: [
-      ["La rotazione resta salvata?", "Sì: il PDF che scarichi si apre già con le pagine dritte in qualsiasi lettore."],
+      "Con Ruota PDF giri tutte le pagine insieme oppure tocchi solo quelle storte, che ruotano di 90° a ogni tocco; il contenuto, la qualità e il testo selezionabile restano identici.",
     ],
   },
   "comprimi-pdf": {
@@ -301,17 +266,46 @@ window.PDFACILE_CONTENT = {
   "compila-moduli-pdf": {
     h: "Compilare un modulo PDF",
     intro: [
-      "Molti moduli PDF (domande, autocertificazioni, moduli di iscrizione) hanno campi compilabili. FacilePDF li elenca tutti: caselle di testo, caselle da spuntare, menu a tendina e scelte multiple. Li compili come un normale modulo web e scarichi il PDF compilato.",
+      "Molti moduli PDF (domande, autocertificazioni, deleghe, moduli di iscrizione) hanno campi compilabili. FacilePDF li elenca tutti: caselle di testo, caselle da spuntare, menu a tendina e scelte multiple. Li compili come un normale modulo web e scarichi il PDF compilato, senza stamparlo né riscriverlo a mano.",
       "Se il modulo controlla i dati (numeri, date, codice fiscale, partita IVA, IBAN) o calcola dei totali, FacilePDF fa lo stesso mentre scrivi, con il proprio codice e senza eseguire gli script del PDF. I campi firma si possono lasciare vuoti per la firma digitale o firmare a mano.",
       "Attiva «Blocca i valori» se chi riceve il documento non deve poterli modificare. Se il PDF non ha campi compilabili (ad esempio è una scansione), lo strumento te lo dice.",
     ],
     uses: [
-      "Compilare un modulo di domanda o di iscrizione senza stamparlo.",
-      "Compilare un'autocertificazione e poi firmarla con «Firma PDF».",
-      "Preparare più copie dello stesso modulo con dati diversi.",
+      "Compilare un modulo di domanda o di iscrizione (scuola, comune, associazione, palestra) senza stamparlo.",
+      "Compilare un'autocertificazione o una delega e poi firmarla con «Firma PDF».",
+      "Preparare più copie dello stesso modulo con dati diversi, ad esempio per ogni figlio o dipendente.",
+      "Riempire un modulo dal telefono quando non hai una stampante a portata di mano.",
+    ],
+    more: [
+      {
+        h: "Capire se un modulo è compilabile",
+        p: [
+          "Un modulo è compilabile se chi l'ha preparato ha inserito dei campi: aprendolo in un lettore PDF, cliccando su una riga compare il cursore. Molti moduli di enti pubblici, scuole e banche sono fatti così. Se invece il PDF è la scansione di un foglio, o un documento esportato da Word senza campi, non c'è niente da compilare: FacilePDF te lo dice subito.",
+          "In quel caso hai due strade: «Firma PDF» per aggiungere firma, data e testo libero sopra la pagina, oppure «Crea modulo PDF» per aggiungere tu i campi e poi compilarli.",
+        ],
+      },
+      {
+        h: "Problemi comuni",
+        p: [],
+        li: [
+          "Il modulo mostra solo «Attendere…» o una pagina vuota: è un modulo XFA, un vecchio formato di Adobe che funziona solo in Adobe Acrobat Reader. Se FacilePDF non trova campi, compilalo con Acrobat Reader sul computer.",
+          "Il modulo è protetto da password: se conosci la password, toglila prima con «Sblocca PDF».",
+          "Un valore viene segnato come non valido: il modulo prevede un formato preciso (ad esempio un codice fiscale di 16 caratteri o una data gg/mm/aaaa). Correggilo prima di salvare, perché chi riceve il modulo potrebbe scartarlo.",
+          "Il modulo è firmato digitalmente: compilarlo cambia il file e la firma digitale non risulta più valida. FacilePDF ti avvisa prima di salvare.",
+          "Le lettere accentate si vedono, le emoji no: i campi vengono scritti con un carattere standard che va bene per l'italiano.",
+        ],
+      },
+      {
+        h: "Inviare il modulo compilato",
+        p: [
+          "Prima di inviarlo, aprilo una volta per controllare che i valori ci siano tutti. Se va consegnato a un ente, attiva «Blocca i valori»: il modulo resta leggibile ovunque ma non si può più modificare. Se il portale chiede il formato PDF/A, convertilo dopo con «Da PDF a PDF/A».",
+        ],
+      },
     ],
     faq: [
       ["Posso compilare e firmare lo stesso modulo?", "Sì: compila, poi tocca «Firma PDF» in «Continua con questo file» e aggiungi la firma."],
+      ["Posso salvare il modulo a metà e finirlo dopo?", "Sì: se non attivi «Blocca i valori», il PDF salvato resta compilabile. Riaprilo con «Compila moduli» e i valori già scritti ricompaiono nei campi."],
+      ["Funziona dal telefono?", "Sì: l'elenco dei campi si adatta allo schermo del telefono e il PDF compilato si scarica come qualsiasi altro file, pronto da allegare a una email o a WhatsApp."],
     ],
   },
   "proteggi-pdf": {
@@ -343,31 +337,93 @@ window.PDFACILE_CONTENT = {
     faq: [
       ["Perché gli altri strumenti mi mandano qui?", "I PDF protetti non si possono modificare finché non li sblocchi. Dopo lo sblocco puoi tornare allo strumento con «Continua con questo file»."],
     ],
-  },  "pdf-in-word": {
+  },
+  "pdf-in-word": {
     h: "Convertire un PDF in Word: a cosa serve",
     intro: [
       "Hai ricevuto un PDF e devi modificarne il testo? Con «Da PDF a Word» ottieni un file .docx che apri con Word, Google Documenti, LibreOffice o Pages e modifichi liberamente. Lo strumento recupera il testo, riconosce titoli e paragrafi e ricompone le righe spezzate.",
-      "La conversione avviene nel browser: il PDF non viene caricato su un server. È pensata per recuperare il testo: l'impaginazione grafica (colonne, tabelle, immagini) non viene ricostruita.",
+      "La conversione avviene nel browser: il PDF non viene caricato su un server. Conta quando il documento è un contratto, una busta paga o una tesi non ancora consegnata. È pensata per recuperare il testo: l'impaginazione grafica (colonne, tabelle, immagini) non viene ricostruita.",
     ],
     uses: [
       "Modificare un contratto, un regolamento o una lettera ricevuti in PDF.",
-      "Riutilizzare il testo di una dispensa o di un articolo.",
-      "Correggere un documento di cui hai perso il file Word originale.",
+      "Riprendere in mano una tesi, un curriculum o una relazione di cui ti è rimasto solo il PDF.",
+      "Riutilizzare il testo di una dispensa o di un articolo in un nuovo documento.",
+      "Tradurre un documento con Word o con un servizio di traduzione che accetta file .docx.",
+    ],
+    more: [
+      {
+        h: "Cosa trovi nel file Word",
+        p: ["Il documento Word contiene il testo del PDF, pagina per pagina, organizzato così:"],
+        li: [
+          "I paragrafi sono ricomposti: le righe spezzate dall'impaginazione del PDF vengono riunite, e le parole divise a fine riga con il trattino tornano intere.",
+          "I titoli (le righe scritte più grandi del testo normale) diventano righe in grassetto, con una dimensione simile all'originale.",
+          "Con l'opzione «Nuova pagina Word per ogni pagina del PDF» ogni pagina inizia su un foglio nuovo; toglila se preferisci un testo continuo, da reimpaginare a modo tuo.",
+          "Il testo usa un carattere standard (Calibri 11) su pagine A4: le dimensioni e i caratteri del PDF non vengono copiati.",
+        ],
+      },
+      {
+        h: "Cosa non viene ricostruito",
+        p: [
+          "Un PDF non contiene paragrafi o tabelle come un file Word: contiene lettere posizionate sulla pagina. Lo strumento ricostruisce il testo leggibile, non la grafica. Immagini, loghi, colori, sottolineature e grassetti dentro al testo, link e note a margine non vengono riportati. Le tabelle diventano righe di testo, una cella dopo l'altra: se ti servono i numeri in colonne, usa «Da PDF a Excel».",
+          "Attenzione alle impaginazioni a più colonne, come articoli scientifici, giornali o volantini: le righe di colonne diverse che stanno alla stessa altezza possono finire unite nella stessa riga. Intestazioni e piè di pagina ripetuti (numero di pagina, nome dell'ufficio) compaiono invece su ogni pagina: cancellali in Word con Trova e sostituisci.",
+        ],
+      },
+      {
+        h: "Se il risultato è vuoto o pieno di simboli strani",
+        p: [
+          "Se lo strumento ti dice che il PDF non contiene testo, il file è una scansione o una foto: le parole sono un'immagine. Passa prima da «Testo da scansione (OCR)», che riconosce le lettere, e converti in Word il PDF che ottieni.",
+          "Se invece escono simboli o lettere senza senso, il PDF usa caratteri che non dicono quale lettera rappresentano (capita con alcuni programmi di impaginazione e con certi PDF vecchi). Anche in questo caso la soluzione è l'OCR, che legge le lettere come le vedi tu. Se il PDF chiede una password per essere aperto, toglila prima con «Sblocca PDF»: serve conoscerla.",
+        ],
+      },
     ],
     faq: [
-      ["Posso convertire una scansione in Word?", "Sì, in due passaggi: prima «Testo da scansione (OCR)» per creare un PDF ricercabile, poi «Da PDF a Word»."],
+      ["Il file Word si apre anche con Google Documenti e LibreOffice?", "Sì: è un normale file .docx. Su Google Drive caricalo e aprilo con Google Documenti; LibreOffice Writer, Pages e Word su Mac, Windows, Android e iPhone lo aprono direttamente."],
+      ["Quante pagine posso convertire?", "Non c'è un limite fisso: la conversione avviene sul tuo dispositivo e un PDF di centinaia di pagine richiede solo qualche secondo in più. Alla fine vedi quante parole sono state recuperate."],
+      ["Perché nel Word mancano le immagini?", "Lo strumento recupera solo il testo. Se ti servono anche le immagini del PDF, salvale a parte con «Estrai immagini da PDF» e inseriscile nel documento Word."],
+      ["È meglio Da PDF a Word o Da PDF a testo?", "Se devi modificare e reimpaginare il documento, Word: mantiene titoli e paragrafi. Se ti serve solo il testo da incollare altrove, tradurre o analizzare, un file .txt è più leggero e senza formattazione."],
     ],
   },
   "pdf-in-testo": {
     h: "Estrarre il testo da un PDF",
     intro: [
       "A volte serve solo il testo di un PDF, senza impaginazione: per incollarlo in un'email, cercarci dentro, tradurlo o analizzarlo. «Da PDF a testo» estrae tutto il contenuto in un file .txt, con i paragrafi ricomposti e, se vuoi, l'indicazione di dove inizia ogni pagina.",
-      "Prima di scaricare vedi un'anteprima del testo. Se il PDF è una scansione il testo non c'è: in quel caso lo strumento ti propone l'OCR.",
+      "Prima di scaricare vedi un'anteprima dell'inizio del testo. Se il PDF è una scansione il testo non c'è: in quel caso lo strumento ti propone l'OCR. Il file resta sul tuo dispositivo, anche quando si tratta di una sentenza, di una perizia o di documenti di lavoro.",
     ],
     uses: [
-      "Copiare il testo di un PDF che non permette la selezione comoda.",
-      "Preparare un testo da tradurre o da leggere con la sintesi vocale.",
-      "Cercare parole in molti documenti con un editor di testo.",
+      "Copiare il testo di un PDF che non permette la selezione comoda, senza righe spezzate a metà.",
+      "Preparare un testo da tradurre, da leggere con la sintesi vocale o da incollare in un assistente di intelligenza artificiale.",
+      "Riprendere il testo di una sentenza, di un contratto o di un bando per citarlo in un altro documento.",
+      "Cercare parole in molti documenti con un editor di testo o con la ricerca del computer.",
+    ],
+    more: [
+      {
+        h: "Com'è fatto il file di testo",
+        p: ["Il risultato è un file .txt in UTF-8, che si apre con il Blocco note, TextEdit, qualsiasi editor e anche dal telefono. Dentro trovi:"],
+        li: [
+          "Un paragrafo per blocco di testo, separato da una riga vuota: le righe spezzate dall'impaginazione vengono riunite e le parole divise con il trattino a fine riga tornano intere.",
+          "Con l'opzione «Indica l'inizio di ogni pagina», una riga «--- Pagina 3 ---» prima di ogni pagina: utile per citare il punto esatto del documento originale. Toglila se vuoi un testo continuo.",
+          "Nessuna formattazione: niente grassetti, caratteri o colori. Accenti, simboli e lettere di altre lingue restano corretti.",
+        ],
+      },
+      {
+        h: "Cosa aspettarsi da documenti complessi",
+        p: [
+          "Il testo viene letto riga per riga, dall'alto verso il basso. Nei documenti a una colonna (lettere, contratti, relazioni, sentenze) il risultato è fedele. Nelle impaginazioni a più colonne, come giornali e articoli scientifici, le righe di colonne diverse alla stessa altezza possono finire unite: rileggi i passaggi che ti servono.",
+          "Le tabelle diventano righe di testo con le celle una dopo l'altra: per tenere le colonne usa «Da PDF a Excel». Intestazioni, piè di pagina e numeri di pagina restano nel testo, una volta per pagina. Se ti serve solo una parte del documento, ritaglia prima le pagine con «Estrai pagine».",
+        ],
+      },
+      {
+        h: "Quando il testo non esce o esce sbagliato",
+        p: [
+          "Un PDF creato da uno scanner o da una foto contiene un'immagine, non lettere: lo strumento te lo dice e ti propone «Testo da scansione (OCR)», che riconosce il testo in italiano e in inglese. Se invece ottieni simboli senza senso, il PDF usa caratteri senza la corrispondenza con le lettere vere: anche qui l'OCR risolve, perché legge la pagina come la vedi.",
+          "Se il PDF chiede una password all'apertura, prima toglila con «Sblocca PDF» (devi conoscerla), poi estrai il testo.",
+        ],
+      },
+    ],
+    faq: [
+      ["Che differenza c'è con copiare e incollare dal lettore PDF?", "Copiando dal lettore ogni riga dell'impaginazione diventa un a capo, e le parole divise con il trattino restano spezzate. Qui i paragrafi sono ricomposti e puoi estrarre tutto il documento in un colpo solo, anche centinaia di pagine."],
+      ["Posso estrarre il testo di una sola pagina?", "Sì: prima ricava quella pagina con «Estrai pagine», poi estrai il testo dal nuovo PDF. In alternativa lascia attiva l'indicazione delle pagine e cerca «--- Pagina N ---» nel file."],
+      ["Il file .txt si apre bene su Windows?", "Sì: è in UTF-8, la codifica che il Blocco note di Windows 10 e 11 usa di serie, quindi accenti e simboli si vedono correttamente. Lo stesso vale per Mac, Linux e telefoni."],
     ],
   },
   "ocr-pdf": {
@@ -389,11 +445,43 @@ window.PDFACILE_CONTENT = {
     h: "Convertire le foto HEIC dell'iPhone in PDF",
     intro: [
       "L'iPhone salva le foto in formato HEIC: occupano poco spazio, ma molti portali, programmi e computer Windows non le aprono. Con «Da HEIC a PDF» trasformi una o più foto in un unico PDF, pronto da inviare o caricare.",
-      "Puoi mescolare foto HEIC, JPG e PNG, riordinarle trascinandole e scegliere il formato della pagina. Le foto vengono convertite sul tuo dispositivo.",
+      "Puoi mescolare foto HEIC, JPG e PNG, riordinarle trascinandole e scegliere il formato della pagina. Le foto vengono convertite sul tuo dispositivo: la carta d'identità o il referto che hai fotografato non passano da nessun server.",
     ],
     uses: [
-      "Inviare documenti fotografati con l'iPhone a un portale che accetta solo PDF.",
-      "Raccogliere le foto di ricevute o certificati in un file unico.",
+      "Caricare su un portale che accetta solo PDF (INPS, Agenzia delle Entrate, università, concorsi) un documento fotografato con l'iPhone.",
+      "Mandare per email o PEC fronte e retro della carta d'identità in un file solo.",
+      "Raccogliere in un PDF le foto di scontrini e ricevute per una nota spese o per il 730.",
+      "Inviare foto dell'iPhone a chi usa Windows e non riesce ad aprire i file .heic.",
+    ],
+    more: [
+      {
+        h: "Come ottenere un PDF ordinato e leggibile",
+        p: ["Qualche accorgimento rende il risultato più simile a una vera scansione:"],
+        li: [
+          "Scegli «A4» se il PDF va stampato o allegato a una pratica: ogni foto viene centrata su un foglio A4, con l'orientamento giusto scelto in automatico. «Come l'immagine» invece fa pagine grandi quanto la foto.",
+          "Metti le foto nell'ordine giusto prima di creare il PDF (fronte prima del retro, pagina 1 prima della 2): basta trascinarle.",
+          "Se fotografi un foglio, appoggialo su un piano scuro, con buona luce e senza ombre: il documento si legge meglio e il PDF pesa meno.",
+          "Per una foto storta o con lo sfondo grigio, dopo la conversione usa «Migliora scansione»: schiarisce lo sfondo e aumenta il contrasto del testo.",
+        ],
+      },
+      {
+        h: "Se il PDF è troppo pesante",
+        p: [
+          "Le foto vengono inserite alla qualità piena dell'iPhone, quindi ogni pagina può pesare 2–4 MB. Molti portali e la PEC hanno un limite (spesso 1, 5 o 10 MB): in quel caso passa il PDF a «Comprimi PDF», che riduce le immagini mantenendo il testo leggibile. La guida «Come ridurre un PDF sotto 1 MB» spiega come scegliere il livello giusto.",
+        ],
+      },
+      {
+        h: "Evitare il formato HEIC sull'iPhone",
+        p: [
+          "Se ti capita spesso, puoi far scattare all'iPhone direttamente foto JPG: Impostazioni → Fotocamera → Formati → «Più compatibile». Le foto occuperanno un po' più spazio, ma si apriranno ovunque. Le foto già scattate restano in HEIC: per quelle c'è questo strumento, oppure «Da HEIC a JPG» se ti servono immagini e non un PDF.",
+        ],
+      },
+    ],
+    faq: [
+      ["Posso convertire più foto HEIC in un PDF unico?", "Sì: scegli tutte le foto insieme (anche decine) e ognuna diventa una pagina dello stesso PDF, nell'ordine che decidi trascinandole."],
+      ["La qualità delle foto peggiora?", "Quasi per niente: le foto sono inserite alla risoluzione originale, con una compressione JPEG molto leggera. Se ti serve un file più piccolo, comprimilo dopo con «Comprimi PDF»."],
+      ["Funziona su iPhone e su Windows?", "Sì, in qualsiasi browser recente: Safari su iPhone e Mac, Chrome, Edge e Firefox su Windows e Android. Se il browser non legge da solo i file HEIC, alla prima conversione scarica da FacilePDF il componente che serve; dopo funziona anche senza connessione."],
+      ["Le foto vengono girate nel verso giusto?", "Sì: viene rispettato l'orientamento registrato dall'iPhone, quindi una foto scattata in verticale resta verticale. Con «A4» puoi anche forzare tutte le pagine in verticale o in orizzontale."],
     ],
   },
   "heic-in-jpg": {
@@ -423,8 +511,8 @@ window.PDFACILE_CONTENT = {
   "fronte-retro-pdf": {
     h: "Rimettere in ordine una scansione fronte-retro",
     intro: [
-      "Molti scanner da ufficio e quasi tutte le stampanti multifunzione di casa leggono un solo lato del foglio. Per scansionare un documento fronte-retro si passano prima tutti i fronti, poi si gira il blocco di fogli e si passano i retri: il risultato è un PDF con le pagine nell'ordine sbagliato. «Fronte/retro e alterna» le rimette a posto: fronte 1, retro 1, fronte 2, retro 2.",
-      "Se i retri sono in un secondo PDF, scegli entrambi i file: le pagine vengono alternate. Lo stesso funziona con più file, ad esempio per intercalare le pagine di due versioni di un documento. Tutto avviene nel browser, senza caricare le scansioni da nessuna parte.",
+      "Alcuni scanner da ufficio e quasi tutte le stampanti multifunzione di casa leggono un solo lato del foglio. Per scansionare un documento fronte-retro si passano prima tutti i fronti, poi si gira il blocco di fogli e si passano i retri: il risultato è un PDF con le pagine nell'ordine sbagliato. «Fronte/retro e alterna» le rimette a posto: fronte 1, retro 1, fronte 2, retro 2.",
+      "Se i retri sono in un secondo PDF, scegli entrambi i file: le pagine vengono alternate. Lo stesso funziona con più file, ad esempio per intercalare le pagine di due versioni di un documento. Tutto avviene nel browser, senza inviare i file su Internet.",
     ],
     uses: [
       "Sistemare la scansione di un contratto o di un modulo stampato su entrambi i lati.",
@@ -438,7 +526,7 @@ window.PDFACILE_CONTENT = {
   "dividi-pagine-a-meta": {
     h: "Dividere a metà le pagine di un PDF",
     intro: [
-      "Quando si scansiona un libro, un quaderno o una rivista aperti, ogni pagina del PDF contiene due pagine affiancate. Per leggerlo comodamente sul telefono, stamparlo o inviarlo serve separarle. «Dividi pagine a metà» taglia ogni pagina in verticale (sinistra e destra) o in orizzontale (sopra e sotto).",
+      "Quando hai delle scansioni di due pagine in una. «Dividi pagine a metà» taglia ogni pagina in verticale (sinistra e destra) o in orizzontale (sopra e sotto).",
       "Il taglio non ridisegna nulla: ogni metà è la stessa pagina con un'area visibile più piccola, quindi testo e immagini restano nitidi come nell'originale. Puoi lasciare intere la copertina e l'ultima pagina e scegliere l'ordine da destra a sinistra per i testi che si leggono così.",
     ],
     uses: [
@@ -453,7 +541,7 @@ window.PDFACILE_CONTENT = {
   "piu-pagine-per-foglio": {
     h: "Stampare più pagine per foglio (N-up)",
     intro: [
-      "Slide, dispense e documenti lunghi consumano molta carta. Mettendo 2, 4 o più pagine su ogni foglio si stampa con un quarto o un ottavo dei fogli, e spesso il risultato si legge ancora bene. «Più pagine per foglio» crea un nuovo PDF già impaginato, da stampare con qualsiasi stampante, anche quando il programma di stampa non offre questa opzione.",
+      "Consente di mettere 2, 4 o più pagine su ogni foglio. Crea un nuovo PDF già impaginato, da stampare con qualsiasi stampante, anche quando il programma di stampa non offre questa opzione.",
       "Le pagine non vengono trasformate in immagini: restano vettoriali, con il testo nitido e selezionabile. Scegli il formato del foglio (A4, A3, Letter), l'orientamento, l'ordine per righe o per colonne, il margine e un bordo sottile intorno a ogni pagina.",
     ],
     uses: [
@@ -468,28 +556,15 @@ window.PDFACILE_CONTENT = {
   "opuscolo-pdf": {
     h: "Stampare un PDF come opuscolo",
     intro: [
-      "Un opuscolo è un libretto fatto di fogli piegati a metà e infilati uno dentro l'altro: programmi di eventi, libretti di messa e di matrimonio, piccoli manuali, fanzine. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
-      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF fronte-retro capovolgendo sul lato corto. Se il numero di pagine non è multiplo di 4, in fondo vengono aggiunte pagine bianche.",
-    ],
-    uses: [
-      "Stampare il libretto di un matrimonio, di una cerimonia o di uno spettacolo.",
-      "Preparare un piccolo manuale o una guida da distribuire.",
-      "Stampare una fanzine o un racconto in formato tascabile.",
-    ],
-    faq: [
-      ["Quante pagine può avere un opuscolo?", "Non c'è un limite, ma oltre le 40-60 pagine i fogli piegati diventano spessi: conviene dividere il PDF e creare più fascicoli."],
+      "Lo strumento consente di creare un libretto composto da fogli piegati a metà e infilati uno dentro l'altro, ad esempio programmi di eventi, libretti di messa e di matrimonio, piccoli manuali. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
+      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF impostando la stampa con fronte-retro e capovolgendo sul lato corto.",
     ],
   },
   "elimina-pagine": { "see": ["rimuovi-pagine-vuote", "Vuoi togliere in automatico le pagine bianche?"],
     h: "Eliminare pagine da un PDF",
     intro: [
-      "Una pagina bianca nella scansione, una copertina inutile, gli allegati che non servono: «Elimina pagine» le toglie dal PDF in pochi secondi. Tocca le pagine da eliminare oppure scrivi i loro numeri, anche a intervalli come 2, 5-7, e scarica il nuovo file.",
+      "Tocca le pagine da eliminare oppure scrivi i loro numeri, anche a intervalli come 2, 5-7, e scarica il nuovo file.",
       "Il documento originale non viene toccato e l'operazione avviene nel browser: puoi usarla anche con documenti riservati. Le pagine che restano mantengono testo, immagini e qualità originali.",
-    ],
-    uses: [
-      "Togliere le pagine bianche da una scansione fronte-retro.",
-      "Eliminare informative, condizioni generali o pubblicità prima di inoltrare un documento.",
-      "Ridurre un PDF alle sole pagine richieste da un portale.",
     ],
     faq: [
       ["Meglio «Elimina pagine» o «Estrai pagine»?", "Fanno la stessa cosa da due lati: se devi togliere poche pagine usa «Elimina pagine», se devi tenerne poche usa «Estrai pagine»."],

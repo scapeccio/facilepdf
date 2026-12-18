@@ -6,6 +6,9 @@
   const SPA = window.PDFACILE_MODE === "spa";
   // A tool's work area served on its own (the isolated frame of a tool page): see Frame below.
   const FRAMED = document.documentElement.classList.contains("framed");
+  // A normal page of the site opened on the tools' address (the same files are served there): it must never load
+  // advertising next to the work areas, so it shows no ads and goes back to the site's own address.
+  const ON_TOOLS_HOST = !FRAMED && location.hostname === V.TOOLS_HOST;
   const BASE = SPA ? "assets/" : "/assets/";
   const TOOLS = (window.PDFACILE_TOOLS = window.PDFACILE_TOOLS || {});
   const { ICONS, esc } = V;
@@ -514,8 +517,8 @@
   /* ---------- advertising (Google AdSense, off until configured in ads-config.js) ---------- */
   const Ads = {
     cfg: window.PDFACILE_ADS || {},
-    on() { return V.adsOn(); },
-    demo() { return !V.adsOn() && !!window.PDFACILE_ADS_DEMO; },
+    on() { return V.adsOn() && !ON_TOOLS_HOST; },
+    demo() { return !V.adsOn() && !ON_TOOLS_HOST && !!window.PDFACILE_ADS_DEMO; },
     loaded: false,
     load() {
       if (Ads.loaded) return;
@@ -539,6 +542,10 @@
         box.dataset.filled = "1";
         Ads.load();
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        // Open the slot only when an ad is really shown (AdSense marks the <ins> "filled" or "unfilled").
+        const ins = box.querySelector("ins");
+        const check = () => { const st = ins.getAttribute("data-ad-status"); box.classList.toggle("ad-filled", st === "filled"); return !!st; };
+        if (!check()) { const mo = new MutationObserver(() => { if (check()) mo.disconnect(); }); mo.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] }); }
       } else if (Ads.demo()) {
         const where = { home: "home", tool: "sotto lo strumento", side: "colonna laterale 160×600" }[name];
         box.innerHTML = `<span class="ad-label">Pubblicità</span><div class="ad-demo">Spazio pubblicitario · ${where}</div>`;
@@ -943,6 +950,7 @@
       if (app && TOOLS[app.dataset.tool]) Frame.serve(mountTool(app));
       return;
     }
+    if (ON_TOOLS_HOST) { location.replace("https://" + V.SITE_HOST + location.pathname + location.search + location.hash); return; }
     languageHint(root);
     dedication(root);
     mountCatalog(root);
@@ -962,9 +970,13 @@
       renderSpa();
     } else {
       bind(document);
-      if ("serviceWorker" in navigator && window.isSecureContext) {
-        if (FRAMED) navigator.serviceWorker.register("/strumento/sw.js", { scope: "/strumento/" }).catch(() => {});
-        else navigator.serviceWorker.register("/sw.js").catch(() => {});
+      if ("serviceWorker" in navigator && window.isSecureContext && !ON_TOOLS_HOST) {
+        const reg = FRAMED ? navigator.serviceWorker.register("/strumento/sw.js", { scope: "/strumento/" }) : navigator.serviceWorker.register("/sw.js");
+        // Keep this page and the files it loaded for offline use (they were requested before the worker controlled the page).
+        reg.then(() => navigator.serviceWorker.ready).then((r) => {
+          const assets = performance.getEntriesByType("resource").map((x) => x.name).filter((n) => n.startsWith(location.origin + "/assets/"));
+          if (r.active) r.active.postMessage({ page: location.pathname, assets });
+        }).catch(() => {});
       }
     }
   });
