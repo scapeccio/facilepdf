@@ -29,7 +29,6 @@ window.PDFACILE = {
       steps: ["Scegli o trascina i PDF da unire.", "Trascina le schede per cambiare l'ordine.", "Premi «Unisci PDF» e scarica il file."],
       faq: [
         ["C'è un limite al numero di file?", "No. Il limite pratico è la memoria del tuo dispositivo: su un telefono recente si uniscono senza problemi decine di file."],
-        ["I file vengono caricati su un server?", "No. L'unione avviene nel tuo browser e i file non vengono inviati a nessuno."],
       ],
     },
     {
