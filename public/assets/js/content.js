@@ -341,31 +341,34 @@ window.PDFACILE_CONTENT = {
   "pdf-in-word": {
     h: "Convertire un PDF in Word: a cosa serve",
     intro: [
-      "Hai ricevuto un PDF e devi modificarne il testo? Con «Da PDF a Word» ottieni un file .docx che apri con Word, Google Documenti, LibreOffice o Pages e modifichi liberamente. Lo strumento recupera il testo, riconosce titoli e paragrafi e ricompone le righe spezzate.",
-      "La conversione avviene nel browser: il PDF non viene caricato su un server. Conta quando il documento è un contratto, una busta paga o una tesi non ancora consegnata. È pensata per recuperare il testo: l'impaginazione grafica (colonne, tabelle, immagini) non viene ricostruita.",
+      "Hai ricevuto un PDF e devi modificarne il testo? Con «Da PDF a Word» ottieni un file .docx che apri con Word, Google Documenti, LibreOffice o Pages e modifichi liberamente. Lo strumento ricostruisce il documento com'era: paragrafi, tabelle, immagini, intestazione e piè di pagina, caratteri, grassetti e colori.",
+      "La conversione avviene nel browser: il PDF non viene caricato su un server. Conta quando il documento è un contratto, una busta paga o una tesi non ancora consegnata.",
     ],
     uses: [
       "Modificare un contratto, un regolamento o una lettera ricevuti in PDF.",
       "Riprendere in mano una tesi, un curriculum o una relazione di cui ti è rimasto solo il PDF.",
-      "Riutilizzare il testo di una dispensa o di un articolo in un nuovo documento.",
+      "Aggiornare un modulo, una fattura o una tabella senza riscriverli da capo.",
       "Tradurre un documento con Word o con un servizio di traduzione che accetta file .docx.",
     ],
     more: [
       {
         h: "Cosa trovi nel file Word",
-        p: ["Il documento Word contiene il testo del PDF, pagina per pagina, organizzato così:"],
+        p: ["Un PDF non contiene paragrafi o tabelle come un file Word: contiene lettere, linee e immagini posizionate sulla pagina. Lo strumento le legge tutte e ricostruisce la struttura dalla loro posizione:"],
         li: [
-          "I paragrafi sono ricomposti: le righe spezzate dall'impaginazione del PDF vengono riunite, e le parole divise a fine riga con il trattino tornano intere.",
-          "I titoli (le righe scritte più grandi del testo normale) diventano righe in grassetto, con una dimensione simile all'originale.",
-          "Con l'opzione «Nuova pagina Word per ogni pagina del PDF» ogni pagina inizia su un foglio nuovo; toglila se preferisci un testo continuo, da reimpaginare a modo tuo.",
-          "Il testo usa un carattere standard (Calibri 11) su pagine A4: le dimensioni e i caratteri del PDF non vengono copiati.",
+          "Paragrafi: le righe spezzate dall'impaginazione vengono riunite, con rientri, allineamento (a sinistra, centrato, a destra, giustificato) e spazi tra un paragrafo e l'altro simili all'originale.",
+          "Formattazione: carattere, dimensione, grassetto, corsivo, sottolineato, colore del testo e link cliccabili.",
+          "Tabelle: le griglie disegnate con le linee diventano tabelle di Word, con celle unite, bordi e celle colorate.",
+          "Immagini e loghi, nella loro posizione.",
+          "Intestazione e piè di pagina: ciò che si ripete in cima e in fondo a ogni pagina diventa una vera intestazione di Word, scritta una volta sola; i numeri di pagina tornano automatici.",
+          "Elenchi puntati e numerati e testo su due colonne.",
+          "Con l'opzione «Nuova pagina Word per ogni pagina del PDF» ogni pagina inizia su un foglio nuovo, come nell'originale.",
         ],
       },
       {
-        h: "Cosa non viene ricostruito",
+        h: "Quando il risultato è meno fedele",
         p: [
-          "Un PDF non contiene paragrafi o tabelle come un file Word: contiene lettere posizionate sulla pagina. Lo strumento ricostruisce il testo leggibile, non la grafica. Immagini, loghi, colori, sottolineature e grassetti dentro al testo, link e note a margine non vengono riportati. Le tabelle diventano righe di testo, una cella dopo l'altra: se ti servono i numeri in colonne, usa «Da PDF a Excel».",
-          "Attenzione alle impaginazioni a più colonne, come articoli scientifici, giornali o volantini: le righe di colonne diverse che stanno alla stessa altezza possono finire unite nella stessa riga. Intestazioni e piè di pagina ripetuti (numero di pagina, nome dell'ufficio) compaiono invece su ogni pagina: cancellali in Word con Trova e sostituisci.",
+          "La ricostruzione segue la geometria della pagina, quindi alcuni impaginati vengono approssimati: tabelle senza linee (le colonne vengono allineate con le tabulazioni), testo ruotato o in verticale, riquadri sovrapposti, grafici disegnati con linee e curve, impaginati con più di due colonne. Se il computer su cui apri il file non ha il carattere usato nel PDF, Word lo sostituisce con uno simile e qualche riga può andare a capo in un punto diverso.",
+          "Se ti serve solo il testo da reimpaginare a modo tuo, togli la spunta da «Mantieni l'impaginazione»: ottieni paragrafi semplici, senza tabelle né immagini. Se ti servono i numeri di una tabella per fare calcoli, usa «Da PDF a Excel».",
         ],
       },
       {
@@ -378,9 +381,9 @@ window.PDFACILE_CONTENT = {
     ],
     faq: [
       ["Il file Word si apre anche con Google Documenti e LibreOffice?", "Sì: è un normale file .docx. Su Google Drive caricalo e aprilo con Google Documenti; LibreOffice Writer, Pages e Word su Mac, Windows, Android e iPhone lo aprono direttamente."],
-      ["Quante pagine posso convertire?", "Non c'è un limite fisso: la conversione avviene sul tuo dispositivo e un PDF di centinaia di pagine richiede solo qualche secondo in più. Alla fine vedi quante parole sono state recuperate."],
-      ["Perché nel Word mancano le immagini?", "Lo strumento recupera solo il testo. Se ti servono anche le immagini del PDF, salvale a parte con «Estrai immagini da PDF» e inseriscile nel documento Word."],
-      ["È meglio Da PDF a Word o Da PDF a testo?", "Se devi modificare e reimpaginare il documento, Word: mantiene titoli e paragrafi. Se ti serve solo il testo da incollare altrove, tradurre o analizzare, un file .txt è più leggero e senza formattazione."],
+      ["Quante pagine posso convertire?", "Non c'è un limite fisso: la conversione avviene sul tuo dispositivo e un PDF di centinaia di pagine richiede solo qualche secondo in più. Alla fine vedi quante parole, tabelle e immagini sono state recuperate."],
+      ["Le immagini e le tabelle restano?", "Sì: le immagini vengono inserite nella loro posizione e le tabelle con le linee diventano tabelle di Word, che puoi modificare cella per cella."],
+      ["È meglio Da PDF a Word o Da PDF a testo?", "Se devi modificare il documento mantenendone l'aspetto, Word. Se ti serve solo il testo da incollare altrove, tradurre o analizzare, un file .txt è più leggero e senza formattazione."],
     ],
   },
   "pdf-in-testo": {

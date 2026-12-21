@@ -291,6 +291,37 @@ const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAFE
 
     return expect(b.slice(0, 2).toString() === "PK" && b.includes("word/document.xml"), "file .docx creato");
   });
+  // Layout rebuild: a bordered table, an image, a header repeated on every page and a page number in the footer.
+  {
+    const d = await PDFDocument.create();
+    const f = await d.embedFont(StandardFonts.Helvetica), fb = await d.embedFont(StandardFonts.HelveticaBold);
+    const png = await d.embedPng(pngBytes);
+    for (let i = 0; i < 2; i++) {
+      const p = d.addPage([595, 842]);
+      p.drawText("Comune di Prova - Ufficio Tributi", { x: 60, y: 800, size: 9, font: fb });
+      p.drawText(`Pagina ${i + 1}`, { x: 280, y: 30, size: 9, font: f });
+      p.drawImage(png, { x: 60, y: 600, width: 120, height: 80 });
+      p.drawText("Tabella dei pagamenti", { x: 60, y: 560, size: 14, font: fb, color: rgb(0.8, 0, 0) });
+      const xs = [60, 220, 380, 530], ys = [540, 515, 490, 465];
+      for (const y of ys) p.drawLine({ start: { x: xs[0], y }, end: { x: xs[3], y }, thickness: 0.8 });
+      for (const x of xs) p.drawLine({ start: { x, y: ys[0] }, end: { x, y: ys[3] }, thickness: 0.8 });
+      [["Voce", "Importo", "Scadenza"], ["IMU", "120,00", "16/06"], ["TARI", "85,50", "31/07"]].forEach((row, r) => row.forEach((t, c) => p.drawText(t, { x: xs[c] + 5, y: ys[r] - 17, size: 10, font: r ? f : fb })));
+      p.drawText("Testo del documento sotto la tabella.", { x: 60, y: 420, size: 11, font: f });
+    }
+    await tool("pdf-in-word", [{ name: "tributi.pdf", mimeType: "application/pdf", buffer: Buffer.from(await d.save()) }], null, async (b, page) => {
+      const JSZip = require(path.join(PUB, "assets/vendor/jszip.min.js"));
+      const z = await JSZip.loadAsync(b);
+      const doc = await z.file("word/document.xml").async("string");
+      const heads = Object.keys(z.files).filter((n) => /^word\/header\d+\.xml$/.test(n));
+      const head = heads.length ? await z.file(heads[0]).async("string") : "";
+      const feet = Object.keys(z.files).filter((n) => /^word\/footer\d+\.xml$/.test(n));
+      const foot = feet.length ? await z.file(feet[0]).async("string") : "";
+      const tables = (doc.match(/<w:tbl>/g) || []).length, imgs = Object.keys(z.files).filter((n) => /^word\/media\/.+\.(png|jpeg)$/.test(n)).length;
+      const note = (await page.textContent(".result")).replace(/\s+/g, " ");
+      return expect(tables === 2 && /TARI/.test(doc) && /<w:color w:val="CC0000"\/>/.test(doc) && imgs === 1 && /Comune di Prova/.test(head) && !/Comune di Prova/.test(doc) && /PAGE/.test(foot) && /2 tabelle e 1 immagine/.test(note),
+        `${tables} tabelle, ${imgs} immagine, intestazione ${!!head}, numero di pagina ${/PAGE/.test(foot)}`);
+    });
+  }
   await tool("pdf-in-testo", [files.big], null, async (b) => { const t = b.toString("utf8"); return expect(t.includes("Pagina di prova 6") && t.includes("--- Pagina 6 ---"), "testo di 6 pagine estratto"); });
   await tool("testo-in-pdf", [], async (p) => { await p.fill("#txt", "Gentile cliente,\n\n" + "questa è una prova di impaginazione con lettere accentate àèìòù. ".repeat(120)); await p.dispatchEvent("#txt", "input"); }, async (b) => expect((await pages(b)) >= 2, `testo impaginato su ${await pages(b)} pagine`));
   await tool("heic-in-jpg", [heic], null, async (b, p, n) => expect(b[0] === 0xff && b[1] === 0xd8 && n === "IMG_0001.jpg", `${n} (JPEG valido)`));

@@ -193,7 +193,7 @@ window.PDFACILE_EN = {
       desc: "Convert a PDF to Word (.docx) for free, no sign-up. Private and secure: your file is never uploaded to a server.",
       action: "Convert to Word",
       steps: ["Choose the PDF.", "Press “Convert to Word”.", "Open the .docx file in Word, Google Docs or LibreOffice and edit it."],
-      faq: [["Is the layout kept exactly?", "Text, headings and paragraphs are kept. Columns, complex tables and images are not rebuilt: the tool is meant to recover text you can edit."], ["Does it work with scanned PDFs?", "A scan is an image with no text to extract. Use “Text from scan (OCR)” first, then convert the result."]],
+      faq: [["Is the layout kept exactly?", "Very closely: paragraphs, tables, images, header and footer, fonts and colours are rebuilt. Unusual layouts (rotated text, overlapping boxes, more than two columns) are approximated."], ["Does it work with scanned PDFs?", "A scan is an image with no text to extract. Use “Text from scan (OCR)” first, then convert the result."]],
     },
     "pdf-in-testo": {
       kw: "text txt copy extract",

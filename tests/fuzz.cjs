@@ -69,7 +69,7 @@ async function cases() {
 
 // Tools to try, with the input kind and any setting needed before running.
 const TOOLS = [
-  ["unisci-pdf", "pdf2"], ["ruota-pdf", "pdf", async (p) => p.click('[data-r="180"]', { timeout: 3000 })], ["pdf-in-testo", "pdf"], ["pdf-in-jpg", "pdf"],
+  ["unisci-pdf", "pdf2"], ["ruota-pdf", "pdf", async (p) => p.click('[data-r="180"]', { timeout: 3000 })], ["pdf-in-testo", "pdf"], ["pdf-in-word", "pdf"], ["pdf-in-jpg", "pdf"],
   ["comprimi-pdf", "pdf", async (p) => p.click('input[value="strong"] + span')],
   ["proteggi-pdf", "pdf", async (p) => { await p.fill("#pw1", "prova123"); await p.fill("#pw2", "prova123"); }],
   ["sblocca-pdf", "pdf", async (p) => p.fill("#pw", "prova123").catch(() => {})],

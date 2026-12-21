@@ -332,7 +332,7 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Converti in Word",
       steps: ["Scegli il PDF.", "Premi «Converti in Word».", "Apri il file .docx con Word, Google Documenti o LibreOffice e modificalo."],
       faq: [
-        ["L'impaginazione resta identica?", "Vengono mantenuti testo, titoli e paragrafi. Colonne, tabelle complesse e immagini non vengono ricostruite: lo strumento è pensato per recuperare il testo da modificare."],
+        ["L'impaginazione resta identica?", "Molto simile: vengono ricostruiti paragrafi, tabelle, immagini, intestazione e piè di pagina, caratteri e colori. Impaginati particolari (testo ruotato, riquadri sovrapposti, più di due colonne) vengono approssimati."],
         ["Funziona con i PDF scansionati?", "Una scansione è un'immagine, senza testo da estrarre. Usa prima «Testo da scansione (OCR)» e poi converti il risultato."],
       ],
     },

@@ -81,11 +81,12 @@
       if (!L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = window.PDFACILE_WORKER || BASE + "vendor/pdf.worker.min.mjs";
       return L;
     },
-    /** Opens a PDF with pdf.js for rendering. Throws Error with code "encrypted" if a password is needed. */
-    async openView(bytes) {
+    /** Opens a PDF with pdf.js for rendering (extra: more getDocument options). Throws Error with code "encrypted" if a password is needed. */
+    async openView(bytes, extra = {}) {
       const L = U.pdfjs();
       const task = L.getDocument({
         data: bytes.slice(0),
+        ...extra,
         // wasm: decoders for JPEG 2000 and JBIG2 images (common in scans) and colour profiles, all served by this site.
         ...(window.PDFACILE_PREVIEW ? {} : { cMapUrl: BASE + "vendor/cmaps/", cMapPacked: true, standardFontDataUrl: BASE + "vendor/standard_fonts/", wasmUrl: BASE + "vendor/pdfjs-wasm/", iccUrl: BASE + "vendor/pdfjs-iccs/" }),
         // pdf.js 6 never compiles code from a PDF (the old isEvalSupported switch is gone) and scripting stays off.

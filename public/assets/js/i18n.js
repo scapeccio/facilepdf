@@ -209,7 +209,8 @@
     // PDF → Word / testo
     "Conversione in Word…": "Converting to Word…", "Opzioni": "Options",
     "Nuova pagina Word per ogni pagina del PDF": "New Word page for each PDF page",
-    "Vengono recuperati testo, titoli e paragrafi. Colonne, tabelle e immagini non vengono ricostruite.": "Text, headings and paragraphs are recovered. Columns, tables and images are not rebuilt.",
+    "Mantieni l'impaginazione": "Keep the layout",
+    "Ricostruisce tabelle, immagini, intestazione e piè di pagina, caratteri, grassetti e colori. Togli la spunta per avere solo il testo, in paragrafi da reimpaginare a modo tuo.": "Rebuilds tables, images, header and footer, fonts, bold and colours. Untick it to get only the text, in paragraphs you can lay out your own way.",
     "Creo il documento Word…": "Creating the Word document…", "Documento Word pronto": "Word document ready",
     "Estrazione del testo…": "Extracting text…", "Indica l'inizio di ogni pagina": "Mark the start of each page", "Testo estratto": "Extracted text",
     "Questo PDF non contiene testo da estrarre: probabilmente è una scansione. Usa «Testo da scansione (OCR)».": "This PDF has no text to extract: it is probably a scan. Use “Text from scan (OCR)”.",
@@ -670,6 +671,7 @@
     P(/^(\d+) (pagina da riconoscere|pagine da riconoscere)$/, (m, a) => `${a} ${pl(a, "page", "pages")} to recognize`),
     P(/^(\d+) (immagine|immagini) da creare$/, (m, a) => `${a} ${pl(a, "image", "images")} to create`),
     P(/^(\d+) (firma inserita|firme inserite)$/, (m, a) => `${a} ${pl(a, "signature", "signatures")} placed`),
+    P(/^(\d[\d.]*) parole recuperate da (\d+) (pagina|pagine)\. Ricostruite anche: (.+)\.$/, (m, a, b, c, r) => `${a} words recovered from ${b} ${pl(b, "page", "pages")}. Also rebuilt: ${r.replace(/(\d+) tabelle/, "$1 tables").replace(/1 tabella/, "1 table").replace(/(\d+) immagini/, "$1 images").replace(/1 immagine/, "1 image").replace(" e ", " and ")}.`),
     P(/^(\d[\d.]*) parole recuperate da (\d+) (pagina|pagine)\.$/, (m, a, b) => `${a} words recovered from ${b} ${pl(b, "page", "pages")}.`),
     P(/^(\d[\d.]*) parole riconosciute\.$/, (m, a) => `${a} words recognized.`),
     P(/^(\d[\d.]*) parole$/, (m, a) => `${a} words`),
