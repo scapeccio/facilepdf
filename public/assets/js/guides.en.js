@@ -1,6 +1,35 @@
 /* FacilePDF — English guides. Body is trusted HTML; {{tool:id}} becomes a link to that tool. */
 window.PDFACILE_GUIDES_EN = [
   {
+    slug: "delete-pages-from-pdf",
+    title: "How to delete pages from a PDF (on your phone too)",
+    short: "Remove blank pages, cover sheets and unneeded attachments from a PDF, on a computer or a phone.",
+    desc: "How to delete one or more pages from a PDF for free, on a computer or a phone, without uploading it: pages picked with a click or a tap, ranges, even or odd pages, blank pages in a scan, and what to check before sending the file.",
+    date: "2026-12-21",
+    tools: ["elimina-pagine", "comprimi-pdf", "segnalibri-pdf"],
+    body: `
+<p>You have a PDF with a cover page you don't need, the scan has a blank back after every page, the bill comes with three pages of terms you want to remove, or a document contains pages you don't want to send to the recipient. Removing those pages takes less than a minute, on your phone too, and you don't need to install anything.</p>
+<h2>Deleting pages, step by step</h2>
+<ol>
+<li><strong>Open {{tool:elimina-pagine}}</strong> and select the PDF. The file is not uploaded to any server: the pages are removed in your browser, so you can do this with confidential documents too.</li>
+<li><strong>Mark the pages to remove.</strong> Tap or click the thumbnails of the pages you want to delete: they are marked for deletion. Tap or click again to unselect them.</li>
+<li><strong>Or type the numbers.</strong> In the “Page numbers” field you can type single pages and ranges separated by commas, for example <code>1, 4, 10-12</code>. The selected thumbnails update as you type.</li>
+<li><strong>Press “Delete pages”</strong> and download the new PDF. It has the original's name with <code>_reduced</code> at the end.</li>
+</ol>
+<p>The pages you keep are copied unchanged: text stays selectable and searchable, and images don't lose quality.</p>
+<h2>Three checks before you send the file</h2>
+<ul>
+<li><strong>Open the PDF you downloaded</strong> and scroll through it: check that no page you needed is missing and that the order is right. If you made a mistake, the original is still there: just start again.</li>
+<li><strong>Check the file size.</strong> Removing pages usually makes the file smaller, but not always by much: images and fonts used on several pages stay. If the portal or your email has a limit, pass the result to {{tool:comprimi-pdf}} with “Continue with this file”, without downloading and uploading it again.</li>
+<li><strong>Bookmarks and contents.</strong> If the PDF had bookmarks (the clickable contents in the reader's side panel), the new file no longer has them, because they also pointed to pages that are gone. If you need them, recreate them with {{tool:segnalibri-pdf}}.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Does it work on a phone?</h3>
+<p>Yes, with Chrome on Android and Safari on iPhone. Tap the thumbnails to mark pages; with long documents typing the numbers is easier. On Android the file goes to Downloads; on iPhone you can save it to Files or share it.</p>
+<h3>Do signatures and stamps stay?</h3>
+<p>Yes, on the pages you keep: they are part of the page and are copied with it. Be careful with documents that carry a <strong>digital signature</strong> (signed with a certificate): any change, even removing a page, makes the signature invalid. If the document must stay digitally signed, ask whoever signed it for a version without those pages.</p>`,
+  },
+  {
     slug: "redact-personal-data-pdf",
     title: "How to redact personal data in a PDF before publishing or sending it",
     short: "Why a black rectangle drawn in Word isn't enough, and how to truly delete names, ID numbers and bank details from a PDF.",
@@ -179,27 +208,30 @@ window.PDFACILE_GUIDES_EN = [
   {
     slug: "convert-pdf-to-word-free",
     title: "How to convert a PDF to Word for free",
-    short: "Recover the text of a PDF into an editable Word document, even from a scan.",
-    desc: "How to convert a PDF to Word for free with no sign-up: digital PDFs and scans, what is kept and how to get the best result.",
-    date: "2026-11-30",
-    tools: ["pdf-in-word", "ocr-pdf", "pdf-in-testo"],
+    short: "Turn a PDF into an editable Word document, with tables, images and formatting, even from a scan.",
+    desc: "How to convert a PDF to Word for free with no sign-up and no upload: what is rebuilt (tables, images, headers, formatting), how to handle scans and what to check in the Word file.",
+    date: "2026-12-23",
+    tools: ["pdf-in-word", "ocr-pdf"],
     body: `
-<p>Converting a PDF to Word is what you need when you have to edit text you received as a PDF. How you do it depends on the kind of PDF.</p>
+<p>Converting a PDF to Word is what you need when you have to edit a document you received as a PDF: a contract, a form, a report, a thesis you only have as a PDF. How you do it depends on the kind of PDF.</p>
 <h2>Digital PDF (created on a computer)</h2>
-<p>If you can select the text in the PDF, it's a digital PDF. Open {{tool:pdf-in-word}}, choose the file and press “Convert to Word”: you get a .docx file with text, headings and paragraphs to open in Word, Google Docs or LibreOffice.</p>
-<h2>Scanned PDF or photo</h2>
-<p>If the text can't be selected, the PDF is an image. You need text recognition first:</p>
+<p>If you can select the text in the PDF, it's a digital PDF.</p>
 <ol>
-<li>Open {{tool:ocr-pdf}}, choose the file and the language, and create a “Searchable PDF”.</li>
-<li>From the result screen, tap “PDF to Word” under “Continue with this file”.</li>
+<li>Open {{tool:pdf-in-word}} and select the file. The PDF is not uploaded to any server: the conversion happens in your browser.</li>
+<li>Leave <strong>“Keep the layout”</strong> on if you want a document that looks like the original. With <strong>“New Word page for each PDF page”</strong> every page starts on a new sheet, as in the PDF.</li>
+<li>Press <strong>“Convert to Word”</strong> and download the .docx file.</li>
 </ol>
-<h2>What is kept</h2>
-<ul>
-<li><strong>Yes:</strong> text, paragraphs, headings (in bold), one Word page for each PDF page.</li>
-<li><strong>No:</strong> columns, complex tables, images and graphics. For those documents it's better to copy the parts you need by hand.</li>
-</ul>
+<h2>When the result is less faithful</h2>
+<p>Some layouts are only approximated: tables without lines (the columns are lined up with tabs), rotated or vertical text, overlapping boxes, charts, pages with more than two columns. If your computer doesn't have the font used in the PDF, Word uses a similar one and some lines may wrap at a different point. Before you send the document, scroll through it and check tables and figures in particular.</p>
+<h2>Scanned PDF or photo</h2>
+<p>If the text can't be selected, the PDF is an image and there's no text to convert. You can try text recognition:</p>
+<ol>
+<li>Use {{tool:ocr-pdf}}, choose the file and the language, and create a “Searchable PDF”.</li>
+<li>From the result screen, tap “PDF to Word” under “Continue with this file” (if you don't see it, open “More tools”).</li>
+</ol>
+<p>The Word file holds the recognized text. OCR is accurate, but there may be some mistakes.</p>
 <h2>Only need the text?</h2>
-<p>Use {{tool:pdf-in-testo}}: it extracts everything into a .txt file, with a preview before downloading.</p>`,
+<p>If you want to lay out the document your own way, turn off “Keep the layout”.</p>`,
   },
   {
     slug: "electronic-vs-digital-signature",

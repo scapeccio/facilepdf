@@ -558,9 +558,59 @@ window.PDFACILE_CONTENT = {
   },
   "opuscolo-pdf": {
     h: "Stampare un PDF come opuscolo",
+    see: ["piu-pagine-per-foglio", "Vuoi solo due pagine per foglio, senza piegarlo?"],
     intro: [
-      "Lo strumento consente di creare un libretto composto da fogli piegati a metà e infilati uno dentro l'altro, ad esempio programmi di eventi, libretti di messa e di matrimonio, piccoli manuali. Per stamparlo le pagine vanno disposte in un ordine particolare, due per lato: sul primo foglio, ad esempio, l'ultima pagina accanto alla prima. «Opuscolo» fa questo calcolo per te.",
-      "Scegli il formato del foglio (un A4 piegato dà un opuscolo A5) e il lato della rilegatura, poi stampa il PDF impostando la stampa con fronte-retro e capovolgendo sul lato corto.",
+      "Un opuscolo è un libretto fatto di fogli stampati fronte-retro, piegati a metà e infilati uno dentro l'altro: con un normale foglio A4 si ottiene un libretto in formato A5. Se però stampi il PDF così com'è, una volta piegati i fogli le pagine risultano in disordine.",
+      "Lo strumento «Opuscolo» mette due pagine su ogni lato del foglio, nell'ordine giusto per la piega, e aggiunge in fondo le pagine bianche che mancano. Tu scegli il formato del foglio e il lato della rilegatura, e prima di scaricare vedi come saranno disposte le pagine.",
+    ],
+    uses: [
+      "Libretti di messa per matrimoni, battesimi e comunioni.",
+      "Programmi di concerti, saggi, feste e convegni.",
+      "Manuali, dispense e ricettari da tenere in formato piccolo.",
+      "Fanzine, racconti e giornalini scolastici.",
+    ],
+    more: [
+      {
+        h: "Esempio: un libretto di 8 pagine",
+        p: [
+          "Per 8 pagine bastano 2 fogli A4. Sul fronte del primo foglio l'ultima pagina, la 8, sta accanto alla 1: insieme formano la copertina. Sul retro ci sono la 2 e la 7. Il secondo foglio va all'interno, con le pagine 6 e 3 da un lato e 4 e 5 dall'altro.",
+        ],
+        fig: { src: "/assets/img/opuscolo-ordine-pagine.svg", w: 640, h: 560, alt: "Ordine di stampa di un opuscolo di 8 pagine su due fogli: foglio 1 fronte 8 e 1, retro 2 e 7; foglio 2 fronte 6 e 3, retro 4 e 5.", cap: "Come vengono disposte le 8 pagine sui due fogli." },
+      },
+      {
+        h: "Quanti fogli servono",
+        p: ["Ogni foglio contiene 4 pagine: dividi per 4 il numero di pagine del PDF e arrotonda per eccesso."],
+        li: [
+          "8 pagine: 2 fogli.",
+          "10 pagine: 3 fogli, con 2 pagine bianche in fondo.",
+          "16 pagine: 4 fogli.",
+          "30 pagine: 8 fogli, con 2 pagine bianche in fondo.",
+        ],
+      },
+      {
+        h: "Stampare, piegare e rilegare",
+        p: [
+          "Nella finestra di stampa scegli lo stesso formato di foglio usato qui, attiva il fronte-retro e seleziona «capovolgi sul lato corto». Lascia una pagina per foglio e non attivare l'opzione «opuscolo» della stampante: le pagine sono già in ordine. Prima di stampare molte copie, fai una prova con una sola.",
+          "Piega i fogli a metà, infilali uno dentro l'altro e fissali con due punti metallici sulla piega. Serve una cucitrice a braccio lungo; per pochi fogli vanno bene anche ago e filo.",
+        ],
+        fig: { src: "/assets/img/opuscolo-piega.svg", w: 640, h: 250, alt: "Tre passaggi: stampa fronte-retro, piega a metà e infila i fogli uno dentro l'altro, cuci sulla piega.", cap: "Dalla stampa al libretto finito." },
+      },
+      {
+        h: "Problemi comuni",
+        p: [],
+        li: [
+          "Il retro è capovolto: la stampante ha girato il foglio sul lato lungo. Scegli «capovolgi sul lato corto» e ristampa.",
+          "Il testo è troppo piccolo: una pagina A4 ridotta ad A5 si rimpicciolisce a circa il 70%, quindi un carattere da 12 punti diventa di circa 8,5. Usa fogli A3, oppure prepara il documento già in A5.",
+          "L'ultima pagina non finisce sul retro della copertina: il numero di pagine non è un multiplo di 4 e le pagine bianche vanno in fondo. Con «Organizza pagine» aggiungi prima le pagine vuote dove preferisci, ad esempio dopo la copertina.",
+          "I bordi risultano tagliati: molte stampanti non arrivano al margine del foglio. Nella finestra di stampa scegli «Adatta alla pagina».",
+        ],
+      },
+    ],
+    faq: [
+      ["Posso stampare l'opuscolo senza il fronte-retro automatico?", "Sì. Stampa prima le pagine dispari del PDF scaricato, che sono i fronti; poi rimetti i fogli nel vassoio e stampa le pagine pari, che sono i retri. Il verso in cui reinserire i fogli cambia da una stampante all'altra: fai una prova con un foglio solo."],
+      ["Posso fare un opuscolo A4?", "Sì, con una stampante che accetta fogli A3: scegli «A3 (opuscolo A4)». In alternativa scarica il PDF e portalo in copisteria."],
+      ["Quante pagine può avere un opuscolo?", "Lo strumento non impone un numero massimo, ma un libretto con molti fogli si piega male e resta aperto. Se il documento è lungo, dividilo in più opuscoli con «Dividi PDF» oppure scegli un altro tipo di rilegatura."],
+      ["Va bene anche per fumetti o testi che si leggono da destra a sinistra?", "Sì: in «Rilegatura» scegli «A destra (fumetti, arabo, ebraico)» e le pagine vengono disposte al contrario."],
     ],
   },
   "elimina-pagine": { "see": ["rimuovi-pagine-vuote", "Vuoi togliere in automatico le pagine bianche?"],

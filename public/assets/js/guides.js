@@ -1,6 +1,35 @@
 /* FacilePDF — guides. Body is trusted HTML written for the site; {{tool:slug}} becomes a link to that tool. */
 window.PDFACILE_GUIDES = [
   {
+    slug: "eliminare-pagine-pdf",
+    title: "Come eliminare pagine da un PDF (anche dal telefono)",
+    short: "Togliere pagine bianche, copertine e allegati inutili da un PDF, dal computer o dal telefono.",
+    desc: "Come eliminare una o più pagine da un PDF gratis, dal computer o dal telefono, senza caricarlo online: pagine scelte con un click o un tocco, intervalli, pagine pari o dispari, pagine bianche di una scansione, e cosa controllare prima di inviare il file.",
+    date: "2026-12-21",
+    tools: ["elimina-pagine", "comprimi-pdf", "segnalibri-pdf"],
+    body: `
+<p>Hai un PDF con una copertina che non serve, la scansione ha un retro bianco ogni due pagine, la bolletta ha tre pagine di condizioni generali che vuoi togliere, oppure in un documento ci sono pagine che non vuoi mandare a chi lo riceve. Togliere quelle pagine richiede meno di un minuto, anche dal telefono, e non serve installare niente.</p>
+<h2>Eliminare le pagine, passo per passo</h2>
+<ol>
+<li><strong>Apri {{tool:elimina-pagine}}</strong> e seleziona il PDF. Il file non viene caricato su nessun server, rimangono nel tuo browser: le pagine vengono tolte nel tuo browser, quindi puoi farlo anche con documenti riservati.</li>
+<li><strong>Segna le pagine da togliere.</strong> Tocca o clicca sulle miniature delle pagine che vuoi eliminare: vengono segnate come «da eliminare». Tocca o clicca di nuovo per deselezionarle.</li>
+<li><strong>Oppure scrivi i numeri.</strong> Nel campo «Numeri di pagina» puoi scrivere pagine singole e intervalli separati da virgole, per esempio <code>1, 4, 10-12</code>. Le miniature selezionate si aggiornano mentre scrivi.</li>
+<li><strong>Premi «Elimina pagine»</strong> e scarica il nuovo PDF. Il file si chiama come l'originale con <code>_ridotto</code> in fondo.</li>
+</ol>
+<p>Le pagine che restano sono copiate senza modifiche: il testo resta selezionabile e ricercabile e le immagini non perdono qualità.</p>
+<h2>Prima di inviare il file tre controlli</h2>
+<ul>
+<li><strong>Apri il PDF che hai scaricato</strong> e scorrilo tutto: controlla che non manchi una pagina che serviva e che l'ordine sia giusto. Se hai sbagliato, l'originale è ancora lì: rifai l'operazione da capo.</li>
+<li><strong>Controlla il peso.</strong> Togliendo pagine il file di solito pesa meno, ma non sempre di molto: immagini e caratteri usati in più pagine restano. Se il portale o la PEC ha un limite, passa il risultato a {{tool:comprimi-pdf}} con «Continua con questo file», senza scaricarlo e ricaricarlo.</li>
+<li><strong>Segnalibri e indice.</strong> Se il PDF aveva i segnalibri (l'indice cliccabile nel pannello laterale del lettore), il nuovo file non li ha più, perché rimandavano anche a pagine che non ci sono. Se ti servono, ricreali con {{tool:segnalibri-pdf}}.</li>
+</ul>
+<h2>Domande frequenti</h2>
+<h3>Funziona dal telefono?</h3>
+<p>Sì, con Chrome su Android e Safari su iPhone. Tocca le miniature per segnare le pagine; con documenti lunghi è più comodo scrivere i numeri. Su Android il file finisce in Download, su iPhone puoi salvarlo in File o condividerlo.</p>
+<h3>Le firme e i timbri restano?</h3>
+<p>Sì, sulle pagine che tieni: sono parte della pagina e vengono copiati con lei. Attenzione invece ai documenti con <strong>firma digitale</strong> (PDF firmati con un certificato, per esempio con la firma digitale PAdES): qualsiasi modifica, anche togliere una pagina, rende la firma non più valida. Se il documento deve restare firmato digitalmente, chiedi a chi l'ha firmato una versione senza quelle pagine.</p>`,
+  },
+  {
     slug: "oscurare-dati-personali-pdf",
     title: "Come oscurare i dati personali in un PDF prima di pubblicarlo o inviarlo",
     short: "Perché un rettangolo nero fatto con Word non basta, e come cancellare davvero nomi, codici fiscali e IBAN da un PDF.",
@@ -221,28 +250,30 @@ window.PDFACILE_GUIDES = [
   {
     slug: "convertire-pdf-in-word",
     title: "Come convertire un PDF in Word gratis",
-    short: "Recuperare il testo di un PDF in un documento Word modificabile, anche da una scansione.",
-    desc: "Come convertire un PDF in Word gratis e senza registrazione: PDF digitali e scansioni, cosa viene mantenuto e come ottenere il risultato migliore.",
-    date: "2026-11-30",
-    tools: ["pdf-in-word", "ocr-pdf", "pdf-in-testo"],
+    short: "Trasformare un PDF in un documento Word modificabile, con tabelle, immagini e formattazione, anche da una scansione.",
+    desc: "Come convertire un PDF in Word gratis e senza registrazione, senza caricarlo online: cosa viene ricostruito (tabelle, immagini, intestazioni, formattazione), come fare con le scansioni e cosa controllare nel file Word.",
+    date: "2026-12-23",
+    tools: ["pdf-in-word", "ocr-pdf"],
     body: `
-<p>Convertire un PDF in Word serve quando devi modificare un testo ricevuto in PDF. Il procedimento dipende da che tipo di PDF hai.</p>
+<p>Convertire un PDF in Word serve quando devi modificare un documento ricevuto in PDF: un contratto, un modulo, una relazione, una tesi di cui ti è rimasto solo il PDF. Il procedimento dipende da che tipo di PDF hai.</p>
 <h2>PDF digitale (creato al computer)</h2>
-<p>Se nel PDF puoi selezionare il testo, è un PDF digitale. Apri {{tool:pdf-in-word}}, scegli il file e premi «Converti in Word»: ottieni un file .docx con testo, titoli e paragrafi, che apri con Word, Google Documenti o LibreOffice.</p>
-<h2>PDF scansionato o foto</h2>
-<p>Se il testo non si seleziona, il PDF è un'immagine. Serve prima il riconoscimento del testo:</p>
+<p>Se nel PDF puoi selezionare il testo, è un PDF digitale.</p>
 <ol>
-<li>Apri {{tool:ocr-pdf}}, scegli il file e la lingua, e crea il «PDF ricercabile».</li>
-<li>Dalla schermata del risultato tocca «Da PDF a Word» in «Continua con questo file».</li>
+<li>Apri {{tool:pdf-in-word}} e seleziona il file. Il PDF non viene caricato su nessun server: la conversione avviene nel tuo browser.</li>
+<li>Lascia attiva l'opzione <strong>«Mantieni l'impaginazione»</strong> se vuoi un documento che somigli all'originale. Con <strong>«Nuova pagina Word per ogni pagina del PDF»</strong> ogni pagina inizia su un foglio nuovo, come nel PDF.</li>
+<li>Premi <strong>«Converti in Word»</strong> e scarica il file .docx.</li>
 </ol>
-<h2>Cosa viene mantenuto</h2>
-<ul>
-<li><strong>Sì:</strong> testo, paragrafi, titoli (in grassetto), una pagina Word per ogni pagina del PDF.</li>
-<li><strong>No:</strong> colonne, tabelle complesse, immagini e grafica. Per quei documenti conviene copiare a mano le parti necessarie.</li>
-</ul>
+<h2>Quando il risultato è meno fedele</h2>
+<p>Alcuni impaginati vengono solo approssimati: tabelle senza linee (le colonne vengono allineate con le tabulazioni), testo ruotato o in verticale, riquadri sovrapposti, grafici, pagine con più di due colonne. Se sul tuo computer manca il carattere usato nel PDF, Word ne usa uno simile e qualche riga può andare a capo in un punto diverso. Prima di inviare il documento, scorrilo tutto e controlla in particolare tabelle e numeri.</p>
+<h2>PDF scansionato o foto</h2>
+<p>Se il testo non si seleziona, il PDF è un'immagine e non c'è testo da convertire. Puoi provare con il riconoscimento del testo:</p>
+<ol>
+<li>Usa {{tool:ocr-pdf}}, scegli il file e la lingua, e crea il «PDF ricercabile».</li>
+<li>Dalla schermata del risultato tocca «Da PDF a Word» in «Continua con questo file» (se non lo vedi, apri «Altri strumenti»).</li>
+</ol>
+<p>Nel file Word trovi il testo riconosciuto. Il riconoscimento con l'OCR è accurato ma possono esserci degli errori.</p>
 <h2>Ti serve solo il testo?</h2>
-<p>Usa {{tool:pdf-in-testo}}: estrae tutto in un file .txt, con un'anteprima prima di scaricare.</p>
-<p>Come sempre su FacilePDF, il documento non viene caricato su nessun server.</p>`,
+<p>Se vuoi reimpaginare il documento a modo tuo, togli la spunta da «Mantieni l'impaginazione».</p>`,
   },
   {
     slug: "aprire-foto-heic-iphone",

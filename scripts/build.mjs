@@ -148,8 +148,8 @@ const HOME = {
   en: { title: "FacilePDF – Free PDF tools that never upload your files", desc: "Merge, split, compress, sign and convert PDFs for free, right in your browser. Your files stay on your device." },
 };
 const GUIDES_TXT = {
-  it: { title: `Guide sui PDF | ${M.site.name}`, desc: "Guide pratiche sui PDF: ridurre il peso, unire file dal telefono, inviare documenti via PEC, scansionare col telefono, convertire, firmare." },
-  en: { title: `PDF guides | ${M.site.name}`, desc: "Practical PDF guides: reduce file size, merge files on your phone, scan with your phone, convert to Word, sign documents." },
+  it: { title: `Guide sui PDF | ${M.site.name}`, desc: "Guide pratiche sui PDF: ridurre il peso, eliminare pagine, unire file dal telefono, inviare documenti via PEC, scansionare col telefono, convertire, firmare." },
+  en: { title: `PDF guides | ${M.site.name}`, desc: "Practical PDF guides: reduce file size, delete pages, merge files on your phone, scan with your phone, convert to Word, sign documents." },
 };
 
 for (const lang of ["it", "en"]) {

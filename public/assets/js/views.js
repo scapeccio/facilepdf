@@ -160,7 +160,7 @@
   // The site's own address: a normal page opened on the tools address is sent back here (core.js).
   const SITE_HOST = "facilepdf.it";
   // Italian guide ↔ English guide (only where both exist).
-  const GUIDE_PAIRS = { "ridurre-pdf-sotto-1-mb": "reduce-pdf-size-under-1-mb", "unire-pdf-dal-telefono": "merge-pdf-on-phone", "scansionare-documento-telefono-pdf": "scan-document-with-phone-to-pdf", "convertire-pdf-in-word": "convert-pdf-to-word-free", "firma-grafica-o-digitale": "electronic-vs-digital-signature", "siti-pdf-online-sono-sicuri": "are-online-pdf-tools-safe", "pdf-senza-caricarlo-online": "edit-pdf-without-uploading", "numerazione-bates-pdf": "bates-numbering-pdf", "tesi-in-pdfa": "convert-thesis-to-pdfa", "oscurare-dati-personali-pdf": "redact-personal-data-pdf" };
+  const GUIDE_PAIRS = { "ridurre-pdf-sotto-1-mb": "reduce-pdf-size-under-1-mb", "unire-pdf-dal-telefono": "merge-pdf-on-phone", "scansionare-documento-telefono-pdf": "scan-document-with-phone-to-pdf", "convertire-pdf-in-word": "convert-pdf-to-word-free", "firma-grafica-o-digitale": "electronic-vs-digital-signature", "siti-pdf-online-sono-sicuri": "are-online-pdf-tools-safe", "pdf-senza-caricarlo-online": "edit-pdf-without-uploading", "numerazione-bates-pdf": "bates-numbering-pdf", "tesi-in-pdfa": "convert-thesis-to-pdfa", "oscurare-dati-personali-pdf": "redact-personal-data-pdf", "eliminare-pagine-pdf": "delete-pages-from-pdf" };
   /** URL of the same page in the other language: kind = home | tool | guides | guide | privacy. */
   function altHref(kind, id) {
     const other = isEn() ? "it" : "en";
@@ -293,7 +293,7 @@
   <aside class="ad-side-wrap">${adSlot("side")}</aside>
   ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
     ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}
-    ${(c.more || []).map((m) => `<h3>${esc(m.h)}</h3>${m.p.map((x) => `<p>${esc(x)}</p>`).join("")}${m.li ? `<ul>${m.li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`).join("")}</section>` : ""}
+    ${(c.more || []).map((m) => `<h3>${esc(m.h)}</h3>${m.p.map((x) => `<p>${esc(x)}</p>`).join("")}${m.li ? `<ul>${m.li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${m.fig && isStatic() ? `<figure><img src="${m.fig.src}" width="${m.fig.w}" height="${m.fig.h}" alt="${esc(m.fig.alt)}" loading="lazy"><figcaption>${esc(m.fig.cap)}</figcaption></figure>` : ""}`).join("")}</section>` : ""}
   <section class="content">
     <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
     ${faq.length ? `<div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>` : ""}
@@ -576,10 +576,32 @@
   function linkTools(html) {
     return html.replace(/\{\{tool:([a-z0-9-]+)\}\}/g, (m, s) => { const t = tool(s); return t ? `<a href="${href(s)}">${esc(t.name)}</a>` : m; });
   }
+  /* Groups on the guides index, by Italian slug (English guides follow GUIDE_PAIRS). A guide in no group goes under «Altre guide». */
+  const GUIDE_TOPICS = [
+    { it: "Inviare e caricare documenti", en: "Sending and uploading documents", slugs: ["ridurre-pdf-sotto-1-mb", "inviare-documenti-pesanti-pec", "scansionare-documento-telefono-pdf"] },
+    { it: "Organizzare le pagine", en: "Organizing pages", slugs: ["eliminare-pagine-pdf", "unire-pdf-dal-telefono", "numerazione-bates-pdf"] },
+    { it: "Convertire", en: "Converting", slugs: ["convertire-pdf-in-word", "aprire-foto-heic-iphone", "tesi-in-pdfa"] },
+    { it: "Firme, privacy e sicurezza", en: "Signatures, privacy and security", slugs: ["firma-grafica-o-digitale", "oscurare-dati-personali-pdf", "siti-pdf-online-sono-sicuri", "pdf-senza-caricarlo-online"] },
+  ];
   function guidesIndex() {
+    const all = GUIDES();
+    const key = (g) => (isEn() ? Object.keys(GUIDE_PAIRS).find((k) => GUIDE_PAIRS[k] === g.slug) : g.slug);
+    const used = new Set();
+    const groups = GUIDE_TOPICS.map((t) => {
+      const list = t.slugs.map((s) => all.find((g) => key(g) === s)).filter(Boolean);
+      list.forEach((g) => used.add(g.slug));
+      return [isEn() ? t.en : t.it, list];
+    });
+    groups.push([T("Altre guide"), all.filter((g) => !used.has(g.slug))]);
+    const intro = isEn()
+      ? ["Each guide starts from a real situation: a file too big for a portal, a scan to send from your phone, a PDF to turn into Word, a document to sign or to clean of personal data. It explains why the problem happens, the steps to solve it with FacilePDF's tools and what to check before you send the file.",
+        "The tools in the guides work in your browser: your files are never uploaded. The date at the top of each guide tells you when it was last updated."]
+      : ["Ogni guida parte da una situazione concreta: un file troppo pesante per un portale o per la PEC, una scansione da fare col telefono, un PDF da trasformare in Word, un documento da firmare o da ripulire dai dati personali. Spiega perché succede, i passaggi per risolvere con gli strumenti di FacilePDF e cosa controllare prima di inviare il file.",
+        "Gli strumenti usati nelle guide funzionano nel browser: i tuoi file non vengono mai caricati su un server. La data in cima a ogni guida indica quando è stata aggiornata l'ultima volta."];
     return `<main class="wrap">${crumbs(guideCrumbs(null))}
   <section class="hero"><h1>${T("Guide")}</h1><p>${isEn() ? "How to solve the most common PDF problems: files that are too big, phone scans, conversions, signatures." : "Come risolvere i problemi più comuni con i PDF: documenti troppo pesanti, scansioni col telefono, invii via PEC, firme."}</p></section>
-  <div class="grid">${GUIDES().map(guideCard).join("")}</div>
+  <section class="prose guides-intro">${intro.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
+  ${groups.filter(([, list]) => list.length).map(([name, list]) => `<section class="cat"><h2>${esc(name)}</h2><div class="grid">${list.map(guideCard).join("")}</div></section>`).join("\n  ")}
 </main>`;
   }
   function guidePage(slug) {
