@@ -751,16 +751,29 @@ window.PDFACILE_CONTENT = {
     h: "Allegare file a un PDF",
     see: ["estrai-allegati-pdf", "Ti serve solo salvare gli allegati?"],
     intro: [
-      "Un PDF può contenere altri file, proprio come un'email: un foglio di calcolo con i dati, le immagini originali, un altro PDF. Gli allegati viaggiano insieme al documento e si aprono dal pannello degli allegati del lettore PDF. Con questo strumento vedi quelli già presenti, ne aggiungi di nuovi e togli quelli che non servono.",
-      "Gli allegati inseriti nelle pagine (le puntine con la graffetta) vengono mostrati con il numero di pagina. Puoi anche far aprire il pannello degli allegati automaticamente quando si apre il file, così chi lo riceve li vede subito.",
+      "Un PDF può contenere altri file, un po' come un'email con gli allegati. Con questo strumento si vedono quelli già presenti, se ne aggiungono altri e si tolgono quelli che non servono. Si può allegare qualsiasi tipo di file, ad esempio un foglio Excel, una foto o un altro PDF.",
+      "I file allegati non diventano pagine del documento. Se vuoi aggiungere le pagine di un altro PDF, usa «Unisci PDF».",
     ],
-    uses: [
-      "Allegare a una relazione il foglio Excel con i dati originali.",
-      "Consegnare un documento con i suoi allegati in un unico file.",
-      "Togliere allegati pesanti o riservati prima di inoltrare un PDF.",
+    fig: { src: "/assets/img/allegati-esempio.svg", w: 640, h: 340, alt: "A sinistra un PDF, al centro due file da allegare, dati.xlsx e foto.jpg, a destra il PDF che li contiene come allegati.", cap: "I file allegati restano dentro il PDF." },
+    more: [
+      {
+        h: "Come si aprono gli allegati",
+        p: [
+          "Chi riceve il PDF li trova nel pannello degli allegati del lettore, che in Acrobat è indicato da una graffetta. Con «Mostra il pannello degli allegati all'apertura» il pannello si apre da solo, se il lettore lo permette.",
+          "Sul telefono e nel browser gli allegati spesso non si vedono. Conviene scrivere nell'email che il PDF ne contiene. Acrobat inoltre può bloccare alcuni tipi di file, come .zip ed .exe.",
+        ],
+      },
+      {
+        h: "Togliere un allegato",
+        p: [
+          "Accanto a ogni file c'è il pulsante per rimuoverlo. Se cambi idea, prima di salvare puoi rimetterlo. Gli allegati tolti vengono eliminati dal nuovo PDF, mentre il file originale resta com'era.",
+          "Se il PDF è firmato digitalmente, aggiungere o togliere allegati rende la firma non valida.",
+        ],
+      },
     ],
     faq: [
       ["Gli allegati sono accettati nel PDF/A?", "Nel PDF/A-2b no: la conversione in PDF/A li toglie. Se servono, consegnali come file separati."],
+      ["Il PDF diventa più pesante?", "Sì, più o meno quanto i file che alleghi."],
     ],
   },
   "estrai-immagini-pdf": {

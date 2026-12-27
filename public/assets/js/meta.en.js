@@ -414,7 +414,7 @@ window.PDFACILE_EN = {
       desc: "Put a PDF document on your company letterhead: under or over the text, on all pages or just the first. Free and private: your file is never uploaded to a server.",
       action: "Apply letterhead",
       steps: ["Choose the PDF document.", "Choose the letterhead: a PDF or a PNG or JPG image.", "Choose where to apply it and press “Apply letterhead”."],
-      faq: [["Does the document cover the letterhead?", "With “Under the text” the letterhead is the background. If the document has a solid white background (some exports do), choose “Over the text”: it's blended so the text stays readable."], ["Can the first page be different?", "Yes: if the letterhead is a two-page PDF, the first goes on the first page and the second on the rest."]],
+      faq: [["Does the document cover the letterhead?", "With “Under the text” the letterhead is the background. If the document has a solid white background (some exports do), choose “Over the text, blended”: it's blended so the text stays readable."], ["Can the first page be different?", "Yes: if the letterhead is a two-page PDF, the first goes on the first page and the second on the rest."]],
     },
     "ridimensiona-pagine-pdf": {
       kw: "resize page size a4 a3 letter scale change fit",
