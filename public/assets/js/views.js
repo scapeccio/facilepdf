@@ -277,6 +277,8 @@
     return `<div class="tool-frame-wrap"><iframe class="tool-frame" id="tool-frame" title="${esc(t.name)}" data-path="${framePath(t.slug)}" data-origin="${esc(FRAME().origin || "")}" data-site="${esc(FRAME().site || "")}" allow="web-share"></iframe>
     <noscript><p class="notice error">${T("Per usare questo strumento attiva JavaScript nel browser.")}</p></noscript></div>`;
   }
+  /** Illustration in a tool page's text (static pages only). */
+  const figure = (f) => (f && isStatic() ? `<figure><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.cap)}</figcaption></figure>` : "");
   function toolPage(slug) {
     const t = tool(slug);
     const related = allTools().filter((x) => x.slug !== slug && x.cat === t.cat).slice(0, 4);
@@ -291,9 +293,9 @@
   ${isStatic() ? toolFrame(t) : toolApp(slug)}
   ${c.see && tool(c.see[0]) ? `<p class="see-also">${esc(c.see[1])} <a href="${href(c.see[0])}">${esc(tool(c.see[0]).name)} →</a></p>` : ""}
   <aside class="ad-side-wrap">${adSlot("side")}</aside>
-  ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
+  ${c.intro ? `<section class="about"><h2>${esc(c.h || t.name)}</h2>${c.intro.map((p) => `<p>${esc(p)}</p>`).join("")}${figure(c.fig)}
     ${c.uses ? `<h3>${T("Quando ti serve")}</h3><ul>${c.uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}
-    ${(c.more || []).map((m) => `<h3>${esc(m.h)}</h3>${m.p.map((x) => `<p>${esc(x)}</p>`).join("")}${m.li ? `<ul>${m.li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${m.fig && isStatic() ? `<figure><img src="${m.fig.src}" width="${m.fig.w}" height="${m.fig.h}" alt="${esc(m.fig.alt)}" loading="lazy"><figcaption>${esc(m.fig.cap)}</figcaption></figure>` : ""}`).join("")}</section>` : ""}
+    ${(c.more || []).map((m) => `<h3>${esc(m.h)}</h3>${m.p.map((x) => `<p>${esc(x)}</p>`).join("")}${m.li ? `<ul>${m.li.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${figure(m.fig)}`).join("")}</section>` : ""}
   <section class="content">
     <div><h2>${T("Come si fa")}</h2><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
     ${faq.length ? `<div><h2>${T("Domande frequenti")}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>` : ""}

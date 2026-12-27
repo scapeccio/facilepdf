@@ -176,20 +176,38 @@ window.PDFACILE_CONTENT = {
     ],
   },
   "intestazione-pie-di-pagina": {
-    h: "Intestazione e piè di pagina in un PDF",
+    h: "Aggiungere intestazione e piè di pagina a un PDF",
     see: ["numeri-di-pagina", "Ti basta il numero di pagina?"],
     intro: [
-      "Aggiungi un testo in alto o in basso a ogni pagina: il nome dello studio o dell'azienda, il titolo del documento, «Riservato», la data, il numero di pagina. Ci sono sei posizioni, a sinistra, al centro e a destra, sia in alto sia in basso: scrivi solo in quelle che ti servono.",
-      "I campi {pagina}, {totale}, {data} e {file} vengono sostituiti pagina per pagina, così «Pagina {pagina} di {totale}» diventa «Pagina 3 di 12». Puoi escludere la copertina, scegliere solo alcune pagine e, per la stampa fronte-retro, tenere i testi laterali sempre sul bordo esterno.",
+      "L'intestazione è la riga in alto che si ripete su ogni pagina, il piè di pagina quella in basso.",
+      "Lo strumento propone sei caselle, tre in alto e tre in basso, nelle quali indicare testo e/o numeri da ripetere su ogni pagina. La casella in basso al centro è già compilata con il numero pagina (nel formato Pagina x di yy).",
     ],
-    uses: [
-      "Mettere il nome dello studio e la data su una relazione o un preventivo.",
-      "Segnare ogni pagina come «Bozza» o «Riservato» insieme al numero di pagina.",
-      "Aggiungere il nome del file in basso, per riconoscere le pagine stampate.",
+    fig: { src: "/assets/img/intestazione-esempio.svg", w: 640, h: 600, alt: "Pagina di un preventivo con quattro testi: in alto a sinistra il nome dello studio, in alto a destra la data, in basso a sinistra il numero del preventivo, in basso a destra il numero di pagina.", cap: "I quattro testi del preventivo, ognuno nella sua casella." },
+    more: [
+      {
+        h: "Le parti che cambiano da sole",
+        p: ["Numero di pagina, totale, data e nome del file non vanno scritti a mano. Tocca i pulsanti sotto le caselle e lo strumento inserisce un segnaposto: «Pagina {pagina} di {totale}» diventa «Pagina 3 di 12» sulla terza pagina. La data è quella di oggi. Se il documento deve riportarne un'altra, scrivila tu."],
+      },
+      {
+        h: "Copertina e fronte-retro",
+        p: [
+          "Per lasciare pulita la copertina scegli «Tutte tranne la prima». Attenzione però: la pagina dopo resta la numero 2. Se vuoi che la numerazione riparta da 1, usa «Numeri di pagina», dove puoi scegliere il primo numero.",
+          "Se stampi fronte-retro e rileghi, attiva «Scambia sinistra e destra sulle pagine pari»: il numero resterà sempre sul bordo esterno, come nei libri.",
+        ],
+      },
+      {
+        h: "Prima di scaricare",
+        p: [],
+        li: [
+          "L'anteprima mostra solo la prima pagina. Se il documento ha pagine orizzontali o piene fino al bordo, controlla anche quelle nel file scaricato.",
+          "Se il PDF ha già un'intestazione, quella vecchia rimane e la nuova può finirci sopra. Usa le caselle libere.",
+          "Tieni da parte l'originale: una volta salvati, i testi fanno parte della pagina e non si tolgono con un clic.",
+          "Se il documento va firmato digitalmente, aggiungi prima i testi e poi firma. Al contrario, la firma non risulterebbe più valida.",
+        ],
+      },
     ],
     faq: [
-      ["Il testo copre il contenuto delle pagine?", "Viene scritto nel margine, a circa il 4% dal bordo. Se una pagina ha contenuto fino al bordo, riduci la dimensione del testo o scegli una posizione libera."],
-      ["Che data viene usata?", "La data di oggi, nel formato giorno/mese/anno."],
+      ["Posso mettere il logo?", "Non con questo strumento. Puoi usare lo strumento «Carta intestata»."],
     ],
   },
   "segnalibri-pdf": {
