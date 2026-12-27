@@ -617,8 +617,8 @@ window.PDFACILE = {
       accept: "application/pdf", multiple: false, action: "Applica carta intestata",
       steps: ["Scegli il documento PDF.", "Scegli la carta intestata: un PDF o un'immagine PNG o JPG.", "Scegli dove applicarla e premi «Applica carta intestata»."],
       faq: [
-        ["Il testo del documento copre la carta intestata?", "Con «Sotto il testo» la carta intestata fa da sfondo. Se il documento ha uno sfondo bianco pieno (succede con alcune esportazioni), scegli «Sopra il testo»: viene fusa in modo che il testo resti leggibile."],
-        ["Posso usare una prima pagina diversa?", "Sì: se la carta intestata è un PDF di due pagine, la prima va sulla prima pagina e la seconda sulle successive."],
+        ["Il testo del documento copre la carta intestata?", "No, a meno che il documento abbia uno sfondo bianco. In quel caso usa «Sopra, in trasparenza»."],
+        ["Posso usare una prima pagina diversa?", "Sì, se la carta intestata è un PDF di due pagine."],
       ],
     },
     {

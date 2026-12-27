@@ -710,16 +710,25 @@ window.PDFACILE_CONTENT = {
     h: "Mettere un documento sulla carta intestata",
     see: ["filigrana-pdf", "Ti serve solo un testo o un logo sopra le pagine?"],
     intro: [
-      "Hai scritto una lettera, un preventivo o una relazione e devi consegnarla su carta intestata? Con questo strumento scegli il documento e il file della carta intestata, un PDF oppure un'immagine PNG o JPG, e lo applichi a tutte le pagine o solo alla prima. Il risultato è identico a stampare sulla carta prestampata, ma è un PDF pronto da inviare.",
-      "La carta intestata può stare sotto il testo, come uno sfondo, oppure sopra, fusa in modo che il testo resti leggibile: utile quando il documento ha uno sfondo bianco pieno che la coprirebbe. Se la carta intestata è un PDF di due pagine, puoi usare la prima per la prima pagina e la seconda per le successive, come fanno molti studi e aziende.",
+      "Con questo strumento si applica la carta intestata a un documento PDF già pronto: una lettera, un preventivo, una relazione. La carta intestata può essere un PDF oppure un'immagine PNG o JPG.",
+      "Il testo del documento non viene spostato e quindi nel file di partenza ci deve essere già lo spazio per il logo e per i dati in fondo alla pagina.",
     ],
-    uses: [
-      "Inviare preventivi, offerte e lettere su carta intestata senza stamparli.",
-      "Applicare il logo e i dati dello studio a documenti esportati da altri programmi.",
-      "Usare una prima pagina completa e pagine successive con un'intestazione ridotta.",
-    ],
-    faq: [
-      ["Che file serve per la carta intestata?", "Il modo migliore è un PDF in formato A4 (lo esporti da Word salvando il modello vuoto come PDF). Va bene anche un'immagine PNG o JPG ad alta risoluzione, che viene adattata alla larghezza della pagina."],
+    fig: { src: "/assets/img/carta-intestata-esempio.svg", w: 640, h: 340, alt: "A sinistra un documento con solo testo, al centro la carta intestata vuota con logo e dati, a destra il documento sulla carta intestata.", cap: "Il documento, la carta intestata e il PDF finale." },
+    more: [
+      {
+        h: "Il file della carta intestata",
+        p: [
+          "Se la carta intestata è in Word, basta aprire il modello vuoto e salvarlo come PDF. Un'immagine va bene se riproduce il foglio intero. Il solo logo invece no, perché verrebbe allargato quanto la pagina.",
+          "Con un PDF di due pagine si può scegliere «Prima pagina diversa»: la prima viene usata per la pagina iniziale, la seconda per le altre.",
+        ],
+      },
+      {
+        h: "Se la carta intestata non si vede",
+        p: [
+          "Di solito va lasciata l'opzione «Sotto il testo». Alcuni PDF però, soprattutto le scansioni, hanno uno sfondo bianco che copre tutto quello che sta sotto. In questo caso bisogna scegliere «Sopra, in trasparenza».",
+          "L'anteprima non mostra questo problema e fa vedere solo la prima pagina, quindi conviene aprire il PDF scaricato prima di inviarlo. Se il documento va firmato digitalmente, la firma va messa dopo.",
+        ],
+      },
     ],
   },
   "ridimensiona-pagine-pdf": {
